@@ -1,0 +1,38 @@
+{
+  "n": 200,
+  "match_counter": {
+    "exact": 210,
+    "synonym": 202,
+    "multiword": 54,
+    "wordnet": 5
+  },
+  "no_correction": 89,
+  "reprompt_success": 86,
+  "strip_fallback": 25,
+  "fallback_phrase_used": 0,
+  "caption_length_stats": {
+    "orig": {
+      "mean": 66.75,
+      "median": 68.0,
+      "min": 31,
+      "max": 87
+    },
+    "corr": {
+      "mean": 59.185,
+      "median": 65.0,
+      "min": 5,
+      "max": 87
+    }
+  },
+  "halluc_per_image_stats": {
+    "mean": 0.875,
+    "median": 1.0,
+    "max": 7,
+    "total": 175
+  },
+  "detections_per_image_stats": {
+    "mean": 2.72,
+    "median": 2.0,
+    "max": 11
+  }
+}

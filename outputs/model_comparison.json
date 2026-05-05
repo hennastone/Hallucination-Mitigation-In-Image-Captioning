@@ -1,0 +1,64 @@
+{
+  "model_a": {
+    "label": "LLaVA-1.5-7B",
+    "n_images": 200,
+    "chair_before": {
+      "CHAIR_i": 0.19457013574660634,
+      "CHAIR_s": 0.2708333333333333,
+      "mentioned": 221,
+      "hallucinated": 43
+    },
+    "chair_after": {
+      "CHAIR_i": 0.06329113924050633,
+      "CHAIR_s": 0.07377049180327869,
+      "mentioned": 158,
+      "hallucinated": 10
+    },
+    "cider_before": 1.9284473830883553,
+    "cider_after": 1.7625783616820516,
+    "bleu4_before": 0.042401868318427634,
+    "bleu4_after": 0.09111892103917121,
+    "latency": {
+      "avg_total_s": 2.879,
+      "avg_caption_s": 2.446,
+      "avg_detection_s": 0.014,
+      "avg_correction_s": 0.402
+    },
+    "pipeline_f1": {
+      "precision": 0.7272727272727273,
+      "recall": 0.8163265306122449,
+      "f1": 0.7692307692307693
+    }
+  },
+  "model_b": {
+    "label": "InstructBLIP-7B",
+    "n_images": 200,
+    "chair_before": {
+      "CHAIR_i": 0.2073732718894009,
+      "CHAIR_s": 0.2905405405405405,
+      "mentioned": 217,
+      "hallucinated": 45
+    },
+    "chair_after": {
+      "CHAIR_i": 0.07954545454545454,
+      "CHAIR_s": 0.10526315789473684,
+      "mentioned": 176,
+      "hallucinated": 14
+    },
+    "cider_before": 1.5559299323097975,
+    "cider_after": 1.5329993952387884,
+    "bleu4_before": 0.011482017339934387,
+    "bleu4_after": 0.023026344098566125,
+    "latency": {
+      "avg_total_s": 3.651,
+      "avg_caption_s": 3.385,
+      "avg_detection_s": 0.014,
+      "avg_correction_s": 0.236
+    },
+    "pipeline_f1": {
+      "precision": 0.8181818181818182,
+      "recall": 0.9,
+      "f1": 0.8571428571428572
+    }
+  }
+}

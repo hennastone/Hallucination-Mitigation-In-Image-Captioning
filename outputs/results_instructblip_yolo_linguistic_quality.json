@@ -1,0 +1,17 @@
+{
+  "n": 200,
+  "orig_broken": 16,
+  "corr_broken": 11,
+  "orig_broken_pct": 8.0,
+  "corr_broken_pct": 5.5,
+  "issue_counter_orig": {
+    "too_long": 9,
+    "broken_ending": 7
+  },
+  "issue_counter_corr": {
+    "too_long": 6,
+    "broken_ending": 5
+  },
+  "rehall_total": 0,
+  "rehall_images": 0
+}

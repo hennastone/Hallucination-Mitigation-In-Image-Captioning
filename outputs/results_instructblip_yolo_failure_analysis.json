@@ -1,0 +1,265 @@
+{
+  "total_fp": 14,
+  "total_fn": 7,
+  "n_unique_fp_images": 10,
+  "n_unique_fn_images": 7,
+  "fp_categories": {
+    "truck": 2,
+    "dining table": 5,
+    "potted plant": 1,
+    "sports ball": 1,
+    "motorcycle": 1,
+    "cell phone": 2,
+    "tennis racket": 1,
+    "boat": 1
+  },
+  "fn_categories": {
+    "dining table": 2,
+    "bicycle": 3,
+    "car": 2
+  },
+  "fn_by_match_type": {
+    "multiword": 2,
+    "synonym": 4,
+    "exact": 1
+  },
+  "repeat_offenders": {
+    "coco_000000382030": 3,
+    "coco_000000123480": 2,
+    "coco_000000513688": 2
+  },
+  "fp_examples": [
+    {
+      "image_id": "coco_000000301061",
+      "noun": "truck",
+      "category": "truck",
+      "yolo_saw": [
+        "person"
+      ],
+      "caption": "In an outdoor setting near a truck or trailer with open doors, there is an elephant standing inside one of them while be"
+    },
+    {
+      "image_id": "coco_000000382030",
+      "noun": "table",
+      "category": "dining table",
+      "yolo_saw": [
+        "person",
+        "book"
+      ],
+      "caption": "The image features a table with various items placed on it: an umbrella (red), two pairs of black shoes that are wrapped"
+    },
+    {
+      "image_id": "coco_000000382030",
+      "noun": "pot",
+      "category": "potted plant",
+      "yolo_saw": [
+        "person",
+        "book"
+      ],
+      "caption": "The image features a table with various items placed on it: an umbrella (red), two pairs of black shoes that are wrapped"
+    },
+    {
+      "image_id": "coco_000000382030",
+      "noun": "ball",
+      "category": "sports ball",
+      "yolo_saw": [
+        "person",
+        "book"
+      ],
+      "caption": "The image features a table with various items placed on it: an umbrella (red), two pairs of black shoes that are wrapped"
+    },
+    {
+      "image_id": "coco_000000100274",
+      "noun": "truck",
+      "category": "truck",
+      "yolo_saw": [
+        "train",
+        "car"
+      ],
+      "caption": "The photograph captures a busy train yard with several trains parked on tracks next to each other near an industrial are"
+    },
+    {
+      "image_id": "coco_000000539962",
+      "noun": "table",
+      "category": "dining table",
+      "yolo_saw": [
+        "frisbee",
+        "person",
+        "bench",
+        "chair"
+      ],
+      "caption": "The scene features a large swimming pool surrounded by chairs placed around it for people to relax or lounge on during l"
+    },
+    {
+      "image_id": "coco_000000150638",
+      "noun": "table",
+      "category": "dining table",
+      "yolo_saw": [
+        "bottle",
+        "person",
+        "chair",
+        "cup"
+      ],
+      "caption": "In a backyard setting during an outdoor party or gathering, there is a picnic table with various items placed on it: cup"
+    },
+    {
+      "image_id": "coco_000000135410",
+      "noun": "motorcycle",
+      "category": "motorcycle",
+      "yolo_saw": [
+        "parking meter",
+        "car",
+        "person"
+      ],
+      "caption": "In a city street setting with cars passing by, there is an unusual sight of several blue balls placed on top of each oth"
+    },
+    {
+      "image_id": "coco_000000123480",
+      "noun": "smartphone",
+      "category": "cell phone",
+      "yolo_saw": [
+        "toothbrush",
+        "person"
+      ],
+      "caption": "In a bathroom mirror reflection, there is an excited man wearing glasses who appears to be taking selfies with his smart"
+    },
+    {
+      "image_id": "coco_000000123480",
+      "noun": "phone",
+      "category": "cell phone",
+      "yolo_saw": [
+        "toothbrush",
+        "person"
+      ],
+      "caption": "In a bathroom mirror reflection, there is an excited man wearing glasses who appears to be taking selfies with his smart"
+    },
+    {
+      "image_id": "coco_000000182923",
+      "noun": "racket",
+      "category": "tennis racket",
+      "yolo_saw": [
+        "person",
+        "tie"
+      ],
+      "caption": "In a tennis match on an outdoor court, there is a woman wearing white clothing who has just hit her racket to return ser"
+    },
+    {
+      "image_id": "coco_000000377882",
+      "noun": "boat",
+      "category": "boat",
+      "yolo_saw": [],
+      "caption": "The image features a fenced-in area with several boats docked along its perimeter near waterfront property. There are va"
+    },
+    {
+      "image_id": "coco_000000513688",
+      "noun": "desk",
+      "category": "dining table",
+      "yolo_saw": [
+        "mouse",
+        "keyboard",
+        "chair",
+        "laptop"
+      ],
+      "caption": "The room features a wooden chair with an armrest that is placed next to a desk containing various items such as books, p"
+    },
+    {
+      "image_id": "coco_000000513688",
+      "noun": "table",
+      "category": "dining table",
+      "yolo_saw": [
+        "mouse",
+        "keyboard",
+        "chair",
+        "laptop"
+      ],
+      "caption": "The room features a wooden chair with an armrest that is placed next to a desk containing various items such as books, p"
+    }
+  ],
+  "fn_examples": [
+    {
+      "image_id": "coco_000000334483",
+      "noun": "table",
+      "category": "dining table",
+      "match_type": "multiword",
+      "yolo_saw": [
+        "cake",
+        "cup",
+        "fork",
+        "dining table",
+        "person"
+      ],
+      "caption": "In a backyard setting during an outdoor party or celebration, there is a group of people gathered around a table with va"
+    },
+    {
+      "image_id": "coco_000000578792",
+      "noun": "bike",
+      "category": "bicycle",
+      "match_type": "synonym",
+      "yolo_saw": [
+        "person",
+        "motorcycle"
+      ],
+      "caption": "In a dynamic action shot captured during an intense race on a track, we see a purple motorcycle rider leaning into his t"
+    },
+    {
+      "image_id": "coco_000000491090",
+      "noun": "bike",
+      "category": "bicycle",
+      "match_type": "synonym",
+      "yolo_saw": [
+        "person",
+        "motorcycle"
+      ],
+      "caption": "In a busy street setting with multiple motorcycles parked around it, there is an older man sitting on his black Harley-D"
+    },
+    {
+      "image_id": "coco_000000265518",
+      "noun": "table",
+      "category": "dining table",
+      "match_type": "multiword",
+      "yolo_saw": [
+        "dining table",
+        "fork",
+        "pizza",
+        "cup"
+      ],
+      "caption": "The image features a plate of food on top of an outdoor table with two cups placed next to it. A fork is also present ne"
+    },
+    {
+      "image_id": "coco_000000088432",
+      "noun": "car",
+      "category": "car",
+      "match_type": "exact",
+      "yolo_saw": [
+        "fire hydrant",
+        "traffic light",
+        "car",
+        "truck"
+      ],
+      "caption": "The scene features a yellow fire hydrant located on an urban street corner near several trees that are growing along its"
+    },
+    {
+      "image_id": "coco_000000145620",
+      "noun": "bike",
+      "category": "bicycle",
+      "match_type": "synonym",
+      "yolo_saw": [
+        "person",
+        "motorcycle"
+      ],
+      "caption": "In a black-and-white photograph taken during an outdoor event or race, we see several people riding dirt bikes on grassy"
+    },
+    {
+      "image_id": "coco_000000362682",
+      "noun": "vehicle",
+      "category": "car",
+      "match_type": "synonym",
+      "yolo_saw": [
+        "truck",
+        "bus",
+        "person"
+      ],
+      "caption": "In a city street setting, there is an old blue bus with various advertisements on its side that has stopped to pick up p"
+    }
+  ]
+}

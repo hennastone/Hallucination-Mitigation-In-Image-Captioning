@@ -1,0 +1,313 @@
+{
+  "total_fp": 15,
+  "total_fn": 9,
+  "n_unique_fp_images": 15,
+  "n_unique_fn_images": 8,
+  "fp_categories": {
+    "dining table": 6,
+    "truck": 1,
+    "person": 1,
+    "car": 1,
+    "cell phone": 2,
+    "motorcycle": 1,
+    "potted plant": 1,
+    "tennis racket": 1,
+    "boat": 1
+  },
+  "fn_categories": {
+    "couch": 1,
+    "dining table": 3,
+    "car": 1,
+    "truck": 2,
+    "person": 1,
+    "bicycle": 1
+  },
+  "fn_by_match_type": {
+    "exact": 4,
+    "multiword": 3,
+    "synonym": 2
+  },
+  "repeat_offenders": {
+    "coco_000000460929": 2
+  },
+  "fp_examples": [
+    {
+      "image_id": "coco_000000382030",
+      "noun": "table",
+      "category": "dining table",
+      "yolo_saw": [
+        "person",
+        "book"
+      ],
+      "caption": "The image features a table with various items on it. There are two pairs of shoes, one black and the other black and pin"
+    },
+    {
+      "image_id": "coco_000000100274",
+      "noun": "truck",
+      "category": "truck",
+      "yolo_saw": [
+        "train",
+        "car"
+      ],
+      "caption": "The image features a train yard with multiple train cars and a truck. There are several train cars, including a long one"
+    },
+    {
+      "image_id": "coco_000000425925",
+      "noun": "people",
+      "category": "person",
+      "yolo_saw": [
+        "car",
+        "truck",
+        "clock"
+      ],
+      "caption": "The image features a large clock tower with a red roof, standing tall in the middle of a town. The clock is prominently "
+    },
+    {
+      "image_id": "coco_000000033759",
+      "noun": "car",
+      "category": "car",
+      "yolo_saw": [
+        "person",
+        "baseball bat",
+        "sports ball"
+      ],
+      "caption": "The image features a young boy wearing a baseball uniform, swinging a baseball bat with determination. He is standing on"
+    },
+    {
+      "image_id": "coco_000000539962",
+      "noun": "table",
+      "category": "dining table",
+      "yolo_saw": [
+        "person",
+        "chair",
+        "frisbee",
+        "bench"
+      ],
+      "caption": "The image features a large swimming pool with a blue chair placed near the edge. The chair is positioned in a way that i"
+    },
+    {
+      "image_id": "coco_000000150638",
+      "noun": "table",
+      "category": "dining table",
+      "yolo_saw": [
+        "person",
+        "chair",
+        "cup",
+        "bottle"
+      ],
+      "caption": "The image features a picnic table with a variety of drinks and food items. There are multiple cups, some of which are fi"
+    },
+    {
+      "image_id": "coco_000000157601",
+      "noun": "table",
+      "category": "dining table",
+      "yolo_saw": [
+        "person",
+        "sandwich",
+        "hot dog",
+        "cup"
+      ],
+      "caption": "The image features a woman sitting at a dining table, enjoying a hot dog. She is wearing a blue shirt and is in the proc"
+    },
+    {
+      "image_id": "coco_000000302882",
+      "noun": "phone",
+      "category": "cell phone",
+      "yolo_saw": [
+        "person"
+      ],
+      "caption": "The image features a man standing in a room, taking a selfie with his cell phone. He is holding the phone in front of hi"
+    },
+    {
+      "image_id": "coco_000000336628",
+      "noun": "phone",
+      "category": "cell phone",
+      "yolo_saw": [
+        "person",
+        "bus"
+      ],
+      "caption": "The image features a man dressed in a colorful costume, possibly as a clown or a character from a parade. He is standing"
+    },
+    {
+      "image_id": "coco_000000135410",
+      "noun": "motorcycle",
+      "category": "motorcycle",
+      "yolo_saw": [
+        "person",
+        "car",
+        "parking meter"
+      ],
+      "caption": "The image depicts a busy street scene with a motorcycle rider passing by a parking meter. The motorcycle is positioned o"
+    },
+    {
+      "image_id": "coco_000000384527",
+      "noun": "flower",
+      "category": "potted plant",
+      "yolo_saw": [
+        "bowl",
+        "chair",
+        "book",
+        "bicycle",
+        "vase",
+        "clock",
+        "dining table",
+        "cup"
+      ],
+      "caption": "The image features a cozy living room with a dining table in the center. On the table, there are two cups, a vase with f"
+    },
+    {
+      "image_id": "coco_000000182923",
+      "noun": "racket",
+      "category": "tennis racket",
+      "yolo_saw": [
+        "person",
+        "tie"
+      ],
+      "caption": "The image captures a woman playing tennis on a grass court. She is in the middle of a swing, holding a tennis racket, an"
+    },
+    {
+      "image_id": "coco_000000377882",
+      "noun": "boat",
+      "category": "boat",
+      "yolo_saw": [],
+      "caption": "The image features a fenced-in area with several boats of various sizes. The boats are parked close to each other, and t"
+    },
+    {
+      "image_id": "coco_000000139260",
+      "noun": "table",
+      "category": "dining table",
+      "yolo_saw": [
+        "banana"
+      ],
+      "caption": "The image features a delicious dessert, consisting of a banana split with a scoop of ice cream and whipped cream. The ba"
+    },
+    {
+      "image_id": "coco_000000513688",
+      "noun": "desk",
+      "category": "dining table",
+      "yolo_saw": [
+        "laptop",
+        "chair",
+        "keyboard",
+        "mouse"
+      ],
+      "caption": "The image features a wooden chair with a laptop computer placed on its surface. The chair is positioned near a desk, and"
+    }
+  ],
+  "fn_examples": [
+    {
+      "image_id": "coco_000000190637",
+      "noun": "couch",
+      "category": "couch",
+      "match_type": "exact",
+      "yolo_saw": [
+        "couch",
+        "person",
+        "remote"
+      ],
+      "caption": "The image features a young boy sitting on a couch, holding a Wii remote in his hands. He is wearing a blue and white bla"
+    },
+    {
+      "image_id": "coco_000000334483",
+      "noun": "table",
+      "category": "dining table",
+      "match_type": "multiword",
+      "yolo_saw": [
+        "cake",
+        "person",
+        "dining table",
+        "cup",
+        "fork"
+      ],
+      "caption": "The image depicts a lively gathering of people around a dining table, where a large cake is being cut. The cake is place"
+    },
+    {
+      "image_id": "coco_000000460929",
+      "noun": "table",
+      "category": "dining table",
+      "match_type": "multiword",
+      "yolo_saw": [
+        "car",
+        "dining table",
+        "hot dog",
+        "bottle"
+      ],
+      "caption": "The image features a hot dog with a bun and mustard, placed on a piece of foil. The hot dog is accompanied by a bottle o"
+    },
+    {
+      "image_id": "coco_000000460929",
+      "noun": "car",
+      "category": "car",
+      "match_type": "exact",
+      "yolo_saw": [
+        "car",
+        "dining table",
+        "hot dog",
+        "bottle"
+      ],
+      "caption": "The image features a hot dog with a bun and mustard, placed on a piece of foil. The hot dog is accompanied by a bottle o"
+    },
+    {
+      "image_id": "coco_000000200839",
+      "noun": "truck",
+      "category": "truck",
+      "match_type": "exact",
+      "yolo_saw": [
+        "person",
+        "truck",
+        "bus"
+      ],
+      "caption": "The image features a blue and white library truck parked on the side of a street. The truck is adorned with colorful boo"
+    },
+    {
+      "image_id": "coco_000000249219",
+      "noun": "people",
+      "category": "person",
+      "match_type": "synonym",
+      "yolo_saw": [
+        "person",
+        "bus"
+      ],
+      "caption": "The image features a large red and white bus driving down a street. The bus is positioned in the middle of the scene, oc"
+    },
+    {
+      "image_id": "coco_000000373353",
+      "noun": "truck",
+      "category": "truck",
+      "match_type": "exact",
+      "yolo_saw": [
+        "truck",
+        "traffic light",
+        "bus",
+        "car",
+        "person",
+        "handbag"
+      ],
+      "caption": "The image depicts a busy city street with a yellow taxi cab driving down the road. The taxi is surrounded by various veh"
+    },
+    {
+      "image_id": "coco_000000265518",
+      "noun": "table",
+      "category": "dining table",
+      "match_type": "multiword",
+      "yolo_saw": [
+        "pizza",
+        "dining table",
+        "cup",
+        "fork"
+      ],
+      "caption": "The image features a dining table with a plate of food, which includes a sandwich and a cup of coffee. The plate is plac"
+    },
+    {
+      "image_id": "coco_000000145620",
+      "noun": "bike",
+      "category": "bicycle",
+      "match_type": "synonym",
+      "yolo_saw": [
+        "motorcycle",
+        "person"
+      ],
+      "caption": "The image features a man riding a dirt bike on a dirt road, possibly participating in a race. The dirt bike is positione"
+    }
+  ]
+}

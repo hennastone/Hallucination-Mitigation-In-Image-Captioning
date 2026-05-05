@@ -1,0 +1,56 @@
+{
+  "source_results": "outputs\\results_llava_yolo.json",
+  "yolo_quality": {
+    "recall": 0.8029556650246306,
+    "precision": 0.9022140221402214,
+    "total_gt": 609,
+    "total_tp": 489,
+    "total_miss": 120,
+    "total_extra": 53
+  },
+  "pipeline_decisions": {
+    "tp": 46,
+    "fp": 16,
+    "tn": 232,
+    "fn": 10,
+    "precision": 0.7419354838709677,
+    "recall": 0.8214285714285714,
+    "f1": 0.7796610169491526
+  },
+  "chair_metric": {
+    "before": {
+      "CHAIR_i": 0.2017167381974249,
+      "CHAIR_s": 0.2905405405405405,
+      "mentioned": 233,
+      "hallucinated": 47,
+      "sentences": 148,
+      "halluc_sentences": 43
+    },
+    "after": {
+      "CHAIR_i": 0.0658682634730539,
+      "CHAIR_s": 0.07936507936507936,
+      "mentioned": 167,
+      "hallucinated": 11,
+      "sentences": 126,
+      "halluc_sentences": 10
+    }
+  },
+  "cider_metric": {
+    "before": 1.9284473830883553,
+    "after": 1.7625783616820516,
+    "delta": -0.16586902140630366,
+    "use_length_penalty": false,
+    "sigma": 6.0
+  },
+  "bleu_metric": {
+    "n": 4,
+    "before": 0.042401868318427634,
+    "after": 0.09111892103917121,
+    "delta": 0.04871705272074358
+  },
+  "meteor_metric": {
+    "before": 0.44634253743094804,
+    "after": 0.46793680940503807,
+    "delta": 0.02159427197409003
+  }
+}

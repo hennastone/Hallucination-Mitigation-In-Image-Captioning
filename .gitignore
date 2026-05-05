@@ -1,0 +1,7 @@
+coco2017/
+outputs/llava
+outputs/instructblip
+*.pt
+__pycache__/
+*.zip
+*.txt

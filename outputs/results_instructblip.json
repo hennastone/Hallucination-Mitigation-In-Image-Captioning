@@ -1,0 +1,3306 @@
+[
+  {
+    "image_id": "coco_000000301061",
+    "original_caption": "In an outdoor setting near a truck or trailer with open doors, there is an elephant standing inside one of them while being fed by its handler using hay from another doorway nearby. The man holding onto the end of the rope leading to the elephants' head appears focused on his task as he guides it into position for feeding time. A person wearing jeans can be seen walking towards him, possibly approaching to assist during the process. Additionally, two",
+    "extracted_nouns": [
+      "handler",
+      "rope",
+      "task",
+      "setting",
+      "jean",
+      "head",
+      "person",
+      "elephant",
+      "end",
+      "time",
+      "doorway",
+      "hay",
+      "door",
+      "man",
+      "process",
+      "truck",
+      "trailer"
+    ],
+    "detected_objects": [
+      "person"
+    ],
+    "confirmed_nouns": [
+      "person",
+      "man"
+    ],
+    "non_detectable_nouns": [
+      "handler",
+      "rope",
+      "task",
+      "setting",
+      "jean",
+      "head",
+      "end",
+      "time",
+      "doorway",
+      "hay",
+      "door",
+      "process",
+      "trailer"
+    ],
+    "hallucinated_nouns": [
+      "elephant",
+      "truck"
+    ],
+    "match_details": {
+      "person": "exact",
+      "man": "synonym"
+    },
+    "corrected_caption": "In an outdoor setting or trailer with open doors, there is standing inside one of them while being fed by its handler using hay from another doorway nearby. The man holding onto the end of the rope leading to the elephants' head appears focused on his task as he guides it into position for feeding time. A person wearing jeans can be seen walking towards him, possibly approaching to assist during the process. Additionally, two.",
+    "figure_path": "outputs\\instructblip\\coco_000000301061_result.png",
+    "coco_file": "000000301061.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A person is moving green hay towards an elephant that is inside the back of a white truck.",
+      "A man pulls an elephant out of a truck.",
+      "An elephant in the back of a truck trailer.",
+      "An elephant is being fed while in a truck.",
+      "There is an elephant in side a truck trying to come out"
+    ]
+  },
+  {
+    "image_id": "coco_000000261982",
+    "original_caption": "In a street setting with cars parked on either side of it, there is an individual performing skateboard tricks while riding his board downhill near some trees. The person wearing jeans can be seen doing flips or other stunts as he navigates through traffic along the roadway. There are several vehicles visible around him: two red cars, one blue car, and another vehicle that appears to have been involved in an accident nearby. Additionally, there's also",
+    "extracted_nouns": [
+      "accident",
+      "jean",
+      "traffic",
+      "stunt",
+      "street",
+      "person",
+      "board",
+      "skateboard",
+      "car",
+      "vehicle",
+      "flip",
+      "tree",
+      "trick",
+      "roadway"
+    ],
+    "detected_objects": [
+      "skateboard",
+      "car",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "person",
+      "skateboard",
+      "car",
+      "vehicle"
+    ],
+    "non_detectable_nouns": [
+      "accident",
+      "jean",
+      "traffic",
+      "stunt",
+      "street",
+      "board",
+      "flip",
+      "tree",
+      "trick",
+      "roadway"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "person": "exact",
+      "skateboard": "exact",
+      "car": "exact",
+      "vehicle": "synonym"
+    },
+    "corrected_caption": "In a street setting with cars parked on either side of it, there is an individual performing skateboard tricks while riding his board downhill near some trees. The person wearing jeans can be seen doing flips or other stunts as he navigates through traffic along the roadway. There are several vehicles visible around him: two red cars, one blue car, and another vehicle that appears to have been involved in an accident nearby. Additionally, there's also",
+    "figure_path": "outputs\\instructblip\\coco_000000261982_result.png",
+    "coco_file": "000000261982.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A man flying through the air while riding a skateboard.",
+      "a guy having a spill on his skate board",
+      "A person on a skateboard does a flip in a parking lot.",
+      "A person is riding on a skateboard on the street.",
+      "a person on a skate board does a trick "
+    ]
+  },
+  {
+    "image_id": "coco_000000273760",
+    "original_caption": "In an outdoor tennis court setting, a man wearing blue clothing is holding his racket while standing on grassy ground near some white lines that mark boundaries for play. He appears to be preparing himself or waiting patiently before taking action during gameplay. The surrounding area includes several other players who are also engaged with various activities related to playing tennis. There may even be additional people watching from nearby stands as they follow along with the match's progress. Overall, it seems like",
+    "extracted_nouns": [
+      "setting",
+      "boundary",
+      "play",
+      "court",
+      "player",
+      "racket",
+      "action",
+      "stand",
+      "gameplay",
+      "progress",
+      "ground",
+      "tennis",
+      "man",
+      "people",
+      "clothing"
+    ],
+    "detected_objects": [
+      "tennis racket",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "player",
+      "racket",
+      "man",
+      "people"
+    ],
+    "non_detectable_nouns": [
+      "setting",
+      "boundary",
+      "play",
+      "court",
+      "action",
+      "stand",
+      "gameplay",
+      "progress",
+      "ground",
+      "tennis",
+      "clothing"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "player": "synonym",
+      "racket": "multiword",
+      "man": "synonym",
+      "people": "synonym"
+    },
+    "corrected_caption": "In an outdoor tennis court setting, a man wearing blue clothing is holding his racket while standing on grassy ground near some white lines that mark boundaries for play. He appears to be preparing himself or waiting patiently before taking action during gameplay. The surrounding area includes several other players who are also engaged with various activities related to playing tennis. There may even be additional people watching from nearby stands as they follow along with the match's progress. Overall, it seems like",
+    "figure_path": "outputs\\instructblip\\coco_000000273760_result.png",
+    "coco_file": "000000273760.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A man standing on top of a tennis court holding a racquet.",
+      "a tennis player on a court with a racket",
+      "a man on a field with a tennis racket in his hand",
+      "A man is dressed in blue playing tennis.",
+      "a man that has a tennis racket in his hand"
+    ]
+  },
+  {
+    "image_id": "coco_000000248400",
+    "original_caption": "In a kitchen setting with pizza boxes on display, there is an excited man who has opened one of them to reveal his surprise inside: God's message written across it! The box contains various messages from different people expressing love for him or simply conveying words that are meant to be uplifting. This unexpected discovery creates excitement among those present as they share reactions and emotions about what just happened. There are also several other items visible around the room such as cups",
+    "extracted_nouns": [
+      "love",
+      "surprise",
+      "god",
+      "room",
+      "reaction",
+      "box",
+      "cup",
+      "excitement",
+      "word",
+      "item",
+      "pizza",
+      "display",
+      "discovery",
+      "emotion",
+      "man",
+      "people",
+      "kitchen",
+      "message"
+    ],
+    "detected_objects": [
+      "bowl",
+      "pizza",
+      "cup",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "cup",
+      "pizza",
+      "man",
+      "people"
+    ],
+    "non_detectable_nouns": [
+      "love",
+      "surprise",
+      "god",
+      "room",
+      "reaction",
+      "box",
+      "excitement",
+      "word",
+      "item",
+      "discovery",
+      "emotion",
+      "kitchen",
+      "message"
+    ],
+    "hallucinated_nouns": [
+      "display"
+    ],
+    "match_details": {
+      "cup": "exact",
+      "pizza": "exact",
+      "man": "synonym",
+      "people": "synonym"
+    },
+    "corrected_caption": "In a kitchen setting with pizza boxes, there is an excited man who has opened one of them to reveal his surprise inside: God's message written across it! The box contains various messages from different people expressing love for him or simply conveying words that are meant to be uplifting. This unexpected discovery creates excitement among those present as they share reactions and emotions about what just happened. There are also several other items visible around the room such as cups.",
+    "figure_path": "outputs\\instructblip\\coco_000000248400_result.png",
+    "coco_file": "000000248400.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A man opens pizza box and stares at the camera.",
+      "Man displaying open pizza box with message written on inside.",
+      "A man is pointing at a pizza box with a some words on the inner side.",
+      "A boy holding open and gesturing towards a pizza box kid with a message written on it.",
+      "a kid is showing a pizza with a joke written inside the box cover"
+    ]
+  },
+  {
+    "image_id": "coco_000000382030",
+    "original_caption": "The image features a table with various items placed on it: an umbrella (red), two pairs of black shoes that are wrapped up for storage or transportation purposes, some plastic bags containing hair extensions, as well as other miscellaneous household items such as cups, balls, and pots. This collection of belongings is arranged neatly across the surface area of the glass-topped dining room table. It appears to be part of someone's personal space",
+    "extracted_nouns": [
+      "dining",
+      "bag",
+      "glass",
+      "table",
+      "collection",
+      "extension",
+      "purpose",
+      "surface",
+      "cup",
+      "ball",
+      "belonging",
+      "pot",
+      "storage",
+      "red",
+      "room",
+      "household",
+      "shoe",
+      "hair",
+      "space",
+      "item",
+      "umbrella",
+      "transportation"
+    ],
+    "detected_objects": [
+      "book",
+      "person"
+    ],
+    "confirmed_nouns": [],
+    "non_detectable_nouns": [
+      "dining",
+      "collection",
+      "extension",
+      "purpose",
+      "surface",
+      "belonging",
+      "storage",
+      "red",
+      "room",
+      "household",
+      "shoe",
+      "hair",
+      "space",
+      "item",
+      "transportation"
+    ],
+    "hallucinated_nouns": [
+      "bag",
+      "glass",
+      "table",
+      "cup",
+      "ball",
+      "pot",
+      "umbrella"
+    ],
+    "match_details": {},
+    "corrected_caption": "there is,, and a pair of black shoes on it.",
+    "figure_path": "outputs\\instructblip\\coco_000000382030_result.png",
+    "coco_file": "000000382030.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A wig sitting next to a pair of shoes on top of a table.",
+      "Items are sitting about for Chinese dress up fashion.",
+      "A cluttered collection of various items including a wig, shoes, umbrella and a photo.",
+      "A pair of sandals, an umbrellas and other items are piled onto a table.",
+      "A table full of many diffrent house hold items"
+    ]
+  },
+  {
+    "image_id": "coco_000000405691",
+    "original_caption": "The dining table is set with a variety of items that create an inviting atmosphere for guests to enjoy dinner together or have some fun while eating bread rolls from two different bottles placed on it. There are several wine glasses arranged around the tabletop along with plates filled with food such as pasta salad bowls, which add colorful accents to the setting. A vase containing flowers can also be seen near one end of the table, adding another decorative element",
+    "extracted_nouns": [
+      "setting",
+      "dining",
+      "pasta",
+      "dinner",
+      "glass",
+      "end",
+      "table",
+      "vase",
+      "flower",
+      "variety",
+      "bottle",
+      "wine",
+      "bowl",
+      "food",
+      "tabletop",
+      "salad",
+      "bread",
+      "atmosphere",
+      "element",
+      "accent",
+      "plate",
+      "roll",
+      "fun",
+      "guest",
+      "item"
+    ],
+    "detected_objects": [
+      "dining table",
+      "bottle",
+      "orange",
+      "potted plant",
+      "wine glass",
+      "fork",
+      "bowl"
+    ],
+    "confirmed_nouns": [
+      "glass",
+      "table",
+      "flower",
+      "bottle",
+      "bowl"
+    ],
+    "non_detectable_nouns": [
+      "setting",
+      "dining",
+      "pasta",
+      "dinner",
+      "end",
+      "variety",
+      "wine",
+      "food",
+      "tabletop",
+      "salad",
+      "bread",
+      "atmosphere",
+      "element",
+      "accent",
+      "plate",
+      "roll",
+      "fun",
+      "guest",
+      "item"
+    ],
+    "hallucinated_nouns": [
+      "vase"
+    ],
+    "match_details": {
+      "glass": "multiword",
+      "table": "multiword",
+      "flower": "synonym",
+      "bottle": "exact",
+      "bowl": "exact"
+    },
+    "corrected_caption": "The dining table is set with a variety of items that create an inviting atmosphere for guests to enjoy dinner together or have some fun while eating bread rolls from two different bottles placed on it. There are several wine glasses arranged around the tabletop along with plates filled with food such as pasta salad bowls, which add colorful accents to the setting. containing flowers can also be seen near one end of the table, adding another decorative element.",
+    "figure_path": "outputs\\instructblip\\coco_000000405691_result.png",
+    "coco_file": "000000405691.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "Glasses of wine, salad and french bread on a wooden table. ",
+      "A table with dishes, wine glasses, and a wine bottle.",
+      "there is whine and bread on this table",
+      "A photo of a table at a nice restaurant with glasses of wine.",
+      "A table with breadsticks and three parcially filled glasses of wine and a wine bottle."
+    ]
+  },
+  {
+    "image_id": "coco_000000029596",
+    "original_caption": "In a cozy living room setting, there is an orange couch situated near two dining tables with chairs placed around them. The walls are painted yellow to match the color of the furniture, creating a warm atmosphere for relaxation or social gatherings. A television can be seen mounted on one wall, providing entertainment options while enjoying meals together. Additionally, several vases decorate various parts of the space, adding visual appeal as well as functional purposes such as holding flowers or",
+    "extracted_nouns": [
+      "setting",
+      "dining",
+      "table",
+      "purpose",
+      "option",
+      "flower",
+      "couch",
+      "television",
+      "living",
+      "chair",
+      "gathering",
+      "appeal",
+      "wall",
+      "meal",
+      "vas",
+      "room",
+      "entertainment",
+      "relaxation",
+      "atmosphere",
+      "furniture",
+      "space"
+    ],
+    "detected_objects": [
+      "couch",
+      "dining table",
+      "chair",
+      "potted plant",
+      "tv",
+      "book",
+      "vase",
+      "bowl"
+    ],
+    "confirmed_nouns": [
+      "table",
+      "flower",
+      "couch",
+      "television",
+      "chair"
+    ],
+    "non_detectable_nouns": [
+      "setting",
+      "dining",
+      "purpose",
+      "option",
+      "living",
+      "gathering",
+      "appeal",
+      "wall",
+      "meal",
+      "vas",
+      "room",
+      "entertainment",
+      "relaxation",
+      "atmosphere",
+      "furniture",
+      "space"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "table": "multiword",
+      "flower": "synonym",
+      "couch": "exact",
+      "television": "synonym",
+      "chair": "exact"
+    },
+    "corrected_caption": "In a cozy living room setting, there is an orange couch situated near two dining tables with chairs placed around them. The walls are painted yellow to match the color of the furniture, creating a warm atmosphere for relaxation or social gatherings. A television can be seen mounted on one wall, providing entertainment options while enjoying meals together. Additionally, several vases decorate various parts of the space, adding visual appeal as well as functional purposes such as holding flowers or",
+    "figure_path": "outputs\\instructblip\\coco_000000029596_result.png",
+    "coco_file": "000000029596.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A room with a couch, table set with dinnerware and a television. ",
+      "A comfortable hotel room featuring a big screen television.",
+      "a small room with living room and dining room stuff",
+      "A nicely decorated living room and dining area.",
+      "An entertainment room set up with a table for two for coffee"
+    ]
+  },
+  {
+    "image_id": "coco_000000076547",
+    "original_caption": "In a train station setting, there is an elderly man sitting on one of several wooden benches near tables with food items placed upon them. He appears to be enjoying his meal while waiting for something or simply taking time out from traveling by rail. The area around him features various people walking through it as well as bicycles parked nearby. There are also multiple signs visible throughout the space that provide information about transportation options available within the terminal building. Overall, the scene",
+    "extracted_nouns": [
+      "setting",
+      "table",
+      "option",
+      "time",
+      "sign",
+      "bicycle",
+      "information",
+      "man",
+      "food",
+      "people",
+      "meal",
+      "building",
+      "station",
+      "rail",
+      "space",
+      "item",
+      "bench",
+      "train",
+      "transportation"
+    ],
+    "detected_objects": [
+      "backpack",
+      "person",
+      "dining table",
+      "bicycle",
+      "laptop",
+      "bench",
+      "train"
+    ],
+    "confirmed_nouns": [
+      "table",
+      "bicycle",
+      "man",
+      "people",
+      "bench",
+      "train"
+    ],
+    "non_detectable_nouns": [
+      "setting",
+      "option",
+      "time",
+      "information",
+      "food",
+      "meal",
+      "building",
+      "station",
+      "rail",
+      "space",
+      "item",
+      "transportation"
+    ],
+    "hallucinated_nouns": [
+      "sign"
+    ],
+    "match_details": {
+      "table": "multiword",
+      "bicycle": "exact",
+      "man": "synonym",
+      "people": "synonym",
+      "bench": "exact",
+      "train": "exact"
+    },
+    "corrected_caption": "In a train station setting, there is an elderly man sitting on one of several wooden benches near tables with food items placed upon them. He appears to be enjoying his meal while waiting for something or simply taking time out from traveling by rail. The area around him features various people walking through it as well as bicycles parked nearby. There are also multiple signs visible throughout the space that provide information about transportation options available within the terminal building. Overall, the scene.",
+    "figure_path": "outputs\\instructblip\\coco_000000076547_result.png",
+    "coco_file": "000000076547.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "the man is working on his laptop while he waits for the train.",
+      "A man in a button up shirt sitting by himself. ",
+      "a male in a white shirt a bicycle and an orange and white train",
+      "A man operates a laptop at a table in a train station.",
+      "there is a man sitting at a table using a lap top"
+    ]
+  },
+  {
+    "image_id": "coco_000000056344",
+    "original_caption": "The image features a desk with two computer monitors side by side on it, along with various electronic devices such as keyboards, mice, phones, remotes, and other items scattered around them. There are also several books placed near or next to some of these electronics. Overall, there is an organized setup for working efficiently while using multiple screens simultaneously. This arrangement allows users to multitask more effectively than when only one screen was available. Additionally, having accessories like",
+    "extracted_nouns": [
+      "mouse",
+      "electronic",
+      "device",
+      "remote",
+      "monitor",
+      "arrangement",
+      "keyboard",
+      "computer",
+      "desk",
+      "phone",
+      "accessory",
+      "screen",
+      "book",
+      "setup",
+      "item",
+      "user"
+    ],
+    "detected_objects": [
+      "cell phone",
+      "keyboard",
+      "tv",
+      "mouse"
+    ],
+    "confirmed_nouns": [
+      "mouse",
+      "monitor",
+      "keyboard",
+      "phone",
+      "screen"
+    ],
+    "non_detectable_nouns": [
+      "electronic",
+      "device",
+      "arrangement",
+      "accessory",
+      "setup",
+      "item",
+      "user"
+    ],
+    "hallucinated_nouns": [
+      "remote",
+      "computer",
+      "desk",
+      "book"
+    ],
+    "match_details": {
+      "mouse": "exact",
+      "monitor": "synonym",
+      "keyboard": "exact",
+      "phone": "multiword",
+      "screen": "synonym"
+    },
+    "corrected_caption": "The image features monitors side by side on it, along with various electronic devices such as keyboards, mice, phones, remotes and other items scattered around them. There are also several books placed near or next to some of these electronics. Overall, there is an organized setup for working efficiently while using multiple screens simultaneously. This arrangement allows users to multitask more effectively than when only one screen was available. Additionally, having accessories like.",
+    "figure_path": "outputs\\instructblip\\coco_000000056344_result.png",
+    "coco_file": "000000056344.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "Two computer monitors on a desk with a keyboard and mouse",
+      "Looking down at a desktop with two monitors, a key board, mouse and cell phones on it.",
+      "A view of a work desk complete with computers and camera.",
+      "a couple of monitors are on a desk",
+      "a desk with a keyboard, mouse and two monitors on it "
+    ]
+  },
+  {
+    "image_id": "coco_000000080274",
+    "original_caption": "In an enclosed area surrounded by trees, there are two elephants standing next to each other near a fence or barrier that separates them from one another. The larger of these animals is gray-colored while its smaller companion appears more brownish with some white patches on it. Both creatures seem content as they stand close together underneath shade provided by nearby foliage. There may be additional elements within the environment such as plants growing around the perimeter of",
+    "extracted_nouns": [
+      "content",
+      "perimeter",
+      "barrier",
+      "companion",
+      "fence",
+      "elephant",
+      "plant",
+      "foliage",
+      "environment",
+      "creature",
+      "tree",
+      "animal",
+      "patch",
+      "element",
+      "shade"
+    ],
+    "detected_objects": [
+      "elephant"
+    ],
+    "confirmed_nouns": [
+      "elephant"
+    ],
+    "non_detectable_nouns": [
+      "content",
+      "perimeter",
+      "barrier",
+      "companion",
+      "fence",
+      "foliage",
+      "environment",
+      "creature",
+      "tree",
+      "animal",
+      "patch",
+      "element",
+      "shade"
+    ],
+    "hallucinated_nouns": [
+      "plant"
+    ],
+    "match_details": {
+      "elephant": "exact"
+    },
+    "corrected_caption": "In an enclosed area surrounded by trees, there are two elephants standing next to each other near a fence or barrier that separates them from one another. The larger of these animals is gray-colored while its smaller companion appears more brownish with some white patches on it. Both creatures seem content as they stand close together underneath shade provided by nearby foliage. There may be additional elements within the environment such as plants growing around the perimeter.",
+    "figure_path": "outputs\\instructblip\\coco_000000080274_result.png",
+    "coco_file": "000000080274.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "Two elephants that are standing next to each other.",
+      "A mama elephant and her baby inside a fence.",
+      "A large elephant standing next to a smaller elephant.",
+      "Elephant mama and baby in their zoo enclosure.",
+      "A mother elephant and her baby are standing alongside a dry water pool."
+    ]
+  },
+  {
+    "image_id": "coco_000000263474",
+    "original_caption": "In a bathroom setting, there is an unusual toilet seat cover that has been decorated with colorful fabric patches or quilts on top of it. The brightly colored design adds some personality and creativity to what might otherwise be considered just another plain white toilette. Additionally, various items are scattered around the room: two cups can be seen near each other next to one wall; while a trash bin sits nearby as well. A television set also",
+    "extracted_nouns": [
+      "cover",
+      "toilette",
+      "creativity",
+      "room",
+      "toilet",
+      "television",
+      "cup",
+      "seat",
+      "bin",
+      "quilt",
+      "item",
+      "fabric",
+      "patch",
+      "design",
+      "wall",
+      "personality",
+      "bathroom",
+      "trash"
+    ],
+    "detected_objects": [
+      "toilet"
+    ],
+    "confirmed_nouns": [
+      "toilet"
+    ],
+    "non_detectable_nouns": [
+      "cover",
+      "toilette",
+      "creativity",
+      "room",
+      "bin",
+      "quilt",
+      "item",
+      "fabric",
+      "patch",
+      "design",
+      "wall",
+      "personality",
+      "bathroom",
+      "trash"
+    ],
+    "hallucinated_nouns": [
+      "television",
+      "cup",
+      "seat"
+    ],
+    "match_details": {
+      "toilet": "exact"
+    },
+    "corrected_caption": "In a bathroom setting, there is cover that has been decorated with colorful fabric patches or quilts on top of it. The brightly colored design adds some personality and creativity to what might otherwise be considered just another plain white toilette. Additionally, various items are scattered around the room: two cups can be seen near each other next to one wall; while a trash bin sits nearby as well. set also.",
+    "figure_path": "outputs\\instructblip\\coco_000000263474_result.png",
+    "coco_file": "000000263474.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A bathroom area with a toilet, trashcan and dresser.",
+      "A bathroom toilet seat lid is highly decorated.",
+      "The toilet seat cover is made up of many colors.",
+      "A toilet decorated with a colorful quilted top.",
+      "An ordinary bathroom with a toilet and trash bin."
+    ]
+  },
+  {
+    "image_id": "coco_000000384350",
+    "original_caption": "The scene features a large white airplane parked on an asphalt runway with its wing visible from above. There are also smaller planes nearby that appear to be part of the same fleet or possibly belonging to different companies. In addition to these aircrafts, there is another plane located further away near one end of the tarmac area. This diverse collection of jets creates a vibrant atmosphere for aviation enthusiasts who might appreciate seeing various types of commercial passenger planes",
+    "extracted_nouns": [
+      "aviation",
+      "enthusiast",
+      "atmosphere",
+      "end",
+      "airplane",
+      "runway",
+      "aircraft",
+      "passenger",
+      "asphalt",
+      "wing",
+      "fleet",
+      "plane",
+      "collection",
+      "company",
+      "tarmac",
+      "jet",
+      "addition"
+    ],
+    "detected_objects": [
+      "airplane"
+    ],
+    "confirmed_nouns": [
+      "airplane",
+      "aircraft",
+      "plane",
+      "jet"
+    ],
+    "non_detectable_nouns": [
+      "aviation",
+      "enthusiast",
+      "atmosphere",
+      "end",
+      "runway",
+      "passenger",
+      "asphalt",
+      "wing",
+      "fleet",
+      "collection",
+      "company",
+      "tarmac",
+      "addition"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "airplane": "exact",
+      "aircraft": "synonym",
+      "plane": "synonym",
+      "jet": "synonym"
+    },
+    "corrected_caption": "The scene features a large white airplane parked on an asphalt runway with its wing visible from above. There are also smaller planes nearby that appear to be part of the same fleet or possibly belonging to different companies. In addition to these aircrafts, there is another plane located further away near one end of the tarmac area. This diverse collection of jets creates a vibrant atmosphere for aviation enthusiasts who might appreciate seeing various types of commercial passenger planes",
+    "figure_path": "outputs\\instructblip\\coco_000000384350_result.png",
+    "coco_file": "000000384350.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "a white and red plane parked on a tarmac",
+      "A large airliner with a kangaroo on the tail wing.",
+      "A commercial airplane sits on a runway at an airport. ",
+      "A large jetliner sitting on top of an airport runway.",
+      "A red and white plane sitting on a runway."
+    ]
+  },
+  {
+    "image_id": "coco_000000038829",
+    "original_caption": "In a busy city street, two young men are riding on top of each other's bicycles while wearing school uniform shirts with white collars. The cyclists appear to be enjoying themselves as they navigate through traffic amidst various vehicles such as motorcycles, scooters, cars, trams, buses, vans, mopeds, and even an ambulance. There is also another person walking nearby who appears unaware or uninterested",
+    "extracted_nouns": [
+      "shirt",
+      "collar",
+      "scooter",
+      "street",
+      "moped",
+      "cyclist",
+      "motorcycle",
+      "bicycle",
+      "bus",
+      "traffic",
+      "ambulance",
+      "man",
+      "uniform",
+      "city",
+      "person",
+      "van",
+      "car",
+      "vehicle",
+      "school",
+      "tram"
+    ],
+    "detected_objects": [
+      "motorcycle",
+      "bicycle",
+      "tv",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "scooter",
+      "motorcycle",
+      "bicycle",
+      "man",
+      "person"
+    ],
+    "non_detectable_nouns": [
+      "shirt",
+      "collar",
+      "street",
+      "moped",
+      "cyclist",
+      "traffic",
+      "ambulance",
+      "uniform",
+      "city",
+      "van",
+      "school",
+      "tram"
+    ],
+    "hallucinated_nouns": [
+      "bus",
+      "car",
+      "vehicle"
+    ],
+    "match_details": {
+      "scooter": "synonym",
+      "motorcycle": "exact",
+      "bicycle": "exact",
+      "man": "synonym",
+      "person": "exact"
+    },
+    "corrected_caption": "a man and a woman are riding a bicycle together in a city street",
+    "figure_path": "outputs\\instructblip\\coco_000000038829_result.png",
+    "coco_file": "000000038829.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A man riding a bicycle with a boy on the back of it.",
+      "a man on his bike with his friend riding on the back",
+      "Two men ride a big along a busy street.",
+      "Two boys riding on a single bicycle on a city street ",
+      "Two men are on a bicycle and a third is on a scooter."
+    ]
+  },
+  {
+    "image_id": "coco_000000287545",
+    "original_caption": "In an enclosed space within a building or zoo exhibit area, there are two giraffes standing next to each other near some wooden beams that have been placed on top of them for support. The larger adult giraffe is positioned slightly closer to one side while its baby counterpart stands beside it. Both animals appear calm as they stand together amidst various elements such as walls, fences, chains, ropes, and even furniture pieces like couches scattered",
+    "extracted_nouns": [
+      "baby",
+      "giraffe",
+      "couch",
+      "fence",
+      "exhibit",
+      "adult",
+      "animal",
+      "wall",
+      "beam",
+      "zoo",
+      "chain",
+      "piece",
+      "building",
+      "counterpart",
+      "element",
+      "support",
+      "furniture",
+      "rope",
+      "space"
+    ],
+    "detected_objects": [
+      "giraffe"
+    ],
+    "confirmed_nouns": [
+      "giraffe"
+    ],
+    "non_detectable_nouns": [
+      "baby",
+      "fence",
+      "exhibit",
+      "animal",
+      "wall",
+      "beam",
+      "zoo",
+      "chain",
+      "piece",
+      "building",
+      "counterpart",
+      "element",
+      "support",
+      "furniture",
+      "rope",
+      "space"
+    ],
+    "hallucinated_nouns": [
+      "couch",
+      "adult"
+    ],
+    "match_details": {
+      "giraffe": "exact"
+    },
+    "corrected_caption": "The giraffe is standing in a zoo enclosure with a baby giraffe, and there is a log in the enclosure.",
+    "figure_path": "outputs\\instructblip\\coco_000000287545_result.png",
+    "coco_file": "000000287545.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A couple of giraffe standing in a building.",
+      "Two giraffes look over a railing blockade. ",
+      "A couple of giraffe standing next to each other.",
+      "Two giraffes have a big log in their enclosure.",
+      "A large and small giraffe are looking at something while standing next to a log."
+    ]
+  },
+  {
+    "image_id": "coco_000000365642",
+    "original_caption": "In a black-and-white photograph taken on an urban street corner during nighttime hours, there is a woman sitting down next to her car with its hood open. She appears to be using it as a makeshift seat or resting area while waiting for something else. The surrounding environment includes several cars parked along both sides of the roadway near buildings that are partially visible behind them. There's also another person walking by who seems unaware of what has happened around him/",
+    "extracted_nouns": [
+      "photograph",
+      "street",
+      "person",
+      "woman",
+      "car",
+      "environment",
+      "building",
+      "hood",
+      "corner",
+      "roadway",
+      "seat",
+      "hour"
+    ],
+    "detected_objects": [
+      "toilet",
+      "car",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "person",
+      "woman",
+      "car"
+    ],
+    "non_detectable_nouns": [
+      "photograph",
+      "street",
+      "environment",
+      "building",
+      "hood",
+      "corner",
+      "roadway",
+      "hour"
+    ],
+    "hallucinated_nouns": [
+      "seat"
+    ],
+    "match_details": {
+      "person": "exact",
+      "woman": "synonym",
+      "car": "exact"
+    },
+    "corrected_caption": "In a black-and-white photograph taken on an urban street corner during nighttime hours, there is a woman sitting down next to her car with its hood open. She appears to be using it as or resting area while waiting for something else. The surrounding environment includes several cars parked along both sides of the roadway near buildings that are partially visible behind them. There's also another person walking by who seems unaware of what has happened around him/.",
+    "figure_path": "outputs\\instructblip\\coco_000000365642_result.png",
+    "coco_file": "000000365642.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A young attractive woman sitting on a toilette on the side of a street.",
+      "A person sitting on a stool on the street.",
+      "A woman sitting on a bucket on the side of a street. ",
+      "A woman is sitting on a stool on a sidewalk.",
+      "A woman in a coat, sitting outside on a toilet."
+    ]
+  },
+  {
+    "image_id": "coco_000000525286",
+    "original_caption": "In an abandoned building with a broken window frame, there is a clock hanging on one of its walls near some trees outside. The clock has red numbers that are visible from inside as well as through the partially damaged wall. This setting creates a unique atmosphere for observers to appreciate both nature's beauty and timekeeping devices within it. Additionally, several plants can be seen growing around the area where the clock hangs, adding more life to what was once considered an uninhabited",
+    "extracted_nouns": [
+      "observer",
+      "setting",
+      "device",
+      "beauty",
+      "clock",
+      "frame",
+      "plant",
+      "life",
+      "tree",
+      "building",
+      "wall",
+      "atmosphere",
+      "window",
+      "nature"
+    ],
+    "detected_objects": [
+      "clock"
+    ],
+    "confirmed_nouns": [
+      "clock"
+    ],
+    "non_detectable_nouns": [
+      "observer",
+      "setting",
+      "device",
+      "beauty",
+      "frame",
+      "life",
+      "tree",
+      "building",
+      "wall",
+      "atmosphere",
+      "window",
+      "nature"
+    ],
+    "hallucinated_nouns": [
+      "plant"
+    ],
+    "match_details": {
+      "clock": "exact"
+    },
+    "corrected_caption": "In an abandoned building with a broken window frame, there is a clock hanging on one of its walls near some trees outside. The clock has red numbers that are visible from inside as well as through the partially damaged wall. This setting creates a unique atmosphere for observers to appreciate both nature's beauty and timekeeping devices within it. Additionally, several plants can be seen growing around the area where the clock hangs, adding more life to what was once considered an uninhabited.",
+    "figure_path": "outputs\\instructblip\\coco_000000525286_result.png",
+    "coco_file": "000000525286.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A large clock  is on the wall where the paint is peeling.",
+      "A thermometer near a tiled wall beneath trees.",
+      "A measuring instrument hanging on the wall of a building who's paint is chipping.",
+      "This is a temperature gauge that is hanging outdoors. ",
+      "A clock hangs on a wall of a neglected building."
+    ]
+  },
+  {
+    "image_id": "coco_000000554595",
+    "original_caption": "In a beach setting with waves crashing on shore, there is an interesting composition of elements that includes both nature's beauty as well as human presence. The main focus lies around two surfboards lying side by side near each other along the sandy shoreline. One board appears to be brown while another one has white stripes running vertically down its length. A man can also been seen sitting next to these boards, possibly admiring or preparing them for use during his time",
+    "extracted_nouns": [
+      "wave",
+      "stripe",
+      "setting",
+      "shoreline",
+      "beauty",
+      "board",
+      "focus",
+      "nature",
+      "beach",
+      "surfboard",
+      "length",
+      "time",
+      "use",
+      "element",
+      "man",
+      "composition",
+      "shore"
+    ],
+    "detected_objects": [
+      "surfboard",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "surfboard",
+      "man"
+    ],
+    "non_detectable_nouns": [
+      "wave",
+      "stripe",
+      "setting",
+      "shoreline",
+      "beauty",
+      "board",
+      "focus",
+      "nature",
+      "beach",
+      "length",
+      "time",
+      "use",
+      "element",
+      "composition",
+      "shore"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "surfboard": "exact",
+      "man": "synonym"
+    },
+    "corrected_caption": "In a beach setting with waves crashing on shore, there is an interesting composition of elements that includes both nature's beauty as well as human presence. The main focus lies around two surfboards lying side by side near each other along the sandy shoreline. One board appears to be brown while another one has white stripes running vertically down its length. A man can also been seen sitting next to these boards, possibly admiring or preparing them for use during his time",
+    "figure_path": "outputs\\instructblip\\coco_000000554595_result.png",
+    "coco_file": "000000554595.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A man laying on top of a sandy beach laying next to a surfboard.",
+      "A man laying on the beach next to a surfboard.",
+      "A man sits on a shore with his surfboard. ",
+      "A man in a blue shirt laying next to a yellow surfboard.",
+      "a close up of a person sitting on a beach next to a surf board"
+    ]
+  },
+  {
+    "image_id": "coco_000000023272",
+    "original_caption": "In an outdoor setting near a house or building with plants growing around it, there is a black Mercedes car parked on its side facing away from us. On top of that vehicle's hood resting comfortably lies a cat who appears to be enjoying itself while sunbathing. The cat has orange fur coloration, which adds visual interest to the scene as well as contrast against the dark background of the car. A potted plant can also been seen nearby, adding",
+    "extracted_nouns": [
+      "mercede",
+      "setting",
+      "plant",
+      "car",
+      "coloration",
+      "vehicle",
+      "fur",
+      "interest",
+      "house",
+      "hood",
+      "contrast",
+      "cat"
+    ],
+    "detected_objects": [
+      "cat",
+      "car"
+    ],
+    "confirmed_nouns": [
+      "car",
+      "vehicle",
+      "cat"
+    ],
+    "non_detectable_nouns": [
+      "mercede",
+      "setting",
+      "coloration",
+      "fur",
+      "interest",
+      "house",
+      "hood",
+      "contrast"
+    ],
+    "hallucinated_nouns": [
+      "plant"
+    ],
+    "match_details": {
+      "car": "exact",
+      "vehicle": "synonym",
+      "cat": "exact"
+    },
+    "corrected_caption": "In an outdoor setting near a house or building with plants growing around it, there is a black Mercedes car parked on its side facing away from us. On top of that vehicle's hood resting comfortably lies a cat who appears to be enjoying itself while sunbathing. The cat has orange fur coloration, which adds visual interest to the scene as well as contrast against the dark background of the car. can also been seen nearby, adding.",
+    "figure_path": "outputs\\instructblip\\coco_000000023272_result.png",
+    "coco_file": "000000023272.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A Calico cat laying on the hood of a Mercedes.",
+      "a cat is sitting on the hood of a car\n",
+      "a cat is sleeping on the hood of a car",
+      "A calico cat sits on  the hood of a black car.",
+      "A calico cat with eyes closed is perched upon a Mercedes."
+    ]
+  },
+  {
+    "image_id": "coco_000000363207",
+    "original_caption": "In a wedding setting, there is an attractive white cake with multiple tiers on display near some chairs placed around it. The bride stands next to her groom as they admire the beautifully decorated dessert together. A man wearing glasses can be seen standing nearby them while another person sits across from him. There are also several other people present throughout the room who appear engaged or interested by what's happening within that area of the party space. Over",
+    "extracted_nouns": [
+      "wedding",
+      "setting",
+      "party",
+      "person",
+      "room",
+      "glass",
+      "chair",
+      "cake",
+      "dessert",
+      "groom",
+      "tier",
+      "display",
+      "space",
+      "bride",
+      "man",
+      "people"
+    ],
+    "detected_objects": [
+      "person",
+      "dining table",
+      "cup",
+      "chair",
+      "cake",
+      "wine glass",
+      "bowl"
+    ],
+    "confirmed_nouns": [
+      "person",
+      "glass",
+      "chair",
+      "cake",
+      "man",
+      "people"
+    ],
+    "non_detectable_nouns": [
+      "wedding",
+      "setting",
+      "party",
+      "room",
+      "dessert",
+      "groom",
+      "tier",
+      "space",
+      "bride"
+    ],
+    "hallucinated_nouns": [
+      "display"
+    ],
+    "match_details": {
+      "person": "exact",
+      "glass": "multiword",
+      "chair": "exact",
+      "cake": "exact",
+      "man": "synonym",
+      "people": "synonym"
+    },
+    "corrected_caption": "In a wedding setting, there is an attractive white cake with multiple tiers near some chairs placed around it. The bride stands next to her groom as they admire the beautifully decorated dessert together. A man wearing glasses can be seen standing nearby them while another person sits across from him. There are also several other people present throughout the room who appear engaged or interested by what's happening within that area of the party space. Over.",
+    "figure_path": "outputs\\instructblip\\coco_000000363207_result.png",
+    "coco_file": "000000363207.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A newly married couple sharing a piece of there wedding cake.",
+      "The bride and groom stand behind a square, multi-layer wedding cake.",
+      "A newly married couple standing next to a four layer wedding cake.",
+      "A new husband and wife feeding each other wedding cake as a photographer takes pictures. ",
+      "A just married coule feed each other cake while a photographer takes photos."
+    ]
+  },
+  {
+    "image_id": "coco_000000555005",
+    "original_caption": "In a black-and-white photograph of an animal sleeping on its side next to a bed with books scattered around it, there is also another dog lying down near one end of the room. The animals are restful as they take up most of the space available for them within the confines of the small area where they have chosen to lay down. A bookshelf can be seen partially visible behind some of these dogs, showcasing various titles that might interest readers or provide information about",
+    "extracted_nouns": [
+      "photograph",
+      "room",
+      "confine",
+      "dog",
+      "bed",
+      "end",
+      "information",
+      "book",
+      "reader",
+      "animal",
+      "space",
+      "title"
+    ],
+    "detected_objects": [
+      "book",
+      "bed",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "bed",
+      "book"
+    ],
+    "non_detectable_nouns": [
+      "photograph",
+      "room",
+      "confine",
+      "end",
+      "information",
+      "reader",
+      "animal",
+      "space",
+      "title"
+    ],
+    "hallucinated_nouns": [
+      "dog"
+    ],
+    "match_details": {
+      "bed": "exact",
+      "book": "exact"
+    },
+    "corrected_caption": "In a black-and-white photograph of an animal sleeping on its side next to a bed with books scattered around it, there is also another lying down near one end of the room. The animals are restful as they take up most of the space available for them within the confines of the small area where they have chosen to lay down. A bookshelf can be seen partially visible behind some of these dogs, showcasing various titles that might interest readers or provide information about.",
+    "figure_path": "outputs\\instructblip\\coco_000000555005_result.png",
+    "coco_file": "000000555005.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "The large dog is asleep on a couch.",
+      "A large dogs comfortably sleeping on someones bed",
+      "Large dog laying down on a blanket next to a table. ",
+      "A dog is sleeping on a plaid blanket.",
+      "A black and white photo of a dog sleeping on a plaid bedspread."
+    ]
+  },
+  {
+    "image_id": "coco_000000190637",
+    "original_caption": "In a cozy living room setting with white walls, there is an adorable little boy lying on top of his mother's lap while holding two video game controllers. The child appears to be enjoying playing games together as they both sit comfortably underneath blankets that are covering them partially. A book can also been seen nearby, adding another element to the relaxing atmosphere within the family space. This picture captures a moment where parents and children bond through shared interests such as g",
+    "extracted_nouns": [
+      "mother",
+      "book",
+      "blanket",
+      "family",
+      "living",
+      "child",
+      "video",
+      "moment",
+      "interest",
+      "wall",
+      "controller",
+      "room",
+      "lap",
+      "parent",
+      "boy",
+      "atmosphere",
+      "element",
+      "bond",
+      "space"
+    ],
+    "detected_objects": [
+      "couch",
+      "remote",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "child",
+      "boy"
+    ],
+    "non_detectable_nouns": [
+      "mother",
+      "blanket",
+      "family",
+      "living",
+      "video",
+      "moment",
+      "interest",
+      "wall",
+      "controller",
+      "room",
+      "lap",
+      "parent",
+      "atmosphere",
+      "element",
+      "bond",
+      "space"
+    ],
+    "hallucinated_nouns": [
+      "book"
+    ],
+    "match_details": {
+      "child": "synonym",
+      "boy": "synonym"
+    },
+    "corrected_caption": "In a cozy living room setting with white walls, there is an adorable little boy lying on top of his mother's lap while holding two video game controllers. The child appears to be enjoying playing games together as they both sit comfortably underneath blankets that are covering them partially. can also been seen nearby, adding another element to the relaxing atmosphere within the family space. This picture captures a moment where parents and children bond through shared interests such as g.",
+    "figure_path": "outputs\\instructblip\\coco_000000190637_result.png",
+    "coco_file": "000000190637.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "a small child laying in bed playing nintendo wii",
+      "A small child lounges with a remote in his hand.",
+      "an asian baby laying down and playing wii",
+      "A little boy laying down holding a wii remote.",
+      "A young boy laying in bed holding Nintendo Wii controllers."
+    ]
+  },
+  {
+    "image_id": "coco_000000100274",
+    "original_caption": "The photograph captures a busy train yard with several trains parked on tracks next to each other near an industrial area or railroad station. There are multiple yellow cars scattered throughout the scene as well, adding more visual interest to the composition of the picture. In addition to these vehicles, there is also another truck visible nearby that completes the snapshot's transportation theme. Overall, it appears like a bustling hub for various modes of transportation: trains, automobiles,",
+    "extracted_nouns": [
+      "photograph",
+      "theme",
+      "automobile",
+      "railroad",
+      "hub",
+      "mode",
+      "station",
+      "car",
+      "vehicle",
+      "composition",
+      "track",
+      "yard",
+      "interest",
+      "snapshot",
+      "transportation",
+      "train",
+      "truck",
+      "addition"
+    ],
+    "detected_objects": [
+      "train",
+      "car"
+    ],
+    "confirmed_nouns": [
+      "automobile",
+      "car",
+      "vehicle",
+      "train"
+    ],
+    "non_detectable_nouns": [
+      "photograph",
+      "theme",
+      "railroad",
+      "hub",
+      "mode",
+      "station",
+      "composition",
+      "track",
+      "yard",
+      "interest",
+      "snapshot",
+      "transportation",
+      "addition"
+    ],
+    "hallucinated_nouns": [
+      "truck"
+    ],
+    "match_details": {
+      "automobile": "synonym",
+      "car": "exact",
+      "vehicle": "synonym",
+      "train": "exact"
+    },
+    "corrected_caption": "The image is of a train yard with a train on the tracks and parked in the lot.",
+    "figure_path": "outputs\\instructblip\\coco_000000100274_result.png",
+    "coco_file": "000000100274.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A long train traveling through a train yard.",
+      "a train on a train track next to a parking lot",
+      "An outdoor train yard area with several sets of train tracks and train cars extending down one set of tracks.",
+      "A long train pulling several cars along the tracks",
+      "A landscape view of a railroad yard and train"
+    ]
+  },
+  {
+    "image_id": "coco_000000375430",
+    "original_caption": "In a dining room setting with chairs placed around it, there is an impressive stack of pancakes on top of white plates that are neatly arranged for serving or consumption by diners. The vibrant orange color adds to the visual appeal of these delicious-looking breakfast treats. A bowl can also be seen nearby, possibly containing syrup or other condiments to complement the pancake meal. Overall, the arrangement creates a warm atmosphere perfect for",
+    "extracted_nouns": [
+      "consumption",
+      "plate",
+      "meal",
+      "room",
+      "dining",
+      "arrangement",
+      "atmosphere",
+      "chair",
+      "diner",
+      "pancake",
+      "syrup",
+      "treat",
+      "condiment",
+      "breakfast",
+      "appeal",
+      "bowl",
+      "stack"
+    ],
+    "detected_objects": [
+      "potted plant",
+      "sandwich",
+      "chair",
+      "dining table"
+    ],
+    "confirmed_nouns": [
+      "chair"
+    ],
+    "non_detectable_nouns": [
+      "consumption",
+      "plate",
+      "meal",
+      "room",
+      "dining",
+      "arrangement",
+      "atmosphere",
+      "diner",
+      "pancake",
+      "syrup",
+      "treat",
+      "condiment",
+      "breakfast",
+      "appeal",
+      "stack"
+    ],
+    "hallucinated_nouns": [
+      "bowl"
+    ],
+    "match_details": {
+      "chair": "exact"
+    },
+    "corrected_caption": "In a dining room setting with chairs placed around it, there is an impressive stack of pancakes on top of white plates that are neatly arranged for serving or consumption by diners. The vibrant orange color adds to the visual appeal of these delicious-looking breakfast treats. can also be seen nearby, possibly containing syrup or other condiments to complement the pancake meal. Overall, the arrangement creates a warm atmosphere perfect.",
+    "figure_path": "outputs\\instructblip\\coco_000000375430_result.png",
+    "coco_file": "000000375430.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A stack of pancakes that are sitting on a plate.",
+      "A pile of pancakes sitting on a plate of food.",
+      "some pancakes are stacked up on a plate",
+      "A plate of pancakes sitting on a plate on a table.",
+      "A stack of pancakes on a white plate on a table"
+    ]
+  },
+  {
+    "image_id": "coco_000000357501",
+    "original_caption": "The image features a pair of gold scissors placed on top of various colorful beads that are arranged neatly inside plastic bags or containers. There is also an assortment of other items such as glittery sequins scattered around the area near the scissor set. This collection creates a visually appealing display with multiple shades of pink, blue, yellow, green, purple, red, white, black, silver, brown, orange, turqu",
+    "extracted_nouns": [
+      "purple",
+      "sequin",
+      "bead",
+      "container",
+      "plastic",
+      "bag",
+      "glittery",
+      "silver",
+      "turqu",
+      "assortment",
+      "collection",
+      "display",
+      "gold",
+      "item",
+      "scissor",
+      "shade"
+    ],
+    "detected_objects": [
+      "scissors"
+    ],
+    "confirmed_nouns": [],
+    "non_detectable_nouns": [
+      "purple",
+      "sequin",
+      "bead",
+      "container",
+      "plastic",
+      "glittery",
+      "silver",
+      "turqu",
+      "assortment",
+      "collection",
+      "gold",
+      "item",
+      "scissor",
+      "shade"
+    ],
+    "hallucinated_nouns": [
+      "bag",
+      "display"
+    ],
+    "match_details": {},
+    "corrected_caption": "The image features a pair of gold scissors placed on top of various colorful beads that are arranged neatly inside plastic bags or containers. There is also an assortment of other items such as glittery sequins scattered around the area near the scissor set. This collection creates with multiple shades of pink, blue, yellow, green, purple, red, white, black, silver, brown, orange, turqu.",
+    "figure_path": "outputs\\instructblip\\coco_000000357501_result.png",
+    "coco_file": "000000357501.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A gold colored pair of scissors cutting into a piece of bejeweled fabric with other bejeweled items in the background.",
+      "A pair of gold scissors laying on a bag of decorations.",
+      "A pair of golden scissors are being used for crafts",
+      "A pair of golden scissors next to multiple buttons.",
+      "Fancy curved cutting gold colored scissors with decorative flowers."
+    ]
+  },
+  {
+    "image_id": "coco_000000183049",
+    "original_caption": "In a room with blue walls, there is an open bookshelf filled with various books of different sizes arranged on shelves that are placed side by side to maximize space utilization. The colorful collection includes both hardcover and paperback editions, ranging from reds to blues, greens, yellows, purples, pinks, oranges, blacks, whites, browns, grays, silvers, golds, magentas, mar",
+    "extracted_nouns": [
+      "green",
+      "black",
+      "gray",
+      "white",
+      "blue",
+      "silver",
+      "edition",
+      "book",
+      "collection",
+      "gold",
+      "utilization",
+      "purple",
+      "orange",
+      "wall",
+      "mar",
+      "size",
+      "red",
+      "room",
+      "brown",
+      "bookshelf",
+      "hardcover",
+      "pink",
+      "yellow",
+      "magenta",
+      "shelf",
+      "space"
+    ],
+    "detected_objects": [
+      "book"
+    ],
+    "confirmed_nouns": [
+      "book"
+    ],
+    "non_detectable_nouns": [
+      "green",
+      "black",
+      "gray",
+      "white",
+      "blue",
+      "silver",
+      "edition",
+      "collection",
+      "gold",
+      "utilization",
+      "purple",
+      "wall",
+      "mar",
+      "size",
+      "red",
+      "room",
+      "brown",
+      "bookshelf",
+      "hardcover",
+      "pink",
+      "yellow",
+      "magenta",
+      "shelf",
+      "space"
+    ],
+    "hallucinated_nouns": [
+      "orange"
+    ],
+    "match_details": {
+      "book": "exact"
+    },
+    "corrected_caption": "In a room with blue walls, there is an open bookshelf filled with various books of different sizes arranged on shelves that are placed side by side to maximize space utilization. The colorful collection includes both hardcover and paperback editions, ranging from reds to blues, greens, yellows, purples, pinks, oranges, blacks, whites, browns, grays, silvers, golds, magentas, mar.",
+    "figure_path": "outputs\\instructblip\\coco_000000183049_result.png",
+    "coco_file": "000000183049.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A book shelf filled with lots of colorful books.",
+      "A bookshelf laden with books and ring binders. ",
+      "a shelf with a bunch of books laying on it ",
+      "There are books on all three shelves of this book shelf.",
+      "Three level book shelve with many books in front of blue wall."
+    ]
+  },
+  {
+    "image_id": "coco_000000149622",
+    "original_caption": "In an outdoor setting under a tree canopy with green leaves surrounding it, there are two birds perched on branches of different sizes: one is brownish-gray while another appears to be black or dark gray. The larger bird seems more comfortable than its smaller counterpart as they both sit side by side among the lush foliage. There may also be some other elements present within the environment such as trees, bushes, shrubs, flowers, grassy areas, etc., but",
+    "extracted_nouns": [
+      "leaf",
+      "setting",
+      "size",
+      "canopy",
+      "flower",
+      "environment",
+      "shrub",
+      "tree",
+      "grassy",
+      "bird",
+      "foliage",
+      "counterpart",
+      "bush",
+      "element",
+      "branch"
+    ],
+    "detected_objects": [
+      "bird"
+    ],
+    "confirmed_nouns": [
+      "bird"
+    ],
+    "non_detectable_nouns": [
+      "leaf",
+      "setting",
+      "size",
+      "canopy",
+      "environment",
+      "shrub",
+      "tree",
+      "grassy",
+      "foliage",
+      "counterpart",
+      "bush",
+      "element",
+      "branch"
+    ],
+    "hallucinated_nouns": [
+      "flower"
+    ],
+    "match_details": {
+      "bird": "exact"
+    },
+    "corrected_caption": "In an outdoor setting under a tree canopy with green leaves surrounding it, there are two birds perched on branches of different sizes: one is brownish-gray while another appears to be black or dark gray. The larger bird seems more comfortable than its smaller counterpart as they both sit side by side among the lush foliage. There may also be some other elements present within the environment such as trees, bushes, shrubs, flowers, grassy areas, etc., but.",
+    "figure_path": "outputs\\instructblip\\coco_000000149622_result.png",
+    "coco_file": "000000149622.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "The birds are sitting next to each other on a tree branch,",
+      "Two small owls on a branch in a tree.",
+      "Two owls sitting on the limb of a tree.",
+      "Two birds perched up on a large tree branch.",
+      "Two owls sitting together on a tree branch."
+    ]
+  },
+  {
+    "image_id": "coco_000000484978",
+    "original_caption": "In a black-and-white photograph of an interior dining room setting, there is a woman sitting on her own at a wooden table with various utensils placed around it. She appears to be enjoying some food or drinks as she holds up what could either be a spoon or fork for emphasis while eating from one plate that's also present near her hand. The other plates are scattered across different parts of the kitchen area, suggesting they were used during meal",
+    "extracted_nouns": [
+      "photograph",
+      "emphasis",
+      "setting",
+      "plate",
+      "hand",
+      "room",
+      "dining",
+      "meal",
+      "woman",
+      "spoon",
+      "table",
+      "utensil",
+      "drink",
+      "food",
+      "kitchen"
+    ],
+    "detected_objects": [
+      "dining table",
+      "person",
+      "bottle",
+      "cup",
+      "knife",
+      "fork"
+    ],
+    "confirmed_nouns": [
+      "woman",
+      "table"
+    ],
+    "non_detectable_nouns": [
+      "photograph",
+      "emphasis",
+      "setting",
+      "plate",
+      "hand",
+      "room",
+      "dining",
+      "meal",
+      "utensil",
+      "drink",
+      "food",
+      "kitchen"
+    ],
+    "hallucinated_nouns": [
+      "spoon"
+    ],
+    "match_details": {
+      "woman": "synonym",
+      "table": "multiword"
+    },
+    "corrected_caption": "In a black-and-white photograph of an interior dining room setting, there is a woman sitting on her own at a wooden table with various utensils placed around it. She appears to be enjoying some food or drinks as she holds up what could either be or fork for emphasis while eating from one plate that's also present near her hand. The other plates are scattered across different parts of the kitchen area, suggesting they were used during meal.",
+    "figure_path": "outputs\\instructblip\\coco_000000484978_result.png",
+    "coco_file": "000000484978.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A woman sitting at a table while eating food.",
+      "A woman sitting down holding a spoon and in her hand and eating.",
+      "A woman eating at her kitchen table ",
+      "A woman has her picture taken while eating",
+      "A woman eating food at a table in a kitchen."
+    ]
+  },
+  {
+    "image_id": "coco_000000185250",
+    "original_caption": "In a park setting with grassy terrain, there is an energetic dog playing frisbee with its owner near some trees on one side of the field. The man wears orange clothing while standing next to his pet canine friend who appears focused on catching or retrieving the flying disc from mid-air. There are also two other people present nearby, both dressed casually for outdoor activities such as walking around the area. One person stands closer to the group's",
+    "extracted_nouns": [
+      "mid",
+      "disc",
+      "person",
+      "field",
+      "owner",
+      "dog",
+      "canine",
+      "frisbee",
+      "terrain",
+      "tree",
+      "park",
+      "air",
+      "man",
+      "people",
+      "friend",
+      "clothing"
+    ],
+    "detected_objects": [
+      "dog",
+      "frisbee",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "person",
+      "dog",
+      "frisbee",
+      "man",
+      "people"
+    ],
+    "non_detectable_nouns": [
+      "mid",
+      "disc",
+      "field",
+      "owner",
+      "canine",
+      "terrain",
+      "tree",
+      "park",
+      "air",
+      "friend",
+      "clothing"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "person": "exact",
+      "dog": "exact",
+      "frisbee": "exact",
+      "man": "synonym",
+      "people": "synonym"
+    },
+    "corrected_caption": "In a park setting with grassy terrain, there is an energetic dog playing frisbee with its owner near some trees on one side of the field. The man wears orange clothing while standing next to his pet canine friend who appears focused on catching or retrieving the flying disc from mid-air. There are also two other people present nearby, both dressed casually for outdoor activities such as walking around the area. One person stands closer to the group's",
+    "figure_path": "outputs\\instructblip\\coco_000000185250_result.png",
+    "coco_file": "000000185250.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A woman standing next to a  brown and white dog.",
+      "a man watches as a dig looks at a toy in the air ",
+      "A man standing in a grass field with a dog in front of him and frisbee type toys thrown in the air.",
+      "A man watches as a dog prepares to jump for a frisbee.",
+      "Frisbee in the air, a dog squatting looking up at it, and a man standing behind the dog watching it, on the grass with a tree."
+    ]
+  },
+  {
+    "image_id": "coco_000000433774",
+    "original_caption": "The black-and-white photograph features a parking meter standing on its side next to an empty street with trees visible nearby. There are also several cars parked along the roadside near the meter. In addition to these elements, there is another car that appears further down the block from where it was initially spotted by our gaze. This creates a sense of depth within the picture as we can see both close up views (the immediate surroundings) and distant perspectives (a",
+    "extracted_nouns": [
+      "photograph",
+      "block",
+      "street",
+      "car",
+      "depth",
+      "surrounding",
+      "meter",
+      "roadside",
+      "tree",
+      "sense",
+      "perspective",
+      "element",
+      "gaze",
+      "parking",
+      "addition"
+    ],
+    "detected_objects": [
+      "parking meter",
+      "car",
+      "traffic light"
+    ],
+    "confirmed_nouns": [
+      "car",
+      "meter"
+    ],
+    "non_detectable_nouns": [
+      "photograph",
+      "block",
+      "street",
+      "depth",
+      "surrounding",
+      "roadside",
+      "tree",
+      "sense",
+      "perspective",
+      "element",
+      "gaze",
+      "parking",
+      "addition"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "car": "exact",
+      "meter": "multiword"
+    },
+    "corrected_caption": "The black-and-white photograph features a parking meter standing on its side next to an empty street with trees visible nearby. There are also several cars parked along the roadside near the meter. In addition to these elements, there is another car that appears further down the block from where it was initially spotted by our gaze. This creates a sense of depth within the picture as we can see both close up views (the immediate surroundings) and distant perspectives (a",
+    "figure_path": "outputs\\instructblip\\coco_000000433774_result.png",
+    "coco_file": "000000433774.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A parking meter sitting next to a tall tree.",
+      "A dual parking meter near the grassy area of a residential area.",
+      "Two parking meters on roadside and a road sign",
+      "A black and white photo of two meters on a curb.",
+      "A street scene with a parking meter on the side."
+    ]
+  },
+  {
+    "image_id": "coco_000000012667",
+    "original_caption": "The image features a desk with various items placed on it: there is an old-fashioned telephone receiver lying next to some papers that are scattered around the tabletop area of the office space. A banana can also be seen resting near one corner of the phone's base or handset. This setup creates a unique visual contrast between modern technology like computers and phones alongside more traditional elements such as paperwork and fruits. Additionally, several books appear throughout the room,",
+    "extracted_nouns": [
+      "fruit",
+      "receiver",
+      "computer",
+      "phone",
+      "book",
+      "technology",
+      "telephone",
+      "paperwork",
+      "room",
+      "banana",
+      "paper",
+      "contrast",
+      "element",
+      "corner",
+      "office",
+      "desk",
+      "setup",
+      "base",
+      "space",
+      "item"
+    ],
+    "detected_objects": [
+      "banana"
+    ],
+    "confirmed_nouns": [
+      "banana"
+    ],
+    "non_detectable_nouns": [
+      "fruit",
+      "receiver",
+      "technology",
+      "telephone",
+      "paperwork",
+      "room",
+      "paper",
+      "contrast",
+      "element",
+      "corner",
+      "office",
+      "setup",
+      "base",
+      "space",
+      "item"
+    ],
+    "hallucinated_nouns": [
+      "computer",
+      "phone",
+      "book",
+      "desk"
+    ],
+    "match_details": {
+      "banana": "exact"
+    },
+    "corrected_caption": "a banana is sitting next to.",
+    "figure_path": "outputs\\instructblip\\coco_000000012667_result.png",
+    "coco_file": "000000012667.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "The telephone has a banana where the receiver should be.",
+      "A banana replacing the phone on an answering machine",
+      "A phone with a banana where the receiver should be.",
+      "A telephone has it receiver replaced with a banana.",
+      "A banana placed on a phone on a table."
+    ]
+  },
+  {
+    "image_id": "coco_000000363188",
+    "original_caption": "In a bustling city street during Halloween celebrations, there is an impressive display of zombies walking down the sidewalk with fake blood covering them from head to toe. The group consists mainly of young adults dressed up as undead creatures for fun or entertainment purposes. They are moving along together while enjoying themselves amidst the festivity atmosphere on that day. A car can be seen parked nearby, adding another layer of activity to the urban setting. Additionally",
+    "extracted_nouns": [
+      "setting",
+      "display",
+      "purpose",
+      "layer",
+      "street",
+      "head",
+      "blood",
+      "toe",
+      "adult",
+      "city",
+      "day",
+      "car",
+      "entertainment",
+      "halloween",
+      "celebration",
+      "atmosphere",
+      "festivity",
+      "fun",
+      "sidewalk",
+      "zombie",
+      "creature"
+    ],
+    "detected_objects": [
+      "backpack",
+      "car",
+      "cell phone",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "adult",
+      "car"
+    ],
+    "non_detectable_nouns": [
+      "setting",
+      "purpose",
+      "layer",
+      "street",
+      "head",
+      "blood",
+      "toe",
+      "city",
+      "day",
+      "entertainment",
+      "halloween",
+      "celebration",
+      "atmosphere",
+      "festivity",
+      "fun",
+      "sidewalk",
+      "zombie",
+      "creature"
+    ],
+    "hallucinated_nouns": [
+      "display"
+    ],
+    "match_details": {
+      "adult": "synonym",
+      "car": "exact"
+    },
+    "corrected_caption": "In a bustling city street during Halloween celebrations, there is of zombies walking down the sidewalk with fake blood covering them from head to toe. The group consists mainly of young adults dressed up as undead creatures for fun or entertainment purposes. They are moving along together while enjoying themselves amidst the festivity atmosphere on that day. A car can be seen parked nearby, adding another layer of activity to the urban setting. Additionally.",
+    "figure_path": "outputs\\instructblip\\coco_000000363188_result.png",
+    "coco_file": "000000363188.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "People dressed as zombies walking down the street.",
+      "A group of people walking on a city street dressed up like zombies.",
+      "Five young people are seen wearing zombie costumes.",
+      "A group of people walk down the street dressed as zombies.",
+      "A zombie apocalypse is happening on the street."
+    ]
+  },
+  {
+    "image_id": "coco_000000007818",
+    "original_caption": "In a dining room setting with an elegant table setup for two people to enjoy dinner together, there is a beautiful arrangement of flowers placed inside glasses on top of white cloth napkins that are neatly arranged across the surface of the table. The vases containing these delicate blooms add charm and sophistication to the ambiance created by the well-appointed space. A knife can be seen near one end of the long rectangular table, while another object appears closer",
+    "extracted_nouns": [
+      "arrangement",
+      "dining",
+      "dinner",
+      "glass",
+      "end",
+      "napkin",
+      "table",
+      "sophistication",
+      "flower",
+      "surface",
+      "cloth",
+      "knife",
+      "ambiance",
+      "bloom",
+      "charm",
+      "people",
+      "vas",
+      "room",
+      "setup",
+      "space"
+    ],
+    "detected_objects": [
+      "dining table",
+      "chair",
+      "knife",
+      "wine glass",
+      "vase"
+    ],
+    "confirmed_nouns": [
+      "glass",
+      "table",
+      "knife"
+    ],
+    "non_detectable_nouns": [
+      "arrangement",
+      "dining",
+      "dinner",
+      "end",
+      "napkin",
+      "sophistication",
+      "surface",
+      "cloth",
+      "ambiance",
+      "bloom",
+      "charm",
+      "vas",
+      "room",
+      "setup",
+      "space"
+    ],
+    "hallucinated_nouns": [
+      "flower",
+      "people"
+    ],
+    "match_details": {
+      "glass": "multiword",
+      "table": "multiword",
+      "knife": "exact"
+    },
+    "corrected_caption": "In a dining room setting with an elegant table setup for two to enjoy dinner together, there is a beautiful arrangement of flowers placed inside glasses on top of white cloth napkins that are neatly arranged across the surface of the table. The vases containing these delicate blooms add charm and sophistication to the ambiance created by the well-appointed space. A knife can be seen near one end of the long rectangular table, while another object appears closer.",
+    "figure_path": "outputs\\instructblip\\coco_000000007818_result.png",
+    "coco_file": "000000007818.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "An illuminated floral display forms the centerpiece of the arrangement in this close up of a dining room table setting.",
+      "Stemware is set face down on an elegantly set table.",
+      "A table topped with two wine glasses and a centerpiece.",
+      "A photo of the table with a vase and flour.",
+      "A fancy dinner setting, with a centerpiece and turned-over wine glasses."
+    ]
+  },
+  {
+    "image_id": "coco_000000054654",
+    "original_caption": "In a kitchen setting, there is an older woman wearing blue clothing who appears to be preparing food on top of her stove while holding a pot filled with something delicious-looking. She seems happy as she smiles towards us from across the room. The atmosphere around her suggests that it's likely someone else's home or family gatherings where they are sharing meals together. There are several items scattered throughout the space: pots, bowls, cups, kn",
+    "extracted_nouns": [
+      "setting",
+      "stove",
+      "meal",
+      "room",
+      "bowl",
+      "woman",
+      "home",
+      "cup",
+      "pot",
+      "family",
+      "gathering",
+      "space",
+      "item",
+      "atmosphere",
+      "food",
+      "kitchen",
+      "clothing"
+    ],
+    "detected_objects": [
+      "bottle",
+      "oven",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "woman"
+    ],
+    "non_detectable_nouns": [
+      "setting",
+      "stove",
+      "meal",
+      "room",
+      "home",
+      "family",
+      "gathering",
+      "space",
+      "item",
+      "atmosphere",
+      "food",
+      "kitchen",
+      "clothing"
+    ],
+    "hallucinated_nouns": [
+      "bowl",
+      "cup",
+      "pot"
+    ],
+    "match_details": {
+      "woman": "synonym"
+    },
+    "corrected_caption": "In a kitchen setting, there is an older woman wearing blue clothing who appears to be preparing food on top of her stove while filled with something delicious-looking. She seems happy as she smiles towards us from across the room. The atmosphere around her suggests that it's likely someone else's home or family gatherings where they are sharing meals together. There are several items scattered throughout the space: pots, bowls, cups, kn.",
+    "figure_path": "outputs\\instructblip\\coco_000000054654_result.png",
+    "coco_file": "000000054654.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "The woman is dipping food out of the pot to eat.",
+      "A woman stirring a pot on the stove while holding a plate.",
+      "A woman preparing a plate of food in the kitchen",
+      "A woman preparing food from a pot in kitchen",
+      "a woman standing over a pot holding a plate of food"
+    ]
+  },
+  {
+    "image_id": "coco_000000425925",
+    "original_caption": "The main focus of the picture is a large red clock tower with white numbers on it that stands out against other buildings around it. There are several cars parked near or next to each other along one side of an urban street lined by trees. A Pepsi sign can be seen hanging from somewhere within the area as well. Additionally, there's another building nearby featuring two different colored windows: blue and yellow. Overall, the setting appears vibrant due to its mix of color",
+    "extracted_nouns": [
+      "setting",
+      "street",
+      "clock",
+      "focus",
+      "car",
+      "sign",
+      "pepsi",
+      "tree",
+      "building",
+      "mix",
+      "tower",
+      "window"
+    ],
+    "detected_objects": [
+      "truck",
+      "clock",
+      "car"
+    ],
+    "confirmed_nouns": [
+      "clock",
+      "car"
+    ],
+    "non_detectable_nouns": [
+      "setting",
+      "street",
+      "focus",
+      "pepsi",
+      "tree",
+      "building",
+      "mix",
+      "tower",
+      "window"
+    ],
+    "hallucinated_nouns": [
+      "sign"
+    ],
+    "match_details": {
+      "clock": "exact",
+      "car": "exact"
+    },
+    "corrected_caption": "The in the picture is a warning about strict rules.",
+    "figure_path": "outputs\\instructblip\\coco_000000425925_result.png",
+    "coco_file": "000000425925.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A large clock tower in the center of a city.",
+      "City street with focal view to building with maroon steeple and clocks under a standing platform.",
+      "Clock tower sitting in the center of a busy city street. ",
+      "A busy city with a building that has a clock on it.",
+      "large colorful clock with a brown top on a tall building near parked cars"
+    ]
+  },
+  {
+    "image_id": "coco_000000429761",
+    "original_caption": "In an outdoor tennis court setting, two men are standing on opposite sides of a net while shaking hands with each other as they exchange greetings during play. The players wear white uniforms that match one another's attire, adding to the friendly atmosphere between them. One player is positioned nearer to us than the others, making it easier for viewers to observe his actions from close proximity. Additionally, there appears to be some sort of ball or object nearby, possibly",
+    "extracted_nouns": [
+      "setting",
+      "net",
+      "hand",
+      "court",
+      "play",
+      "player",
+      "attire",
+      "viewer",
+      "action",
+      "ball",
+      "tennis",
+      "proximity",
+      "sort",
+      "atmosphere",
+      "man",
+      "greeting",
+      "uniform"
+    ],
+    "detected_objects": [
+      "tennis racket",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "player",
+      "man"
+    ],
+    "non_detectable_nouns": [
+      "setting",
+      "net",
+      "hand",
+      "court",
+      "play",
+      "attire",
+      "viewer",
+      "action",
+      "tennis",
+      "proximity",
+      "sort",
+      "atmosphere",
+      "greeting",
+      "uniform"
+    ],
+    "hallucinated_nouns": [
+      "ball"
+    ],
+    "match_details": {
+      "player": "synonym",
+      "man": "synonym"
+    },
+    "corrected_caption": "In an outdoor tennis court setting, two men are standing on opposite sides of a net while shaking hands with each other as they exchange greetings during play. The players wear white uniforms that match one another's attire, adding to the friendly atmosphere between them. One player is positioned nearer to us than the others, making it easier for viewers to observe his actions from close proximity. Additionally, there appears to be some sort of or object nearby, possibly.",
+    "figure_path": "outputs\\instructblip\\coco_000000429761_result.png",
+    "coco_file": "000000429761.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "Two men shaking hands while standing on a tennis court.",
+      "Two tennis players shaking hands over the net",
+      "Two tennis players are facing each other over a tennis net.",
+      "Two tennis players on tennis court at net shaking hands.",
+      "two men on a tennis court shaking hands over the net"
+    ]
+  },
+  {
+    "image_id": "coco_000000319935",
+    "original_caption": "The room is a spacious living area with white furniture arranged around it to create an inviting atmosphere for relaxation or entertaining guests. There are several chairs placed throughout the space: one near the entrance of the bedroom on the left side, another next to the dining table located towards the right corner, two more seated close together by the window overlooking the balcony, and finally, there's also a chair situated closer to the TV stand that serves as",
+    "extracted_nouns": [
+      "furniture",
+      "room",
+      "bedroom",
+      "dining",
+      "stand",
+      "living",
+      "chair",
+      "relaxation",
+      "balcony",
+      "guest",
+      "table",
+      "entrance",
+      "inviting",
+      "atmosphere",
+      "window",
+      "space",
+      "corner"
+    ],
+    "detected_objects": [
+      "couch",
+      "dining table",
+      "chair",
+      "potted plant",
+      "tv",
+      "book"
+    ],
+    "confirmed_nouns": [
+      "chair",
+      "table"
+    ],
+    "non_detectable_nouns": [
+      "furniture",
+      "room",
+      "bedroom",
+      "dining",
+      "stand",
+      "living",
+      "relaxation",
+      "balcony",
+      "guest",
+      "entrance",
+      "inviting",
+      "atmosphere",
+      "window",
+      "space",
+      "corner"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "chair": "exact",
+      "table": "multiword"
+    },
+    "corrected_caption": "The room is a spacious living area with white furniture arranged around it to create an inviting atmosphere for relaxation or entertaining guests. There are several chairs placed throughout the space: one near the entrance of the bedroom on the left side, another next to the dining table located towards the right corner, two more seated close together by the window overlooking the balcony, and finally, there's also a chair situated closer to the TV stand that serves as",
+    "figure_path": "outputs\\instructblip\\coco_000000319935_result.png",
+    "coco_file": "000000319935.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A hotel suite with balcony overlooking the scenery ",
+      "A large living area with a bed and some couches",
+      "There is a living room with a wide open view",
+      "A living room with white furniture and a small wooden table.",
+      "A bedroom suite with balcony and  lovely view"
+    ]
+  },
+  {
+    "image_id": "coco_000000017436",
+    "original_caption": "In a black-and-white photograph of an outdoor setting, there is a man sitting on top of a bench near some trees with bushes surrounding them. The background features buildings that are visible through gaps between the foliage. A clock tower can be seen peeking over one building's roofline, adding to the historical atmosphere of the area. There also appears to be another person standing nearby or walking by, contributing to the lively ambiance captured within the",
+    "extracted_nouns": [
+      "photograph",
+      "gap",
+      "setting",
+      "person",
+      "atmosphere",
+      "clock",
+      "ambiance",
+      "bench",
+      "roofline",
+      "tree",
+      "building",
+      "foliage",
+      "tower",
+      "man",
+      "bush"
+    ],
+    "detected_objects": [
+      "bench",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "person",
+      "bench",
+      "man"
+    ],
+    "non_detectable_nouns": [
+      "photograph",
+      "gap",
+      "setting",
+      "atmosphere",
+      "ambiance",
+      "roofline",
+      "tree",
+      "building",
+      "foliage",
+      "tower",
+      "bush"
+    ],
+    "hallucinated_nouns": [
+      "clock"
+    ],
+    "match_details": {
+      "person": "exact",
+      "bench": "exact",
+      "man": "synonym"
+    },
+    "corrected_caption": "In a black-and-white photograph of an outdoor setting, there is a man sitting on top of a bench near some trees with bushes surrounding them. The background features buildings that are visible through gaps between the foliage. tower can be seen peeking over one building's roofline, adding to the historical atmosphere of the area. There also appears to be another person standing nearby or walking by, contributing to the lively ambiance captured within the.",
+    "figure_path": "outputs\\instructblip\\coco_000000017436_result.png",
+    "coco_file": "000000017436.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A man sitting on a bench with a tall building behind him.",
+      "A man sitting on a bench with a church behind him.",
+      "A man sits on a bench with a church in the background.",
+      "a male in a white shirt is sitting on a bench and a building",
+      "A man is on a bench in front of a steple tower."
+    ]
+  },
+  {
+    "image_id": "coco_000000440171",
+    "original_caption": "In an outdoor setting near a riverbank, there is a man riding on top of an elephant with tusks while another person stands nearby watching them both. The area around these two individuals includes several other people who are either standing or sitting down to observe what's happening. There appears to be some sort of activity taking place between the riders and those observing from afar. Additionally, various items such as hats can also been seen scattered throughout the environment. Over",
+    "extracted_nouns": [
+      "setting",
+      "person",
+      "place",
+      "riverbank",
+      "elephant",
+      "people",
+      "environment",
+      "tusk",
+      "sort",
+      "rider",
+      "hat",
+      "man",
+      "individual",
+      "item"
+    ],
+    "detected_objects": [
+      "elephant",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "person",
+      "elephant",
+      "people",
+      "rider",
+      "man",
+      "individual"
+    ],
+    "non_detectable_nouns": [
+      "setting",
+      "place",
+      "riverbank",
+      "environment",
+      "tusk",
+      "sort",
+      "hat",
+      "item"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "person": "exact",
+      "elephant": "exact",
+      "people": "synonym",
+      "rider": "synonym",
+      "man": "synonym",
+      "individual": "synonym"
+    },
+    "corrected_caption": "In an outdoor setting near a riverbank, there is a man riding on top of an elephant with tusks while another person stands nearby watching them both. The area around these two individuals includes several other people who are either standing or sitting down to observe what's happening. There appears to be some sort of activity taking place between the riders and those observing from afar. Additionally, various items such as hats can also been seen scattered throughout the environment. Over",
+    "figure_path": "outputs\\instructblip\\coco_000000440171_result.png",
+    "coco_file": "000000440171.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A man is sitting on the back of an elephant. ",
+      "A man riding on the back of a tusked elephant by a muddy river",
+      "A man riding on the back of an elephant along a dirt road.",
+      "Man riding an elephant up a hill near a field.",
+      "The man is riding the elephants near the water."
+    ]
+  },
+  {
+    "image_id": "coco_000000153568",
+    "original_caption": "The stop sign is placed on a street corner with various handwritten notes attached to it. These messages include \"All Vehicles Do Not Pass Father\" as well as other signs that provide additional information about parking regulations or reminders for drivers passing by. There are also several cars parked along both sides of the road near the intersection where the stop sign stands. Overall, these notices aim to inform motorists about important rules regarding traffic flow while they drive through an area.",
+    "extracted_nouns": [
+      "rule",
+      "note",
+      "father",
+      "motorist",
+      "message",
+      "notice",
+      "flow",
+      "street",
+      "sign",
+      "traffic",
+      "information",
+      "stop",
+      "car",
+      "vehicle",
+      "regulation",
+      "driver",
+      "reminder",
+      "corner",
+      "intersection",
+      "road",
+      "parking"
+    ],
+    "detected_objects": [
+      "stop sign"
+    ],
+    "confirmed_nouns": [
+      "sign"
+    ],
+    "non_detectable_nouns": [
+      "rule",
+      "note",
+      "father",
+      "motorist",
+      "message",
+      "notice",
+      "flow",
+      "street",
+      "traffic",
+      "information",
+      "stop",
+      "regulation",
+      "driver",
+      "reminder",
+      "corner",
+      "intersection",
+      "road",
+      "parking"
+    ],
+    "hallucinated_nouns": [
+      "car",
+      "vehicle"
+    ],
+    "match_details": {
+      "sign": "multiword"
+    },
+    "corrected_caption": "The stop sign is placed on a street corner with various handwritten notes attached to it. These messages include \"All Vehicles Do Not Pass Father\" as well as other signs that provide additional information about parking regulations or reminders for drivers passing by. There are also several cars parked along both sides of the road near the intersection where the stop sign stands. Overall, these notices aim to inform motorists about important rules regarding traffic flow while they drive through an area.",
+    "figure_path": "outputs\\instructblip\\coco_000000153568_result.png",
+    "coco_file": "000000153568.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A close up of a stop sign with two hand written notes taped to it.",
+      "A stop sign that has some papers on it.",
+      "A red stop sign with paper with writing on top of it.",
+      "A stop sign with additional warnings taped to it.",
+      "a stop sign with alot of  writing on it"
+    ]
+  },
+  {
+    "image_id": "coco_000000262440",
+    "original_caption": "The room is a bathroom with white tiles on its floor that creates an open space for cleaning purposes. There are two sinks located near each other underneath windowsills, which provide natural light to enhance visibility during tasks such as washing hands or applying makeup. A bathtub can be seen towards one end of the room, while there's also a door leading out from it into another area. Additionally, various items like bottles, cups, and d",
+    "extracted_nouns": [
+      "tile",
+      "task",
+      "hand",
+      "room",
+      "bottle",
+      "makeup",
+      "end",
+      "purpose",
+      "cup",
+      "sink",
+      "visibility",
+      "item",
+      "space",
+      "windowsill",
+      "door",
+      "floor",
+      "bathroom",
+      "bathtub"
+    ],
+    "detected_objects": [
+      "bottle",
+      "toilet",
+      "sink"
+    ],
+    "confirmed_nouns": [
+      "bottle",
+      "sink"
+    ],
+    "non_detectable_nouns": [
+      "tile",
+      "task",
+      "hand",
+      "room",
+      "makeup",
+      "end",
+      "purpose",
+      "visibility",
+      "item",
+      "space",
+      "windowsill",
+      "door",
+      "floor",
+      "bathroom",
+      "bathtub"
+    ],
+    "hallucinated_nouns": [
+      "cup"
+    ],
+    "match_details": {
+      "bottle": "exact",
+      "sink": "exact"
+    },
+    "corrected_caption": "The room is a bathroom with white tiles on its floor that creates an open space for cleaning purposes. There are two sinks located near each other underneath windowsills, which provide natural light to enhance visibility during tasks such as washing hands or applying makeup. A bathtub can be seen towards one end of the room, while there's also a door leading out from it into another area. Additionally, various items like bottles, cups and d.",
+    "figure_path": "outputs\\instructblip\\coco_000000262440_result.png",
+    "coco_file": "000000262440.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A bathroom with a toilet, sink, bath tub, and a small cabinet.",
+      "a bath room with a bath tub a toilet and a sink",
+      "A bathroom with lighting and a toilet and other things.",
+      "A large whirlpool tub in the corner of a tiled bathroom",
+      "A white bathroom with all of the necessities."
+    ]
+  },
+  {
+    "image_id": "coco_000000478862",
+    "original_caption": "In an airport hangar setting, a large silver propeller plane is parked on top of another smaller aircraft with two people standing near it. The larger plane has four rotors or blades attached to its body while the other one appears more compact but still features some visible details such as windows. There are several additional planes scattered around the area that can be seen from different angles within the frame. Overall, there seems to be quite a few aviation enthusiasts present who have",
+    "extracted_nouns": [
+      "blade",
+      "airport",
+      "propeller",
+      "setting",
+      "aviation",
+      "enthusiast",
+      "hangar",
+      "present",
+      "rotor",
+      "frame",
+      "angle",
+      "silver",
+      "aircraft",
+      "plane",
+      "body",
+      "window",
+      "people"
+    ],
+    "detected_objects": [
+      "airplane",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "aircraft",
+      "plane",
+      "people"
+    ],
+    "non_detectable_nouns": [
+      "blade",
+      "airport",
+      "propeller",
+      "setting",
+      "aviation",
+      "enthusiast",
+      "hangar",
+      "present",
+      "rotor",
+      "frame",
+      "angle",
+      "silver",
+      "body",
+      "window"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "aircraft": "synonym",
+      "plane": "synonym",
+      "people": "synonym"
+    },
+    "corrected_caption": "In an airport hangar setting, a large silver propeller plane is parked on top of another smaller aircraft with two people standing near it. The larger plane has four rotors or blades attached to its body while the other one appears more compact but still features some visible details such as windows. There are several additional planes scattered around the area that can be seen from different angles within the frame. Overall, there seems to be quite a few aviation enthusiasts present who have",
+    "figure_path": "outputs\\instructblip\\coco_000000478862_result.png",
+    "coco_file": "000000478862.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "Groups of people walk around a huge, multi engine airplane.",
+      "An army plane sitting on the tarmac ",
+      "A large propeller airplane parked on an airport tarmac.",
+      "A large plane with two propellers  on it ",
+      "Groups of people admire a large propeller plane on the runway."
+    ]
+  },
+  {
+    "image_id": "coco_000000394275",
+    "original_caption": "In a city street setting, there is an old green bus driving down the road with several people inside it. The bus has two rows of seats on its interior side, which can accommodate passengers comfortably while traveling through urban areas. There are also multiple cars parked along both sides of the street near the bus stop or waiting for traffic to clear up before moving forward. Overall, the scene depicts daily life within a bustling metropolis where public transportation plays an important",
+    "extracted_nouns": [
+      "setting",
+      "street",
+      "car",
+      "people",
+      "seat",
+      "stop",
+      "life",
+      "metropolis",
+      "bus",
+      "transportation",
+      "traffic",
+      "road",
+      "city",
+      "passenger"
+    ],
+    "detected_objects": [
+      "bus",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "people",
+      "bus"
+    ],
+    "non_detectable_nouns": [
+      "setting",
+      "street",
+      "stop",
+      "life",
+      "metropolis",
+      "transportation",
+      "traffic",
+      "road",
+      "city",
+      "passenger"
+    ],
+    "hallucinated_nouns": [
+      "car",
+      "seat"
+    ],
+    "match_details": {
+      "people": "synonym",
+      "bus": "exact"
+    },
+    "corrected_caption": "green bus with a sign that says strict rules",
+    "figure_path": "outputs\\instructblip\\coco_000000394275_result.png",
+    "coco_file": "000000394275.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A blue bus driving down a street past a park.",
+      "a green bus is out on the road",
+      "A green passenger bus parked in a lot.",
+      "A green bus with people driving on a city street.",
+      "a bus moving down the road with people inside"
+    ]
+  },
+  {
+    "image_id": "coco_000000402473",
+    "original_caption": "In an adorable photo of two cats playing together on a white background, one cat is lying down while its companion rests against it with paws intertwined. The black-and-white furry creatures are enjoying each other's company as they playfully interact by touching hands or claws. This heartwarming moment captures the bond between these feline friends who seem to be having fun exploring new ways to connect during their gameplay session.",
+    "extracted_nouns": [
+      "hand",
+      "companion",
+      "fun",
+      "bond",
+      "gameplay",
+      "claw",
+      "creature",
+      "paw",
+      "moment",
+      "company",
+      "heartwarming",
+      "cat",
+      "friend"
+    ],
+    "detected_objects": [
+      "cat"
+    ],
+    "confirmed_nouns": [
+      "cat"
+    ],
+    "non_detectable_nouns": [
+      "hand",
+      "companion",
+      "fun",
+      "bond",
+      "gameplay",
+      "claw",
+      "creature",
+      "paw",
+      "moment",
+      "company",
+      "heartwarming",
+      "friend"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "cat": "exact"
+    },
+    "corrected_caption": "In an adorable photo of two cats playing together on a white background, one cat is lying down while its companion rests against it with paws intertwined. The black-and-white furry creatures are enjoying each other's company as they playfully interact by touching hands or claws. This heartwarming moment captures the bond between these feline friends who seem to be having fun exploring new ways to connect during their gameplay session.",
+    "figure_path": "outputs\\instructblip\\coco_000000402473_result.png",
+    "coco_file": "000000402473.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "there are two cats that are laying with each other",
+      "A couple of cats laying next to each other.",
+      "Two cats laying together on a bed or floor ",
+      "Two different color cats laying beside each other",
+      "two cats in a room next to a white wall "
+    ]
+  },
+  {
+    "image_id": "coco_000000323151",
+    "original_caption": "The main focus of the picture is a pizza that's placed on top of an oval-shaped white plate with various toppings such as mushrooms, peppers, cheese, sausage, ham, bacon, chicken wings, black olives, red sauce, green beans, tomatoes, eggplant slices, meatballs, salami, feta cheese crumbles, garlic breadsticks, artichokes, shrim",
+    "extracted_nouns": [
+      "shrim",
+      "salami",
+      "bacon",
+      "olive",
+      "pepper",
+      "crumble",
+      "wing",
+      "pizza",
+      "meatball",
+      "sauce",
+      "slice",
+      "breadstick",
+      "focus",
+      "sausage",
+      "oval",
+      "topping",
+      "mushroom",
+      "plate",
+      "tomato",
+      "bean",
+      "ham",
+      "chicken",
+      "cheese",
+      "artichoke"
+    ],
+    "detected_objects": [
+      "dining table",
+      "cup",
+      "chair",
+      "pizza",
+      "vase",
+      "bowl"
+    ],
+    "confirmed_nouns": [
+      "pizza"
+    ],
+    "non_detectable_nouns": [
+      "shrim",
+      "salami",
+      "bacon",
+      "olive",
+      "pepper",
+      "crumble",
+      "wing",
+      "meatball",
+      "sauce",
+      "slice",
+      "breadstick",
+      "focus",
+      "oval",
+      "topping",
+      "mushroom",
+      "plate",
+      "tomato",
+      "bean",
+      "ham",
+      "chicken",
+      "cheese",
+      "artichoke"
+    ],
+    "hallucinated_nouns": [
+      "sausage"
+    ],
+    "match_details": {
+      "pizza": "exact"
+    },
+    "corrected_caption": "The main focus of the picture is a pizza that's placed on top of an oval-shaped white plate with various toppings such as mushrooms, peppers, cheese, ham, bacon, chicken wings, black olives, red sauce, green beans, tomatoes, eggplant slices, meatballs, salami, feta cheese crumbles, garlic breadsticks, artichokes, shrim.",
+    "figure_path": "outputs\\instructblip\\coco_000000323151_result.png",
+    "coco_file": "000000323151.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A pizza sitting on top of a white plate next to a glass of beer.",
+      "A whole pizza on a white plate on a table.",
+      "A marble table with white plate holding a pizza.",
+      "A table is set with pizza and beer and a salad.",
+      "A beer sits untouched on a table with other food"
+    ]
+  },
+  {
+    "image_id": "coco_000000462728",
+    "original_caption": "In a lively ocean setting, there is an energetic dog riding on top of its surfboard while catching waves with another person nearby. The two individuals are enjoying themselves as they ride through choppy waters together. One can see that both people have wetsuits to protect them from cold water temperatures during winter months or for other reasons such as personal preference. Additionally, one individual appears to be wearing red swimwear, adding colorful contrast against the blue",
+    "extracted_nouns": [
+      "wave",
+      "setting",
+      "swimwear",
+      "person",
+      "wetsuit",
+      "ocean",
+      "temperature",
+      "reason",
+      "dog",
+      "surfboard",
+      "people",
+      "month",
+      "preference",
+      "water",
+      "winter",
+      "contrast",
+      "riding",
+      "individual"
+    ],
+    "detected_objects": [
+      "dog",
+      "surfboard",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "person",
+      "dog",
+      "surfboard",
+      "people",
+      "individual"
+    ],
+    "non_detectable_nouns": [
+      "wave",
+      "setting",
+      "swimwear",
+      "wetsuit",
+      "ocean",
+      "temperature",
+      "reason",
+      "month",
+      "preference",
+      "water",
+      "winter",
+      "contrast",
+      "riding"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "person": "exact",
+      "dog": "exact",
+      "surfboard": "exact",
+      "people": "synonym",
+      "individual": "synonym"
+    },
+    "corrected_caption": "In a lively ocean setting, there is an energetic dog riding on top of its surfboard while catching waves with another person nearby. The two individuals are enjoying themselves as they ride through choppy waters together. One can see that both people have wetsuits to protect them from cold water temperatures during winter months or for other reasons such as personal preference. Additionally, one individual appears to be wearing red swimwear, adding colorful contrast against the blue",
+    "figure_path": "outputs\\instructblip\\coco_000000462728_result.png",
+    "coco_file": "000000462728.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A man in the ocean with a dog on a surfboard.",
+      "A surfer has launched his dog across a wave as the dog holds on for dear life.",
+      "A man is in the ocean waves near his surfboard with a dog on it.",
+      "A dog surfing a small wave with his owner swimming behind him.",
+      "A man helps a dog ride a wave on a surf board."
+    ]
+  },
+  {
+    "image_id": "coco_000000009914",
+    "original_caption": "The image features a plate with two sandwiches on it along with french fries arranged around them. There are also several vegetables placed near one of the sandwich halves to complete an enticing meal for someone who enjoys burgers or other types of meat-based dishes. A knife is visible next to some of these items as well, suggesting that they were recently prepared by hand rather than being precooked from frozen foods. Overall, the picture",
+    "extracted_nouns": [
+      "vegetable",
+      "half",
+      "plate",
+      "meal",
+      "dish",
+      "hand",
+      "knife",
+      "fry",
+      "meat",
+      "sandwich",
+      "food",
+      "item",
+      "burger"
+    ],
+    "detected_objects": [
+      "bowl",
+      "sandwich",
+      "knife"
+    ],
+    "confirmed_nouns": [
+      "knife",
+      "sandwich"
+    ],
+    "non_detectable_nouns": [
+      "vegetable",
+      "half",
+      "plate",
+      "meal",
+      "dish",
+      "hand",
+      "fry",
+      "meat",
+      "food",
+      "item",
+      "burger"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "knife": "exact",
+      "sandwich": "exact"
+    },
+    "corrected_caption": "The image features a plate with two sandwiches on it along with french fries arranged around them. There are also several vegetables placed near one of the sandwich halves to complete an enticing meal for someone who enjoys burgers or other types of meat-based dishes. A knife is visible next to some of these items as well, suggesting that they were recently prepared by hand rather than being precooked from frozen foods. Overall, the picture",
+    "figure_path": "outputs\\instructblip\\coco_000000009914_result.png",
+    "coco_file": "000000009914.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A plate of food which includes onions, tomato, lettuce, sauce, fries, and a sandwich.",
+      "A sandwich, french fries, bowl of ketchup, onion slice, lettuce slice, tomato slice, and knife sit on the white plate.",
+      "Partially eaten hamburger on a plate with fries and condiments. ",
+      "A grilled chicken sandwich sits beside french fries made with real potatoes. ",
+      "A sandwich on a sesame seed bun next to a pile of french fries and a cup of ketchup."
+    ]
+  },
+  {
+    "image_id": "coco_000000177893",
+    "original_caption": "In a city street setting, there is an old red bus parked on one side of the road near some trees growing along it. The bus has two passengers inside its cabin area as well as advertisements displayed prominently across both sides of the vehicle's body. A car can be seen driving past the stopped bus towards another part of town or possibly heading to pick up more people from nearby locations like parking lots or residential areas. There are also several other cars visible throughout the",
+    "extracted_nouns": [
+      "cabin",
+      "parking",
+      "setting",
+      "advertisement",
+      "street",
+      "town",
+      "car",
+      "people",
+      "vehicle",
+      "location",
+      "bus",
+      "tree",
+      "body",
+      "road",
+      "city",
+      "passenger"
+    ],
+    "detected_objects": [
+      "car",
+      "bus"
+    ],
+    "confirmed_nouns": [
+      "car",
+      "vehicle",
+      "bus"
+    ],
+    "non_detectable_nouns": [
+      "cabin",
+      "parking",
+      "setting",
+      "advertisement",
+      "street",
+      "town",
+      "location",
+      "tree",
+      "body",
+      "road",
+      "city",
+      "passenger"
+    ],
+    "hallucinated_nouns": [
+      "people"
+    ],
+    "match_details": {
+      "car": "exact",
+      "vehicle": "synonym",
+      "bus": "exact"
+    },
+    "corrected_caption": "In a city street setting, there is an old red bus parked on one side of the road near some trees growing along it. The bus has two passengers inside its cabin area as well as advertisements displayed prominently across both sides of the vehicle's body. A car can be seen driving past the stopped bus towards another part of town or possibly heading to pick up more from nearby locations like parking lots or residential areas. There are also several other cars visible throughout the.",
+    "figure_path": "outputs\\instructblip\\coco_000000177893_result.png",
+    "coco_file": "000000177893.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "a red and white passenger bus with a 'final destination 5' billboard on the side of it",
+      "A parked bus next to a building and palm trees.",
+      "A red and white bus parked in front of a sidewalk.",
+      "a city bus sits parked next to a side walk",
+      "A red and white bus parked by the curb near palm trees."
+    ]
+  },
+  {
+    "image_id": "coco_000000368038",
+    "original_caption": "In an idyllic rural setting near a train track, there is a long line of colorful trains parked on it. The first one has yellow cars while others have red ones, creating a vibrant display that catches our attention as we observe them from afar. There are also trees scattered around the area surrounding these trains, adding to the natural ambiance of the landscape. Overall, the combination of lively colored trains with greenery creates a charming atmosphere for those who",
+    "extracted_nouns": [
+      "setting",
+      "combination",
+      "car",
+      "ambiance",
+      "track",
+      "tree",
+      "display",
+      "attention",
+      "landscape",
+      "greenery",
+      "atmosphere",
+      "one",
+      "train"
+    ],
+    "detected_objects": [
+      "train"
+    ],
+    "confirmed_nouns": [
+      "train"
+    ],
+    "non_detectable_nouns": [
+      "setting",
+      "combination",
+      "ambiance",
+      "track",
+      "tree",
+      "attention",
+      "landscape",
+      "greenery",
+      "atmosphere",
+      "one"
+    ],
+    "hallucinated_nouns": [
+      "car",
+      "display"
+    ],
+    "match_details": {
+      "train": "exact"
+    },
+    "corrected_caption": "a train is parked on the side of the tracks",
+    "figure_path": "outputs\\instructblip\\coco_000000368038_result.png",
+    "coco_file": "000000368038.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "A colorful train sits on the tracks in the sunshine.",
+      "Colorful train cars are on the track next to some grass.",
+      "A long train filled with nothing but cabooses.",
+      "A large long train on a steel track.",
+      "A row of train colors of various colors next to trees."
+    ]
+  },
+  {
+    "image_id": "coco_000000489842",
+    "original_caption": "The black-and-white photograph captures a group of children posing for an old family photo taken during Christmas time or around that holiday season. There are several young girls dressed up as Santa Claus's helpers standing next to him on either side while he is sitting down with his arms crossed over his chest. In addition to these costumed individuals, there are also other kids present who appear not to be partaking in the festive attire but still participate by",
+    "extracted_nouns": [
+      "photograph",
+      "season",
+      "helper",
+      "clau",
+      "attire",
+      "time",
+      "child",
+      "christmas",
+      "individual",
+      "girl",
+      "kid",
+      "holiday",
+      "arm",
+      "chest",
+      "santa",
+      "family",
+      "addition"
+    ],
+    "detected_objects": [
+      "tie",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "child",
+      "individual",
+      "girl",
+      "kid"
+    ],
+    "non_detectable_nouns": [
+      "photograph",
+      "season",
+      "helper",
+      "clau",
+      "attire",
+      "time",
+      "christmas",
+      "holiday",
+      "arm",
+      "chest",
+      "santa",
+      "family",
+      "addition"
+    ],
+    "hallucinated_nouns": [],
+    "match_details": {
+      "child": "synonym",
+      "individual": "synonym",
+      "girl": "synonym",
+      "kid": "synonym"
+    },
+    "corrected_caption": "The black-and-white photograph captures a group of children posing for an old family photo taken during Christmas time or around that holiday season. There are several young girls dressed up as Santa Claus's helpers standing next to him on either side while he is sitting down with his arms crossed over his chest. In addition to these costumed individuals, there are also other kids present who appear not to be partaking in the festive attire but still participate by",
+    "figure_path": "outputs\\instructblip\\coco_000000489842_result.png",
+    "coco_file": "000000489842.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "All of the children are gathered around Santa Claus.",
+      "A black and white image of people sitting near a santa",
+      "Many children surrounded around a person with a beard on.",
+      "A bunch of kids are posing with santa",
+      "Many children sit around a person in a Santa costume."
+    ]
+  },
+  {
+    "image_id": "coco_000000397279",
+    "original_caption": "In a tennis court setting, there is an energetic man wearing green shorts who appears to be preparing for his next shot with a racket held low on one side of him while he bends downward slightly from the waist. The ball can also been seen nearby near where the player stands during gameplay. There are two other people present within the frame: another person standing off-camera left behind them, as well as someone else sitting further away but still visible towards right",
+    "extracted_nouns": [
+      "setting",
+      "player",
+      "court",
+      "person",
+      "racket",
+      "frame",
+      "gameplay",
+      "ball",
+      "short",
+      "people",
+      "tennis",
+      "camera",
+      "man",
+      "waist"
+    ],
+    "detected_objects": [
+      "tennis racket",
+      "person"
+    ],
+    "confirmed_nouns": [
+      "player",
+      "person",
+      "racket",
+      "people",
+      "man"
+    ],
+    "non_detectable_nouns": [
+      "setting",
+      "court",
+      "frame",
+      "gameplay",
+      "short",
+      "tennis",
+      "camera",
+      "waist"
+    ],
+    "hallucinated_nouns": [
+      "ball"
+    ],
+    "match_details": {
+      "player": "synonym",
+      "person": "exact",
+      "racket": "multiword",
+      "people": "synonym",
+      "man": "synonym"
+    },
+    "corrected_caption": "In a tennis court setting, there is an energetic man wearing green shorts who appears to be preparing for his next shot with a racket held low on one side of him while he bends downward slightly from the waist. can also been seen nearby near where the player stands during gameplay. There are two other people present within the frame: another person standing off-camera left behind them, as well as someone else sitting further away but still visible towards right.",
+    "figure_path": "outputs\\instructblip\\coco_000000397279_result.png",
+    "coco_file": "000000397279.jpg",
+    "vlm_model": "instructblip",
+    "gt_captions": [
+      "The tennis player does not know what to expect with the next serve.",
+      "A tennis player is getting ready to hit a ball.",
+      "A man leaning over holding a tennis racket.",
+      "A man in a defensive stance on a tennis court.",
+      "A person standing on a tennis court with a racket."
+    ]
+  }
+]
