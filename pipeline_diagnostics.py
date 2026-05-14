@@ -46,41 +46,36 @@ def analyze(results: list[dict]) -> dict:
         for noun, mtype in r.get("match_details", {}).items():
             match_counter[mtype] += 1
 
-    # 2. Re-prompting outcome — heuristic check:
-    #    If corrected caption STILL contains a hallucinated noun → strip fallback
-    #    Otherwise → re-prompt success
-    reprompt_success = 0
-    strip_fallback   = 0
-    no_correction    = 0
+    # 2. Re-prompting outcome — read directly from logged correction_outcome field
+    reprompt_success     = 0
+    strip_fallback       = 0
+    no_correction        = 0
     fallback_phrase_used = 0
 
     for r in results:
-        hall = r.get("hallucinated_nouns", [])
-        corr = r.get("corrected_caption", "")
-        if not hall:
-            no_correction += 1
-            continue
+        # Prefer the logged outcome if present (new pipeline.py)
+        outcome = r.get("correction_outcome")
 
-        corr_lower = corr.lower()
-        if "could not be fully verified" in corr_lower:
-            fallback_phrase_used += 1
-
-        # Were the hallucinated nouns successfully removed?
-        still_present = [n for n in hall
-                         if re.search(rf"\b{re.escape(n)}\b", corr_lower)]
-        if still_present:
-            # Some leaked through — strip likely couldn't fix everything
-            strip_fallback += 1
-        else:
-            # Cleanly removed — could be reprompt success OR strip success
-            # We can't perfectly distinguish without re-running, but
-            # length collapse suggests strip
-            orig_len = len(_tokens(r.get("original_caption", "")))
-            corr_len = len(_tokens(corr))
-            if orig_len > 0 and corr_len < 0.5 * orig_len:
-                strip_fallback += 1   # massive length reduction → likely strip
+        if outcome is None:
+            # Backward compatibility: legacy results from old pipeline.py
+            hall = r.get("hallucinated_nouns", [])
+            if not hall:
+                outcome = "no_correction"
             else:
-                reprompt_success += 1
+                corr_lower = r.get("corrected_caption", "").lower()
+                still_present = [n for n in hall
+                                if re.search(rf"\b{re.escape(n)}\b", corr_lower)]
+                outcome = "strip_fallback" if still_present else "reprompt_success"
+
+        if outcome == "no_correction":
+            no_correction += 1
+        elif outcome == "reprompt_success":
+            reprompt_success += 1
+        elif outcome == "strip_fallback":
+            strip_fallback += 1
+
+        if "could not be fully verified" in r.get("corrected_caption", "").lower():
+            fallback_phrase_used += 1
 
     # 3. Caption length distribution
     orig_lens = [len(_tokens(r["original_caption"]))  for r in results]

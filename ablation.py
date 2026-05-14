@@ -58,14 +58,6 @@ def detect_with_rtdetr(image, rtdetr_model, rtdetr_proc, conf):
     return _detect_rtdetr(image, rtdetr_model, rtdetr_proc, conf)
 
 
-def detect_ensemble(image, yolo_model, rtdetr_model, rtdetr_proc, conf):
-    y = _detect_yolo(image, yolo_model, conf)
-    r = _detect_rtdetr(image, rtdetr_model, rtdetr_proc, conf)
-    return {"labels": y["labels"]+r["labels"],
-            "boxes":  y["boxes"] +r["boxes"],
-            "scores": y["scores"]+r["scores"]}
-
-
 def detect_ensemble(image, yolo_model, rtdetr_model, rtdetr_proc, conf: float) -> dict:
     """
     Merge detections from YOLOv10 and RT-DETR.
@@ -176,29 +168,6 @@ def _doc_freq(all_tok, n_max=4):
                 df[n][ng] += 1
     return df
 
-def _cider_score(hyp_toks, refs_toks, df, num_docs, n_max=4):
-    if not hyp_toks or not refs_toks:
-        return 0.0
-    total = 0.0
-    for n in range(1, n_max+1):
-        hyp_ng  = _get_ngrams(hyp_toks, n)
-        refs_ng = [_get_ngrams(r, n) for r in refs_toks]
-        df_n    = df.get(n, {})
-        def idf(ng): return math.log((num_docs+1)/(df_n.get(ng,0)+1))
-        clipped = {ng: min(cnt, max((r.get(ng,0) for r in refs_ng), default=0))
-                   for ng, cnt in hyp_ng.items()}
-        def wvec(d): return {ng: cnt*idf(ng) for ng,cnt in d.items()}
-        def norm(v): s=sum(x*x for x in v.values()); return math.sqrt(s) if s else 0
-        hv = wvec(clipped); hn = norm(hv)
-        n_score = 0.0
-        for i, rtoks in enumerate(refs_toks):
-            rv = wvec(_get_ngrams(rtoks, n)); rn = norm(rv)
-            if hn == 0 or rn == 0: continue
-            dot = sum(hv.get(ng,0)*w for ng,w in rv.items())
-            n_score += dot/(hn*rn)
-        if refs_toks: n_score /= len(refs_toks)
-        total += n_score
-    return (10.0/n_max)*total
 
 def compute_cider(results, gt_captions, caption_field):
     all_ref_toks = [_tokenize(ref)
@@ -249,9 +218,10 @@ def run_one_config(
         validation = cross_validate(nouns, detection["labels"])
 
         if validation["hallucinated"]:
-            corrected = correct_caption(
-                image, caption, validation["hallucinated"], llava_model, llava_proc
-            )
+            correction = correct_caption(
+            image, caption, validation["hallucinated"], llava_model, llava_proc
+        )
+            corrected = correction["caption"]
         else:
             corrected = caption
 

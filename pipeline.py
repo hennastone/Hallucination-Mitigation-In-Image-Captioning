@@ -209,17 +209,13 @@ def generate_caption(image: Image.Image, model, processor,
 
     elif model_name == "instructblip":
         inputs = processor(images=image, text=DETAIL_PROMPT,
-                           return_tensors="pt").to(model.device)
+                        return_tensors="pt").to(model.device)
         with torch.no_grad():
             output_ids = model.generate(
                 **inputs,
                 max_new_tokens=max_tokens,
-                min_length=10,
                 do_sample=False,
-                num_beams=1,                  # greedy — faster, no beam-loop hangs
-                repetition_penalty=1.3,
-                no_repeat_ngram_size=3,       # block 3-gram repetitions
-                length_penalty=1.0,
+                num_beams=1,
             )
         full = processor.decode(output_ids[0], skip_special_tokens=True).strip()
         # InstructBLIP often prepends the prompt in its output — strip it
@@ -610,15 +606,24 @@ def correct_caption(
     processor,
     model_name: str = "llava",
     max_retries: int = 2,
-) -> str:
+) -> dict:
     """
-    Re-prompt LLaVA to regenerate the caption while explicitly avoiding
+    Re-prompt the VLM to regenerate the caption while explicitly avoiding
     the hallucinated objects. If the model re-introduces them, retry up
     to `max_retries` times. As a final fallback, strip the offending
     words post-hoc.
+
+    Returns a dict:
+      {
+        "caption":     <final corrected caption>,
+        "outcome":     "reprompt_success" | "strip_fallback" | "no_correction",
+        "attempts":    <int, number of model generations performed>,
+        "strip_used":  <bool>,
+      }
     """
     if not hallucinated_nouns:
-        return original_caption
+        return {"caption": original_caption, "outcome": "no_correction",
+                "attempts": 0, "strip_used": False}
 
     def _still_contains_hallucinations(text: str) -> list[str]:
         text_lower = text.lower()
@@ -632,16 +637,17 @@ def correct_caption(
             f"An object detector was run on this image. The detector did NOT find "
             f"the following objects: [{avoid_str}].\n"
             f"{extra}"
-            f"Write a new one-sentence description of the image. "
+            f"Describe this image in detail, including all objects, "
+            f"their colors, positions, and the overall scene context. "
+            f"Write at least 3 sentences.\n"
             f"STRICT RULES:\n"
             f"1. Do NOT use the words: {avoid_str}.\n"
             f"2. Do NOT use synonyms of those words.\n"
-            f"3. Only describe objects and scenery that are actually visible.\n"
-            f"4. Keep it to a single sentence."
+            f"3. Only describe objects and scenery that are actually visible."
         )
         if model_name == "llava":
             return f"USER: <image>\n{base}\nASSISTANT:"
-        else:  # instructblip — plain text prompt, no chat template
+        else:
             return base
 
     def _run_model(prompt_text: str) -> str:
@@ -655,35 +661,33 @@ def correct_caption(
             output_ids = model.generate(**inputs, max_new_tokens=100,
                                         do_sample=False)
         full = processor.decode(output_ids[0], skip_special_tokens=True)
-        # Strip prompt prefix from output (both models can echo the prompt)
         if model_name == "llava" and "ASSISTANT:" in full:
             return full.split("ASSISTANT:")[-1].strip()
-        # For both models: if output starts with the prompt text, strip it
         if full.strip().startswith(prompt_text.strip()[:30]):
             return full[len(prompt_text):].strip()
         return full.strip()
 
-    corrected     = original_caption
-    prompt        = _build_prompt()
+    corrected      = original_caption
+    prompt         = _build_prompt()
     last_candidate = None
+    attempts       = 0
 
     for attempt in range(max_retries + 1):
         candidate = _run_model(prompt)
+        attempts += 1
 
-        # Guard against empty or echo-only outputs
         if not candidate or len(candidate.split()) < 3:
             break
-
-        # If the model produces the same output as last attempt, stop
         if candidate == last_candidate:
             break
         last_candidate = candidate
 
-        candidate = _clean_caption(candidate)  # fix punctuation/casing
-
+        candidate = _clean_caption(candidate)
         still_bad = _still_contains_hallucinations(candidate)
         if not still_bad:
-            return candidate
+            # REAL reprompt success — model removed the flagged words
+            return {"caption": candidate, "outcome": "reprompt_success",
+                    "attempts": attempts, "strip_used": False}
 
         corrected = candidate
         prompt = _build_prompt(
@@ -691,8 +695,12 @@ def correct_caption(
                   f"These are NOT in the image.\n"
         )
 
-    # Fallback: strip the hallucinated words from the last candidate
-    return _clean_caption(_strip_hallucinated_words(corrected, hallucinated_nouns))
+    # Reached max retries without success → strip fallback
+    stripped = _clean_caption(
+        _strip_hallucinated_words(corrected, hallucinated_nouns)
+    )
+    return {"caption": stripped, "outcome": "strip_fallback",
+            "attempts": attempts, "strip_used": True}
 
 
 def _strip_hallucinated_words(caption: str, bad_nouns: list[str]) -> str:
@@ -935,10 +943,13 @@ def run_pipeline(image: Image.Image, image_id: str, models: dict,
     if validation["hallucinated"]:
         print("  [5] Correcting caption via re-prompting...")
         t0 = time.perf_counter()
-        corrected = correct_caption(
+        correction = correct_caption(
             image, caption, validation["hallucinated"],
-            llava_model, llava_proc, model_name
+            model=models["vlm_model"],
+            processor=models["vlm_processor"],
+            model_name=models.get("model_name", "llava"),
         )
+        corrected = correction["caption"]
         t_correct = time.perf_counter() - t0
         print(f"      Corrected: {corrected}")
         print(f"      Time: {t_correct:.2f}s")
@@ -988,6 +999,9 @@ def run_pipeline(image: Image.Image, image_id: str, models: dict,
         "hallucinated_nouns":    validation["hallucinated"],
         "match_details":         validation["match_details"],
         "corrected_caption":     corrected,
+        "correction_outcome":    correction["outcome"],
+        "correction_attempts":   correction["attempts"],
+        "strip_used":            correction["strip_used"],
         "figure_path":           fig_path,
         "latency":               latency,
     }
