@@ -43,12 +43,12 @@ def load_coco_annotations(coco_dir: Path):
 
     categories = {c["id"]: c["name"] for c in data["categories"]}
 
-    # Full val2017 distribution: image_id → set of category names
+    # Full val2017 distribution: image_id -> set of category names
     full_dist = defaultdict(set)
     for ann in data["annotations"]:
         full_dist[ann["image_id"]].add(categories[ann["category_id"]])
 
-    # Category → count of images containing it (full val2017)
+    # Category -> count of images containing it (full val2017)
     full_cat_counts = Counter()
     for cats in full_dist.values():
         for c in cats:
@@ -126,7 +126,7 @@ def print_report(stats: dict):
         bias    = r["bias"]
         assess  = ("overrep." if bias > 3 else
                    "underrep." if bias < -3 else "ok")
-        marker  = " ⚠" if abs(bias) > 5 else ""
+        marker  = " [!]" if abs(bias) > 5 else ""
         print(f"  {r['category']:<22} {r['full_freq']:>7.1f}% "
               f"{r['sample_freq']:>9.1f}% {bias:>+7.1f} pp  {assess}{marker}")
     print()
@@ -136,9 +136,9 @@ def print_report(stats: dict):
     if large_bias:
         print(f"  [!] {len(large_bias)} categories have >5pp bias:")
         for r in large_bias:
-            print(f"      • {r['category']}: {r['bias']:+.1f} pp")
+            print(f"      * {r['category']}: {r['bias']:+.1f} pp")
     else:
-        print(f"  [✓] No category has >5 pp bias — sample is well-distributed.")
+        print(f"  [[OK]] No category has >5 pp bias — sample is well-distributed.")
     print(f"{'='*72}\n")
 
 
@@ -158,7 +158,7 @@ def plot_distribution(stats: dict, top_n: int, out_path: Path, dpi: int):
                  f"n={stats['total_full']} full)",
                  fontsize=13, fontweight="bold")
 
-    # ── Panel 1: Grouped bar — top N categories ──
+    # -- Panel 1: Grouped bar — top N categories --
     ax = axes[0]
     ax.set_facecolor("#F9F9F9")
     y = np.arange(len(cats))
@@ -172,7 +172,7 @@ def plot_distribution(stats: dict, top_n: int, out_path: Path, dpi: int):
     ax.legend(fontsize=9)
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── Panel 2: Bias chart (sorted by abs bias) ──
+    # -- Panel 2: Bias chart (sorted by abs bias) --
     ax = axes[1]
     ax.set_facecolor("#F9F9F9")
     bias_rows = sorted(rows, key=lambda x: x["bias"], reverse=True)[:top_n*2]

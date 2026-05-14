@@ -39,7 +39,7 @@ from transformers import (
     RTDetrForObjectDetection,
 )
 
-# ── Configuration ──────────────────────────────────────────────────────────────
+# -- Configuration --------------------------------------------------------------
 
 OUTPUT_DIR  = Path("outputs")
 OUTPUT_DIR.mkdir(exist_ok=True)
@@ -64,7 +64,7 @@ DETAIL_PROMPT = (
 )
 
 
-# ── Model Loading ──────────────────────────────────────────────────────────────
+# -- Model Loading --------------------------------------------------------------
 
 def _bnb_config():
     return BitsAndBytesConfig(
@@ -136,7 +136,7 @@ def load_spacy():
     return nlp
 
 
-# ── Image Loading ──────────────────────────────────────────────────────────────
+# -- Image Loading --------------------------------------------------------------
 
 def load_image_from_path(path: str) -> Image.Image:
     return Image.open(path).convert("RGB")
@@ -183,7 +183,7 @@ def sample_coco_images(num_samples: int = NUM_SAMPLES, seed: int = RANDOM_SEED) 
     return result
 
 
-# ── Step 1: Caption Generation ─────────────────────────────────────────────────
+# -- Step 1: Caption Generation -------------------------------------------------
 
 def generate_caption(image: Image.Image, model, processor,
                      model_name: str = "llava",
@@ -264,9 +264,9 @@ def _clean_caption(text: str) -> str:
     return text
 
 
-# ── Step 2: Noun Extraction ────────────────────────────────────────────────────
+# -- Step 2: Noun Extraction ----------------------------------------------------
 
-# ── YOLO COCO-80 Detectable Classes ───────────────────────────────────────────
+# -- YOLO COCO-80 Detectable Classes -------------------------------------------
 # Only nouns that map to one of these classes should be cross-validated.
 # Everything else (locations, abstract nouns, scene words) is left untouched.
 YOLO_DETECTABLE = {
@@ -319,9 +319,9 @@ def extract_object_nouns(caption: str, nlp) -> list[str]:
 
     Filters out:
       - Nouns that are adjective modifiers of another noun
-        (e.g. "orange wall" → discard "orange", keep "wall")
+        (e.g. "orange wall" -> discard "orange", keep "wall")
       - Nouns that are compound modifiers
-        (e.g. "adult giraffe" → discard "adult", keep "giraffe")
+        (e.g. "adult giraffe" -> discard "adult", keep "giraffe")
       - Nouns that are attribute modifiers (amod/nmod head)
       - Stopword nouns and generic scene words
     """
@@ -364,7 +364,7 @@ def load_rtdetr(model_id: str = RTDETR_MODEL_ID):
     return model, image_processor
 
 
-# ── Step 3: Object Detection ───────────────────────────────────────────────────
+# -- Step 3: Object Detection ---------------------------------------------------
 
 def _detect_yolo(image: Image.Image, yolo_model, conf: float) -> dict:
     results = yolo_model(image, conf=conf, verbose=False)[0]
@@ -421,7 +421,7 @@ def detect_objects(image: Image.Image, models_dict: dict,
     }
 
 
-# ── Step 4: Cross-Validation ───────────────────────────────────────────────────
+# -- Step 4: Cross-Validation ---------------------------------------------------
 
 # Manual synonym/hypernym mapping for common mismatches between YOLO classes and caption nouns
 SYNONYM_MAP = {
@@ -504,7 +504,7 @@ def _noun_is_detected(noun: str, detected_labels: list[str]) -> tuple[bool, str]
     return False, "none"
 
 
-# ── WordNet semantic similarity (soft matching) ────────────────────────────────
+# -- WordNet semantic similarity (soft matching) --------------------------------
 # Catches cases like "couch" ↔ "sofa", "kid" ↔ "child", "purse" ↔ "handbag"
 # that the manual SYNONYM_MAP misses.
 
@@ -596,7 +596,7 @@ def cross_validate(caption_nouns: list[str], detected_labels: list[str]) -> dict
     }
 
 
-# ── Step 5: Caption Correction ─────────────────────────────────────────────────
+# -- Step 5: Caption Correction -------------------------------------------------
 
 def correct_caption(
     image: Image.Image,
@@ -665,16 +665,20 @@ def correct_caption(
             return full.split("ASSISTANT:")[-1].strip()
         if full.strip().startswith(prompt_text.strip()[:30]):
             return full[len(prompt_text):].strip()
+
         return full.strip()
+    
 
     corrected      = original_caption
     prompt         = _build_prompt()
     last_candidate = None
     attempts       = 0
 
+
     for attempt in range(max_retries + 1):
         candidate = _run_model(prompt)
         attempts += 1
+        print(f"  [DEBUG] InstructBLIP candidate (attempt {attempt}): '{candidate[:60]}'")
 
         if not candidate or len(candidate.split()) < 3:
             break
@@ -695,7 +699,7 @@ def correct_caption(
                   f"These are NOT in the image.\n"
         )
 
-    # Reached max retries without success → strip fallback
+    # Reached max retries without success -> strip fallback
     stripped = _clean_caption(
         _strip_hallucinated_words(corrected, hallucinated_nouns)
     )
@@ -750,7 +754,7 @@ def _strip_hallucinated_words(caption: str, bad_nouns: list[str]) -> str:
     return cleaned
 
 
-# ── Step 6: Visualization ──────────────────────────────────────────────────────
+# -- Step 6: Visualization ------------------------------------------------------
 
 def save_result_figure(
     image: Image.Image,
@@ -791,7 +795,7 @@ def save_result_figure(
         )
     sections.extend([
         ("Hallucinated Objects",
-            ", ".join(hallucinated_nouns) if hallucinated_nouns else "None ✓",
+            ", ".join(hallucinated_nouns) if hallucinated_nouns else "None [OK]",
             "#C0392B",
             "#C0392B" if hallucinated_nouns else "#27AE60",
             False),
@@ -824,7 +828,7 @@ def save_result_figure(
     gs = GridSpec(1, 2, width_ratios=[1.1, 1.0], wspace=0.05,
                   left=0.02, right=0.98, top=0.97, bottom=0.03)
 
-    # ── Left: YOLO detections on image ──
+    # -- Left: YOLO detections on image --
     ax_img = fig.add_subplot(gs[0, 0])
     ax_img.imshow(image)
     ax_img.set_title("YOLOv10 Detections", fontsize=13, fontweight="bold", pad=10)
@@ -850,7 +854,7 @@ def save_result_figure(
             bbox=dict(facecolor=color, alpha=0.85, pad=1, edgecolor="none"),
         )
 
-    # ── Right: caption comparison panel ──
+    # -- Right: caption comparison panel --
     ax_txt = fig.add_subplot(gs[0, 1])
     ax_txt.set_facecolor("#F8F8F8")
     ax_txt.axis("off")
@@ -885,7 +889,7 @@ def save_result_figure(
     return str(out_path)
 
 
-# ── Main Runner ────────────────────────────────────────────────────────────────
+# -- Main Runner ----------------------------------------------------------------
 
 def run_pipeline(image: Image.Image, image_id: str, models: dict,
                  gt_captions: list[str] | None = None) -> dict:
@@ -955,6 +959,7 @@ def run_pipeline(image: Image.Image, image_id: str, models: dict,
         print(f"      Time: {t_correct:.2f}s")
     else:
         corrected = caption
+        correction = {"outcome": "no_correction", "attempts": 0, "strip_used": False}
         print("  [5] No hallucinations found — caption unchanged.")
 
     t_total = t_caption + t_noun + t_detect + t_validate + t_correct
@@ -1015,13 +1020,13 @@ def main():
         description="DGCV Pipeline — runs Detector-Guided Caption Verification on COCO val2017.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    # ── VLM ──
+    # -- VLM --
     parser.add_argument("--model", choices=["llava", "instructblip"], default="llava",
                         help="Vision-Language Model to use for captioning")
     parser.add_argument("--max-caption-tokens", type=int, default=100,
                         help="Maximum tokens for the generated caption")
 
-    # ── Detector ──
+    # -- Detector --
     parser.add_argument("--detector", choices=["yolo", "rtdetr", "ensemble"],
                         default="yolo",
                         help="Object detector to use (ensemble = YOLOv10 + RT-DETR)")
@@ -1030,7 +1035,7 @@ def main():
     parser.add_argument("--conf", type=float, default=YOLO_CONFIDENCE_THRESHOLD,
                         help="Detector confidence threshold")
 
-    # ── Dataset ──
+    # -- Dataset --
     parser.add_argument("--coco-dir", type=Path, default=COCO_DIR,
                         help="Root path of COCO 2017 dataset")
     parser.add_argument("--samples", type=int, default=NUM_SAMPLES,
@@ -1038,7 +1043,7 @@ def main():
     parser.add_argument("--seed", type=int, default=RANDOM_SEED,
                         help="Random seed for sampling reproducibility")
 
-    # ── Output ──
+    # -- Output --
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR,
                         help="Directory to save figures and results JSON")
     parser.add_argument("--results-name", default=None,
@@ -1161,7 +1166,7 @@ def main():
         avg_caption = sum(l["caption_s"]    for l in lats) / len(lats)
         avg_detect  = sum(l["detection_s"]  for l in lats) / len(lats)
         avg_correct = sum(l["correction_s"] for l in lats) / len(lats)
-        print(f"\n  ── Average Latency per Image ──")
+        print(f"\n  -- Average Latency per Image --")
         print(f"  Caption generation : {avg_caption:.2f}s")
         print(f"  Object detection   : {avg_detect:.2f}s")
         print(f"  Caption correction : {avg_correct:.2f}s")

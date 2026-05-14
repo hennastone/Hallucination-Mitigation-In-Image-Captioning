@@ -29,7 +29,7 @@ from pathlib import Path
 from collections import defaultdict
 
 
-# ── Inline metric implementations (no external deps) ─────────────────────────
+# -- Inline metric implementations (no external deps) -------------------------
 
 COCO_SYNONYMS = {
     "person":       {"person","man","woman","boy","girl","child","people","player",
@@ -173,7 +173,7 @@ def metrics_for_subset(subset, gt_obj, gt_cap):
     }
 
 
-# ── Main ───────────────────────────────────────────────────────────────────────
+# -- Main -----------------------------------------------------------------------
 
 def parse_args():
     parser = argparse.ArgumentParser(
@@ -228,9 +228,9 @@ def main():
         m = metrics_for_subset(subset, gt_obj, gt_cap)
         m["seed"] = seed
         seed_results.append(m)
-        print(f"  seed={seed:>5}: CHAIR_i {m['CHAIR_i_before']*100:.1f}%→"
+        print(f"  seed={seed:>5}: CHAIR_i {m['CHAIR_i_before']*100:.1f}%->"
               f"{m['CHAIR_i_after']*100:.1f}%  "
-              f"CIDEr {m['CIDEr_before']:.3f}→{m['CIDEr_after']:.3f}  "
+              f"CIDEr {m['CIDEr_before']:.3f}->{m['CIDEr_after']:.3f}  "
               f"F1={m['F1']*100:.1f}%")
 
     # Compute mean ± std across seeds
@@ -260,12 +260,12 @@ def main():
               f"{mx*scale:>7.2f}{unit}  "
               f"±{ci*scale:.2f}{unit}")
 
-    print(f"\n  → Results are {'STABLE' if agg['CHAIR_i_after']['std'] < 0.02 else 'VARIABLE'} "
+    print(f"\n  -> Results are {'STABLE' if agg['CHAIR_i_after']['std'] < 0.02 else 'VARIABLE'} "
           f"across seeds (CHAIR_i std = "
           f"{agg['CHAIR_i_after']['std']*100:.2f} pp)")
     print(f"{'='*70}\n")
 
-    # ── Figure ──
+    # -- Figure --
     fig, axes = plt.subplots(2, 3, figsize=(18, 10))
     fig.patch.set_facecolor("#F9F9F9")
     fig.suptitle(f"Seed Robustness Analysis — {stem}\n"

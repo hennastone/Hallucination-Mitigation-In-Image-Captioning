@@ -34,7 +34,7 @@ INST_ANN   = COCO_DIR / "annotations" / "instances_val2017.json"
 CAP_ANN    = COCO_DIR / "annotations" / "captions_val2017.json"
 
 
-# ── COCO 80-class name list (supercategory → class names) ─────────────────────
+# -- COCO 80-class name list (supercategory -> class names) ---------------------
 # COCO category name normalization — maps to the same form as YOLO_DETECTABLE
 COCO_CATEGORY_SYNONYMS = {
     "person":       {"person", "man", "woman", "boy", "girl", "child", "people",
@@ -76,14 +76,14 @@ def canonicalize_to_coco(noun: str) -> str | None:
     return None  # Caller will also check against raw COCO class names
 
 
-# ── Load COCO ground truth ─────────────────────────────────────────────────────
+# -- Load COCO ground truth -----------------------------------------------------
 
 def load_coco_gt():
     print(f"[*] Loading COCO instance annotations...")
     with open(INST_ANN, "r") as f:
         inst_data = json.load(f)
 
-    # image_id → set of COCO category names present in that image
+    # image_id -> set of COCO category names present in that image
     categories = {c["id"]: c["name"].lower() for c in inst_data["categories"]}
     image_to_classes = defaultdict(set)
     for ann in inst_data["annotations"]:
@@ -93,7 +93,7 @@ def load_coco_gt():
     with open(CAP_ANN, "r") as f:
         cap_data = json.load(f)
 
-    # image_id → list of human caption strings
+    # image_id -> list of human caption strings
     image_to_captions = defaultdict(list)
     for ann in cap_data["annotations"]:
         image_to_captions[ann["image_id"]].append(ann["caption"])
@@ -103,7 +103,7 @@ def load_coco_gt():
     return dict(image_to_classes), dict(image_to_captions), set(categories.values())
 
 
-# ── Validation 1: YOLO detector quality ────────────────────────────────────────
+# -- Validation 1: YOLO detector quality ----------------------------------------
 
 def validate_yolo(results: list[dict], gt_objects: dict) -> dict:
     """
@@ -176,20 +176,20 @@ def validate_yolo(results: list[dict], gt_objects: dict) -> dict:
     }
 
 
-# ── Validation 2: True vs False hallucinations ────────────────────────────────
+# -- Validation 2: True vs False hallucinations --------------------------------
 
 def validate_pipeline_decisions(results: list[dict], gt_objects: dict) -> dict:
     """
     Use COCO ground truth to check whether each pipeline decision was correct.
 
     For each noun flagged as "hallucinated":
-      - TRUE POSITIVE : noun maps to a COCO class NOT in GT → correct flag
-      - FALSE POSITIVE: noun maps to a COCO class that IS in GT → pipeline was wrong
+      - TRUE POSITIVE : noun maps to a COCO class NOT in GT -> correct flag
+      - FALSE POSITIVE: noun maps to a COCO class that IS in GT -> pipeline was wrong
                          (usually because YOLO missed it)
 
     For each noun accepted as "confirmed":
-      - TRUE NEGATIVE : noun maps to a COCO class in GT → correct
-      - FALSE NEGATIVE: noun maps to a COCO class NOT in GT → pipeline missed a real hallucination
+      - TRUE NEGATIVE : noun maps to a COCO class in GT -> correct
+      - FALSE NEGATIVE: noun maps to a COCO class NOT in GT -> pipeline missed a real hallucination
     """
     tp = fp = tn = fn = 0
     false_positives = []   # pipeline said hallucination, but GT says it's there
@@ -238,7 +238,7 @@ def validate_pipeline_decisions(results: list[dict], gt_objects: dict) -> dict:
     }
 
 
-# ── Validation 3: Simplified CHAIR metric ──────────────────────────────────────
+# -- Validation 3: Simplified CHAIR metric --------------------------------------
 
 def compute_chair(results: list[dict], gt_objects: dict) -> dict:
     """
@@ -295,7 +295,7 @@ def compute_chair(results: list[dict], gt_objects: dict) -> dict:
     }
 
 
-# ── Validation 4: CIDEr metric ────────────────────────────────────────────────
+# -- Validation 4: CIDEr metric ------------------------------------------------
 # CIDEr measures how similar a generated caption is to a set of human
 # reference captions. Higher is better (0.0 = no overlap, ~1.0 = human-level).
 # We implement CIDEr-D (the standard variant) from scratch.
@@ -481,7 +481,7 @@ def compute_cider(
     }
 
 
-# ── Validation 5: BLEU-4 ──────────────────────────────────────────────────────
+# -- Validation 5: BLEU-4 ------------------------------------------------------
 
 def _bleu_brevity_penalty(hyp_len: int, ref_len: int) -> float:
     if hyp_len >= ref_len:
@@ -513,7 +513,7 @@ def _bleu_score(hyp_tokens: list[str], refs_tokens: list[list[str]], max_n: int 
         if denom == 0:
             precisions.append(0.0)
         elif num == 0:
-            return 0.0   # any zero precision → BLEU = 0
+            return 0.0   # any zero precision -> BLEU = 0
         else:
             precisions.append(num / denom)
     log_avg = sum(math.log(p) for p in precisions) / max_n
@@ -546,7 +546,7 @@ def compute_bleu(results: list[dict], gt_captions: dict, n: int = 4) -> dict:
     }
 
 
-# ── Validation 6: METEOR ─────────────────────────────────────────────────────
+# -- Validation 6: METEOR -----------------------------------------------------
 # METEOR aligns hypothesis and reference tokens (exact + stem), then computes
 # precision, recall, and a fragmentation penalty.
 
@@ -638,7 +638,7 @@ def compute_meteor(results: list[dict], gt_captions: dict) -> dict:
     }
 
 
-# ── Reporting ──────────────────────────────────────────────────────────────────
+# -- Reporting ------------------------------------------------------------------
 
 def print_yolo_report(yolo_eval: dict):
     print(f"\n{'='*70}")
@@ -650,7 +650,7 @@ def print_yolo_report(yolo_eval: dict):
     print(f"  Extra detections by YOLO (FP)      : {yolo_eval['total_extra']}")
     print(f"  YOLO Recall    : {yolo_eval['recall']*100:.1f}%")
     print(f"  YOLO Precision : {yolo_eval['precision']*100:.1f}%")
-    print(f"\n  → If recall is low, YOLO is the bottleneck (causes FALSE hallucination flags).")
+    print(f"\n  -> If recall is low, YOLO is the bottleneck (causes FALSE hallucination flags).")
 
 
 def print_pipeline_report(eval_: dict):
@@ -669,12 +669,12 @@ def print_pipeline_report(eval_: dict):
     if eval_["false_positives"]:
         print(f"\n  [Examples of false positives — pipeline wrongly flagged these]")
         for img_id, noun, cat in eval_["false_positives"][:5]:
-            print(f"    • {img_id}: flagged '{noun}' (COCO class: {cat}) — but GT says it IS there")
+            print(f"    * {img_id}: flagged '{noun}' (COCO class: {cat}) — but GT says it IS there")
 
     if eval_["false_negatives"]:
         print(f"\n  [Examples of false negatives — real hallucinations pipeline missed]")
         for img_id, noun, cat in eval_["false_negatives"][:5]:
-            print(f"    • {img_id}: confirmed '{noun}' (COCO class: {cat}) — but GT says it is NOT there")
+            print(f"    * {img_id}: confirmed '{noun}' (COCO class: {cat}) — but GT says it is NOT there")
 
 
 def print_chair_report(chair: dict):
@@ -689,7 +689,7 @@ def print_chair_report(chair: dict):
     print(f"  Hallucinated       : {b['hallucinated']:6d}          {a['hallucinated']:6d}")
     imp_i = (b['CHAIR_i'] - a['CHAIR_i']) * 100
     imp_s = (b['CHAIR_s'] - a['CHAIR_s']) * 100
-    print(f"\n  Improvement: CHAIR_i ↓ {imp_i:.1f} pp,  CHAIR_s ↓ {imp_s:.1f} pp")
+    print(f"\n  Improvement: CHAIR_i v {imp_i:.1f} pp,  CHAIR_s v {imp_s:.1f} pp")
 
 
 def print_cider_report(cider: dict):
@@ -699,15 +699,15 @@ def print_cider_report(cider: dict):
     b     = cider["before"]["cider"]
     a     = cider["after"]["cider"]
     delta = cider["delta"]
-    direction = "↑" if delta >= 0 else "↓"
+    direction = "^" if delta >= 0 else "v"
     print(f"                       BEFORE DGCV     AFTER DGCV")
     print(f"  CIDEr score        : {b:8.4f}        {a:8.4f}    (higher is better)")
     print(f"\n  Change: {direction} {abs(delta):.4f}")
     if delta >= 0:
-        print(f"  → Caption quality IMPROVED or held — pipeline is not hurting fluency.")
+        print(f"  -> Caption quality IMPROVED or held — pipeline is not hurting fluency.")
     else:
-        print(f"  → Caption quality dropped slightly — expected trade-off for removing hallucinations.")
-        print(f"  → This is acceptable as long as CHAIR improvement outweighs the CIDEr drop.")
+        print(f"  -> Caption quality dropped slightly — expected trade-off for removing hallucinations.")
+        print(f"  -> This is acceptable as long as CHAIR improvement outweighs the CIDEr drop.")
 
 
 def print_bleu_meteor_report(bleu: dict, meteor: dict):
@@ -718,13 +718,13 @@ def print_bleu_meteor_report(bleu: dict, meteor: dict):
     print(f"                       BEFORE DGCV     AFTER DGCV")
     print(f"  BLEU-{n}             : {bleu['before']:8.4f}        {bleu['after']:8.4f}    (higher is better)")
     print(f"  METEOR              : {meteor['before']:8.4f}        {meteor['after']:8.4f}    (higher is better)")
-    bleu_dir   = "↑" if bleu["delta"]   >= 0 else "↓"
-    meteor_dir = "↑" if meteor["delta"] >= 0 else "↓"
+    bleu_dir   = "^" if bleu["delta"]   >= 0 else "v"
+    meteor_dir = "^" if meteor["delta"] >= 0 else "v"
     print(f"\n  BLEU-{n} change  : {bleu_dir} {abs(bleu['delta']):.4f}")
     print(f"  METEOR change   : {meteor_dir} {abs(meteor['delta']):.4f}")
 
 
-# ── Visualization ──────────────────────────────────────────────────────────────
+# -- Visualization --------------------------------------------------------------
 
 def plot_gt_validation(yolo_eval: dict, pipeline_eval: dict, chair: dict,
                        cider: dict, bleu: dict, meteor: dict,
@@ -734,7 +734,7 @@ def plot_gt_validation(yolo_eval: dict, pipeline_eval: dict, chair: dict,
     fig.suptitle("Ground Truth Validation — DGCV Pipeline",
                  fontsize=13, fontweight="bold", y=1.02)
 
-    # ── Panel 1: YOLO quality ──
+    # -- Panel 1: YOLO quality --
     ax = axes[0]
     ax.set_facecolor("#F9F9F9")
     labels = ["Correct\n(TP)", "Missed\n(FN)", "Extra\n(FP)"]
@@ -749,7 +749,7 @@ def plot_gt_validation(yolo_eval: dict, pipeline_eval: dict, chair: dict,
     ax.set_ylabel("Object count")
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── Panel 2: Pipeline decision quality ──
+    # -- Panel 2: Pipeline decision quality --
     ax = axes[1]
     ax.set_facecolor("#F9F9F9")
     labels = ["TP", "FP", "TN", "FN"]
@@ -765,7 +765,7 @@ def plot_gt_validation(yolo_eval: dict, pipeline_eval: dict, chair: dict,
     ax.set_ylabel("Decision count")
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── Panel 3: CHAIR before/after ──
+    # -- Panel 3: CHAIR before/after --
     ax = axes[2]
     ax.set_facecolor("#F9F9F9")
     x = np.arange(2)
@@ -784,7 +784,7 @@ def plot_gt_validation(yolo_eval: dict, pipeline_eval: dict, chair: dict,
     ax.legend(fontsize=9)
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── Panel 4: CIDEr before/after ──
+    # -- Panel 4: CIDEr before/after --
     ax = axes[3]
     ax.set_facecolor("#F9F9F9")
     b_cider = cider["before"]["cider"]
@@ -799,7 +799,7 @@ def plot_gt_validation(yolo_eval: dict, pipeline_eval: dict, chair: dict,
     ax.plot([0, 1], [b_cider, a_cider], color="#2C3E50", linestyle="--",
             linewidth=1.5, alpha=0.5, zorder=5)
     delta = cider["delta"]
-    delta_str = f"{'↑' if delta >= 0 else '↓'} {abs(delta):.4f}"
+    delta_str = f"{'^' if delta >= 0 else 'v'} {abs(delta):.4f}"
     ax.text(0.5, max(b_cider, a_cider) * 1.05, delta_str,
             ha="center", fontsize=10, color="#27AE60" if delta >= 0 else "#E74C3C",
             fontweight="bold", transform=ax.transData)
@@ -808,7 +808,7 @@ def plot_gt_validation(yolo_eval: dict, pipeline_eval: dict, chair: dict,
     ax.set_ylim(0, max(b_cider, a_cider) * 1.25)
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── Panel 5: BLEU-4 and METEOR before/after ──
+    # -- Panel 5: BLEU-4 and METEOR before/after --
     ax = axes[4]
     ax.set_facecolor("#F9F9F9")
     x      = np.arange(2)
@@ -834,7 +834,7 @@ def plot_gt_validation(yolo_eval: dict, pipeline_eval: dict, chair: dict,
     print(f"\n[+] GT validation figure saved: {out}")
 
 
-# ── Main ───────────────────────────────────────────────────────────────────────
+# -- Main -----------------------------------------------------------------------
 
 def main():
     parser = argparse.ArgumentParser(

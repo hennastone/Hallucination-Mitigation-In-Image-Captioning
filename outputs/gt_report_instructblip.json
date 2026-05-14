@@ -9,48 +9,48 @@
     "total_extra": 53
   },
   "pipeline_decisions": {
-    "tp": 70,
-    "fp": 14,
-    "tn": 309,
-    "fn": 8,
-    "precision": 0.8333333333333334,
-    "recall": 0.8974358974358975,
-    "f1": 0.8641975308641975
+    "tp": 60,
+    "fp": 18,
+    "tn": 256,
+    "fn": 13,
+    "precision": 0.7692307692307693,
+    "recall": 0.821917808219178,
+    "f1": 0.794701986754967
   },
   "chair_metric": {
     "before": {
-      "CHAIR_i": 0.23404255319148937,
-      "CHAIR_s": 0.33116883116883117,
-      "mentioned": 235,
-      "hallucinated": 55,
-      "sentences": 154,
-      "halluc_sentences": 51
+      "CHAIR_i": 0.25096525096525096,
+      "CHAIR_s": 0.3161290322580645,
+      "mentioned": 259,
+      "hallucinated": 65,
+      "sentences": 155,
+      "halluc_sentences": 49
     },
     "after": {
-      "CHAIR_i": 0.10582010582010581,
-      "CHAIR_s": 0.13768115942028986,
-      "mentioned": 189,
-      "hallucinated": 20,
-      "sentences": 138,
-      "halluc_sentences": 19
+      "CHAIR_i": 0.08163265306122448,
+      "CHAIR_s": 0.10714285714285714,
+      "mentioned": 196,
+      "hallucinated": 16,
+      "sentences": 140,
+      "halluc_sentences": 15
     }
   },
   "cider_metric": {
-    "before": 1.5559299323097973,
-    "after": 1.5329993952387884,
-    "delta": -0.022930537071008894,
+    "before": 1.9827401445076367,
+    "after": 1.9412739628264168,
+    "delta": -0.04146618168121985,
     "use_length_penalty": false,
     "sigma": 6.0
   },
   "bleu_metric": {
     "n": 4,
-    "before": 0.011482017339934387,
-    "after": 0.023026344098566125,
-    "delta": 0.011544326758631738
+    "before": 0.04030422967145743,
+    "after": 0.03982560485575704,
+    "delta": -0.0004786248157003861
   },
   "meteor_metric": {
-    "before": 0.40678055050572376,
-    "after": 0.4102735097416418,
-    "delta": 0.003492959235918025
+    "before": 0.4511655785694088,
+    "after": 0.4495462433756919,
+    "delta": -0.001619335193716931
   }
 }

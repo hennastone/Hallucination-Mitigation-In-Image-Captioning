@@ -27,30 +27,30 @@
       "halluc_sentences": 43
     },
     "after": {
-      "CHAIR_i": 0.0658682634730539,
-      "CHAIR_s": 0.07936507936507936,
-      "mentioned": 167,
-      "hallucinated": 11,
-      "sentences": 126,
-      "halluc_sentences": 10
+      "CHAIR_i": 0.11940298507462686,
+      "CHAIR_s": 0.15,
+      "mentioned": 201,
+      "hallucinated": 24,
+      "sentences": 140,
+      "halluc_sentences": 21
     }
   },
   "cider_metric": {
     "before": 1.9284473830883553,
-    "after": 1.7625783616820516,
-    "delta": -0.16586902140630366,
+    "after": 1.9158950200156408,
+    "delta": -0.012552363072714456,
     "use_length_penalty": false,
     "sigma": 6.0
   },
   "bleu_metric": {
     "n": 4,
     "before": 0.042401868318427634,
-    "after": 0.09111892103917121,
-    "delta": 0.04871705272074358
+    "after": 0.047483300108793855,
+    "delta": 0.005081431790366221
   },
   "meteor_metric": {
     "before": 0.44634253743094804,
-    "after": 0.46793680940503807,
-    "delta": 0.02159427197409003
+    "after": 0.4539819026971507,
+    "delta": 0.00763936526620268
   }
 }

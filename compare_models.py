@@ -33,7 +33,7 @@ INST_ANN   = COCO_DIR / "annotations" / "instances_val2017.json"
 CAP_ANN    = COCO_DIR / "annotations" / "captions_val2017.json"
 
 
-# ── Helpers (self-contained, no evaluate_with_gt import needed) ───────────────
+# -- Helpers (self-contained, no evaluate_with_gt import needed) ---------------
 
 COCO_SYNONYMS = {
     "person":       {"person","man","woman","boy","girl","child","people","player",
@@ -87,7 +87,7 @@ def _load_gt():
     return dict(gt_obj), dict(gt_cap)
 
 
-# ── Metrics ────────────────────────────────────────────────────────────────────
+# -- Metrics --------------------------------------------------------------------
 
 def chair(results, gt_obj, field):
     total_m = total_h = sents = halluc_sents = 0
@@ -205,7 +205,7 @@ def latency_stats(results):
     }
 
 
-# ── Reporting ──────────────────────────────────────────────────────────────────
+# -- Reporting ------------------------------------------------------------------
 
 def compute_all_metrics(results, gt_obj, gt_cap, label):
     return {
@@ -256,8 +256,8 @@ def print_comparison(m_a, m_b):
 
     def row(name, va, vb, fmt_str=".4f", lower_better=False):
         best = min if lower_better else max
-        marker_a = " ✓" if best(va, vb) == va else "  "
-        marker_b = " ✓" if best(va, vb) == vb else "  "
+        marker_a = " [OK]" if best(va, vb) == va else "  "
+        marker_b = " [OK]" if best(va, vb) == vb else "  "
         print(f"  {name:<30} {va:{fmt_str}}{marker_a:>2}     {vb:{fmt_str}}{marker_b:>2}")
 
     row("CHAIR_i (before)", m_a["chair_before"]["CHAIR_i"]*100, m_b["chair_before"]["CHAIR_i"]*100, ".1f", True)
@@ -350,7 +350,7 @@ def plot_comparison(m_a, m_b, out_path: Path):
     print(f"[+] Comparison figure saved: {out_path}")
 
 
-# ── Main ───────────────────────────────────────────────────────────────────────
+# -- Main -----------------------------------------------------------------------
 
 def main():
     global OUTPUT_DIR, INST_ANN, CAP_ANN

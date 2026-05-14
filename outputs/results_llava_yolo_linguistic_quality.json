@@ -1,9 +1,9 @@
 {
   "n": 200,
   "orig_broken": 12,
-  "corr_broken": 15,
+  "corr_broken": 12,
   "orig_broken_pct": 6.0,
-  "corr_broken_pct": 7.5,
+  "corr_broken_pct": 6.0,
   "issue_counter_orig": {
     "broken_ending": 7,
     "too_long": 4,
@@ -11,9 +11,8 @@
   },
   "issue_counter_corr": {
     "broken_ending": 9,
-    "too_short": 3,
-    "too_long": 3,
-    "repeated_word": 1
+    "repeated_word": 1,
+    "too_long": 2
   },
   "rehall_total": 0,
   "rehall_images": 0

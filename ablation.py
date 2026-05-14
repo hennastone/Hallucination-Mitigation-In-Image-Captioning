@@ -31,8 +31,9 @@ import matplotlib.pyplot as plt
 from PIL import Image
 from pathlib import Path
 from collections import defaultdict
+from evaluate_with_gt import _cider_d_score
 
-# ── Re-use everything from pipeline.py ────────────────────────────────────────
+# -- Re-use everything from pipeline.py ----------------------------------------
 from pipeline import (
     load_llava, load_instructblip, load_vlm, load_spacy, load_yolo, load_rtdetr,
     load_image_from_path, sample_coco_images,
@@ -74,7 +75,7 @@ def detect_ensemble(image, yolo_model, rtdetr_model, rtdetr_proc, conf: float) -
     return {"labels": merged_labels, "boxes": merged_boxes, "scores": merged_scores}
 
 
-# ── COCO GT loader (minimal, standalone) ──────────────────────────────────────
+# -- COCO GT loader (minimal, standalone) --------------------------------------
 
 def load_gt():
     with open(COCO_ANN_FILE) as f:
@@ -93,7 +94,7 @@ def load_gt():
     return dict(gt_objects), dict(gt_captions)
 
 
-# ── Metrics (standalone, no dependency on evaluate_with_gt.py) ────────────────
+# -- Metrics (standalone, no dependency on evaluate_with_gt.py) ----------------
 
 COCO_SYNONYMS = {
     "person":       {"person","man","woman","boy","girl","child","people","player","rider","athlete","pedestrian","kid","adult"},
@@ -181,11 +182,11 @@ def compute_cider(results, gt_captions, caption_field):
         if coco_id not in gt_captions: continue
         refs_toks = [_tokenize(ref) for ref in gt_captions[coco_id]]
         hyp_toks  = _tokenize(r[caption_field])
-        scores.append(_cider_score(hyp_toks, refs_toks, df, num_docs))
+        scores.append(_cider_d_score(hyp_toks, refs_toks, df, num_docs))
     return float(np.mean(scores)) if scores else 0.0
 
 
-# ── Single ablation run ────────────────────────────────────────────────────────
+# -- Single ablation run --------------------------------------------------------
 
 def run_one_config(
     samples, images, models, gt_objects, gt_captions,
@@ -219,8 +220,8 @@ def run_one_config(
 
         if validation["hallucinated"]:
             correction = correct_caption(
-            image, caption, validation["hallucinated"], llava_model, llava_proc
-        )
+                image, caption, validation["hallucinated"], llava_model, llava_proc
+            )
             corrected = correction["caption"]
         else:
             corrected = caption
@@ -265,7 +266,7 @@ def run_one_config(
     }
 
 
-# ── Reporting ──────────────────────────────────────────────────────────────────
+# -- Reporting ------------------------------------------------------------------
 
 def print_ablation_table(rows: list[dict]):
     """Print a compact comparison table."""
@@ -288,7 +289,7 @@ def print_ablation_table(rows: list[dict]):
             r["detector"],
             f"{r['CHAIR_i_before']:.1f}%",
             f"{r['CHAIR_i_after']:.1f}%",
-            f"↓{r['CHAIR_i_reduction']:.1f}pp",
+            f"v{r['CHAIR_i_reduction']:.1f}pp",
             f"{r['CIDEr_before']:.4f}",
             f"{r['CIDEr_after']:.4f}",
             f"{r['obj_mentioned_after']}",
@@ -304,7 +305,7 @@ def plot_ablation(rows: list[dict], mode: str):
     colors = {"yolo": "#E74C3C", "rtdetr": "#3498DB", "ensemble": "#27AE60"}
 
     if mode == "threshold":
-        # ── Threshold sweep: x-axis = confidence, one line per detector ──
+        # -- Threshold sweep: x-axis = confidence, one line per detector --
         detectors = list(dict.fromkeys(r["detector"] for r in rows))
 
         fig, axes = plt.subplots(1, 3, figsize=(16, 5))
@@ -349,7 +350,7 @@ def plot_ablation(rows: list[dict], mode: str):
         out_name = "ablation_threshold.png"
 
     else:
-        # ── Detector compare: x-axis = detector name, grouped bars ──
+        # -- Detector compare: x-axis = detector name, grouped bars --
         conf_val  = rows[0]["conf"]
         detectors = [r["detector"] for r in rows]
         x         = np.arange(len(detectors))
@@ -385,7 +386,7 @@ def plot_ablation(rows: list[dict], mode: str):
         bars = ax.bar(x, reductions, color=bar_colors, edgecolor="white", linewidth=1.5)
         for bar, v in zip(bars, reductions):
             ax.text(bar.get_x()+bar.get_width()/2, v+0.2,
-                    f"↓{v:.1f}pp", ha="center", fontsize=9, fontweight="bold")
+                    f"v{v:.1f}pp", ha="center", fontsize=9, fontweight="bold")
         ax.set_xticks(x); ax.set_xticklabels(detectors)
         ax.set_ylabel("CHAIR_i Reduction (pp)")
         ax.set_title("Hallucination Reduction by Detector",
@@ -427,7 +428,7 @@ def plot_ablation(rows: list[dict], mode: str):
     print(f"\n[+] Ablation figure saved: {out}")
 
 
-# ── Main ───────────────────────────────────────────────────────────────────────
+# -- Main -----------------------------------------------------------------------
 
 def main():
     global COCO_DIR, COCO_ANN_FILE, CAP_ANN_FILE, OUTPUT_DIR
@@ -487,7 +488,7 @@ def main():
     samples = sample_coco_images(num_samples=args.samples, seed=RANDOM_SEED)
     images  = [load_image_from_path(s["path"]) for s in samples]
 
-    # ── Build run list ──
+    # -- Build run list --
     if args.mode == "threshold":
         run_list = [(conf, args.detector) for conf in THRESHOLDS]
     else:  # detector_compare
@@ -503,9 +504,9 @@ def main():
 
     rows = []
     for conf, det in run_list:
-        print(f"\n{'─'*60}")
+        print(f"\n{'-'*60}")
         print(f"  Running: model={args.model}, detector={det}, conf={conf:.2f}")
-        print(f"{'─'*60}")
+        print(f"{'-'*60}")
 
         results = []
         for sample, image, caption in zip(samples, images, captions):
@@ -522,11 +523,12 @@ def main():
 
             validation = cross_validate(nouns, detection["labels"])
 
-            corrected = (
-                correct_caption(image, caption, validation["hallucinated"],
-                                vlm_model, vlm_processor, args.model)
-                if validation["hallucinated"] else caption
-            )
+            if validation["hallucinated"]:
+                correction = correct_caption(image, caption, validation["hallucinated"],
+                                             vlm_model, vlm_processor, args.model)
+                corrected = correction["caption"]
+            else:
+                corrected = caption
 
             results.append({
                 "image_id":             sample["id"],
@@ -564,9 +566,9 @@ def main():
         }
         rows.append(row)
 
-        print(f"  CHAIR_i: {row['CHAIR_i_before']:.1f}% → {row['CHAIR_i_after']:.1f}%"
-              f"  (↓{row['CHAIR_i_reduction']:.1f} pp)")
-        print(f"  CIDEr  : {row['CIDEr_before']:.4f} → {row['CIDEr_after']:.4f}")
+        print(f"  CHAIR_i: {row['CHAIR_i_before']:.1f}% -> {row['CHAIR_i_after']:.1f}%"
+              f"  (v{row['CHAIR_i_reduction']:.1f} pp)")
+        print(f"  CIDEr  : {row['CIDEr_before']:.4f} -> {row['CIDEr_after']:.4f}")
         print(f"  Obj mentioned (after): {row['obj_mentioned_after']}")
 
     print_ablation_table(rows)

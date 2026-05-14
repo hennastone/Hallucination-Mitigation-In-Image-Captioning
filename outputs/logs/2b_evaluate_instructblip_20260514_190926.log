@@ -1,0 +1,87 @@
+[*] Loading results from outputs\results_instructblip_yolo.json...
+[+] Loaded 200 pipeline results.
+
+[*] Loading COCO instance annotations...
+[*] Loading COCO caption annotations...
+[+] Loaded GT for 4952 images, 5000 captioned images.
+
+[*] Computing CIDEr scores...
+    avg hypothesis length : 67.9 tokens
+    avg reference length  : 10.9 tokens
+[+] CIDEr computed on 200 images.
+[*] Computing BLEU-4 scores...
+[+] BLEU-4 computed on 200 images.
+[*] Computing METEOR scores...
+[+] METEOR computed on 200 images.
+
+======================================================================
+  VALIDATION 1 — YOLO Detector Quality (vs COCO ground truth)
+======================================================================
+  Total GT objects across all images : 609
+  Correctly detected by YOLO (TP)    : 489
+  Missed by YOLO (FN)                : 120
+  Extra detections by YOLO (FP)      : 53
+  YOLO Recall    : 80.3%
+  YOLO Precision : 90.2%
+
+  -> If recall is low, YOLO is the bottleneck (causes FALSE hallucination flags).
+
+======================================================================
+  VALIDATION 2 — Pipeline Decision Quality (vs GT)
+======================================================================
+  True  positives (correctly flagged hallucinations)  : 60
+  False positives (wrongly flagged real objects)      : 18
+  True  negatives (correctly confirmed real objects)  : 256
+  False negatives (missed real hallucinations)        : 13
+
+  Pipeline Precision : 76.9%   (of flagged, how many really WERE hallucinations)
+  Pipeline Recall    : 82.2%   (of real hallucinations, how many did we catch)
+  Pipeline F1        : 79.5%
+
+  [Examples of false positives — pipeline wrongly flagged these]
+    * coco_000000301061: flagged 'truck' (COCO class: truck) — but GT says it IS there
+    * coco_000000382030: flagged 'table' (COCO class: dining table) — but GT says it IS there
+    * coco_000000382030: flagged 'ball' (COCO class: sports ball) — but GT says it IS there
+    * coco_000000100274: flagged 'truck' (COCO class: truck) — but GT says it IS there
+    * coco_000000425925: flagged 'people' (COCO class: person) — but GT says it IS there
+
+  [Examples of false negatives — real hallucinations pipeline missed]
+    * coco_000000190637: confirmed 'couch' (COCO class: couch) — but GT says it is NOT there
+    * coco_000000375430: confirmed 'flower' (COCO class: potted plant) — but GT says it is NOT there
+    * coco_000000425925: confirmed 'truck' (COCO class: truck) — but GT says it is NOT there
+    * coco_000000334483: confirmed 'table' (COCO class: dining table) — but GT says it is NOT there
+    * coco_000000460929: confirmed 'car' (COCO class: car) — but GT says it is NOT there
+
+======================================================================
+  VALIDATION 3 — CHAIR Metric (standard hallucination metric)
+======================================================================
+                       BEFORE DGCV     AFTER DGCV
+  CHAIR_i (instance) :   25.1%            8.2%    (lower is better)
+  CHAIR_s (sentence) :   31.6%           10.7%    (lower is better)
+  Objects mentioned  :    259             196
+  Hallucinated       :     65              16
+
+  Improvement: CHAIR_i v 16.9 pp,  CHAIR_s v 20.9 pp
+
+======================================================================
+  VALIDATION 4 — CIDEr Metric (caption quality vs human references)
+======================================================================
+                       BEFORE DGCV     AFTER DGCV
+  CIDEr score        :   1.9827          1.9413    (higher is better)
+
+  Change: v 0.0415
+  -> Caption quality dropped slightly — expected trade-off for removing hallucinations.
+  -> This is acceptable as long as CHAIR improvement outweighs the CIDEr drop.
+
+======================================================================
+  VALIDATION 5 & 6 — BLEU-4 and METEOR (caption quality)
+======================================================================
+                       BEFORE DGCV     AFTER DGCV
+  BLEU-4             :   0.0403          0.0398    (higher is better)
+  METEOR              :   0.4512          0.4495    (higher is better)
+
+  BLEU-4 change  : v 0.0005
+  METEOR change   : v 0.0016
+
+[+] GT validation figure saved: outputs\gt_validation_instructblip.png
+[+] Numeric report saved: outputs\gt_report_instructblip.json

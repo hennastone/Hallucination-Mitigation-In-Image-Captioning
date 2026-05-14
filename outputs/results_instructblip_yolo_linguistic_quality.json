@@ -1,16 +1,18 @@
 {
   "n": 200,
-  "orig_broken": 16,
-  "corr_broken": 11,
-  "orig_broken_pct": 8.0,
-  "corr_broken_pct": 5.5,
+  "orig_broken": 15,
+  "corr_broken": 14,
+  "orig_broken_pct": 7.5,
+  "corr_broken_pct": 7.000000000000001,
   "issue_counter_orig": {
-    "too_long": 9,
-    "broken_ending": 7
+    "broken_ending": 10,
+    "too_long": 6,
+    "dangling_preposition": 1
   },
   "issue_counter_corr": {
-    "too_long": 6,
-    "broken_ending": 5
+    "broken_ending": 12,
+    "too_long": 2,
+    "dangling_preposition": 1
   },
   "rehall_total": 0,
   "rehall_images": 0

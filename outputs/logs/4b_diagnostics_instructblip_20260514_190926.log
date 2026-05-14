@@ -1,0 +1,39 @@
+[*] Loading outputs\results_instructblip_yolo.json...
+[+] 200 results loaded.
+
+
+========================================================================
+  PIPELINE DIAGNOSTICS  (200 images)
+========================================================================
+  Match-type breakdown (460 confirmed nouns):
+    exact        :  248  ( 53.9%)
+    synonym      :  155  ( 33.7%)
+    multiword    :   55  ( 12.0%)
+    wordnet      :    2  (  0.4%)
+
+  Correction outcome:
+    No correction needed   :  103 ( 51.5%)
+    Re-prompt success      :    0 (  0.0%)
+    Strip fallback used    :   97 ( 48.5%)
+    Fallback phrase emitted:    0 (  0.0%)
+
+  Caption length (tokens):
+    Original  : mean=67.6  median=67  min=48  max=83
+    Corrected : mean=64.9  median=65  min=38  max=82
+    Avg length drop : 2.7 tokens (4.0%)
+
+  Hallucinations per image:
+    mean=0.81  median=0  max=5  total=162
+    images with 0 halluc : 103
+    images with 1 halluc : 52
+Traceback (most recent call last):
+  File "C:\Users\PC1\OneDrive\Desktop\ders\2\vision\project\pipeline_diagnostics.py", line 309, in <module>
+    main()
+  File "C:\Users\PC1\OneDrive\Desktop\ders\2\vision\project\pipeline_diagnostics.py", line 270, in main
+    print_report(stats)
+  File "C:\Users\PC1\OneDrive\Desktop\ders\2\vision\project\pipeline_diagnostics.py", line 150, in print_report
+    print(f"    images with \u22653 halluc: {sum(1 for v in h if v >= 3)}")
+  File "C:\Users\PC1\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1254.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2265' in position 16: character maps to <undefined>

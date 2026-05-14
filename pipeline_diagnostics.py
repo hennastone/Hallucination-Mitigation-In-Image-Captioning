@@ -162,7 +162,7 @@ def plot_diagnostics(stats: dict, out_path: Path, dpi: int):
     fig.patch.set_facecolor("#F9F9F9")
     fig.suptitle("Pipeline Internal Diagnostics", fontsize=13, fontweight="bold")
 
-    # ── Panel 1: Match type breakdown (pie) ──
+    # -- Panel 1: Match type breakdown (pie) --
     ax = axes[0][0]
     ax.set_facecolor("#F9F9F9")
     if stats["match_counter"]:
@@ -178,7 +178,7 @@ def plot_diagnostics(stats: dict, out_path: Path, dpi: int):
     ax.set_title(f"Match Type Distribution\n({sum(stats['match_counter'].values())} confirmed nouns)",
                  fontweight="bold")
 
-    # ── Panel 2: Correction outcome (bar) ──
+    # -- Panel 2: Correction outcome (bar) --
     ax = axes[0][1]
     ax.set_facecolor("#F9F9F9")
     labels = ["No\ncorrection", "Re-prompt\nsuccess", "Strip\nfallback"]
@@ -193,7 +193,7 @@ def plot_diagnostics(stats: dict, out_path: Path, dpi: int):
     ax.set_title("Correction Path", fontweight="bold")
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── Panel 3: Hallucinations per image histogram ──
+    # -- Panel 3: Hallucinations per image histogram --
     ax = axes[0][2]
     ax.set_facecolor("#F9F9F9")
     h = stats["halluc_per_image"]
@@ -205,7 +205,7 @@ def plot_diagnostics(stats: dict, out_path: Path, dpi: int):
     ax.set_xticks(list(bins))
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── Panel 4: Caption length histograms ──
+    # -- Panel 4: Caption length histograms --
     ax = axes[1][0]
     ax.set_facecolor("#F9F9F9")
     ol, cl = stats["orig_lens"], stats["corr_lens"]
@@ -220,7 +220,7 @@ def plot_diagnostics(stats: dict, out_path: Path, dpi: int):
     ax.legend(fontsize=9)
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── Panel 5: Detections per image histogram ──
+    # -- Panel 5: Detections per image histogram --
     ax = axes[1][1]
     ax.set_facecolor("#F9F9F9")
     d = stats["det_per_image"]
@@ -232,7 +232,7 @@ def plot_diagnostics(stats: dict, out_path: Path, dpi: int):
                  fontweight="bold")
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── Panel 6: Length-vs-hallucination scatter ──
+    # -- Panel 6: Length-vs-hallucination scatter --
     ax = axes[1][2]
     ax.set_facecolor("#F9F9F9")
     ax.scatter(stats["orig_lens"], stats["halluc_per_image"],

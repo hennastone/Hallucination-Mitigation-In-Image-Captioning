@@ -29,7 +29,7 @@ from pathlib import Path
 from collections import defaultdict, Counter
 
 
-# ── Same COCO synonym map as the pipeline ──────────────────────────────────────
+# -- Same COCO synonym map as the pipeline --------------------------------------
 COCO_SYNONYMS = {
     "person":       {"person","man","woman","boy","girl","child","people","player",
                      "rider","athlete","pedestrian","kid","adult"},
@@ -155,29 +155,29 @@ def print_report(stats: dict):
     print(f"  (pipeline flagged these as hallucinations, but GT says they are there)")
     for cat, n in sorted(stats["fp_categories"].items(),
                          key=lambda x: -x[1])[:10]:
-        print(f"    • {cat:<20} : {n} occurrences")
+        print(f"    * {cat:<20} : {n} occurrences")
 
     print(f"\n  Top categories causing false negatives:")
     print(f"  (pipeline confirmed these, but GT says they are NOT there)")
     for cat, n in sorted(stats["fn_categories"].items(),
                          key=lambda x: -x[1])[:10]:
-        print(f"    • {cat:<20} : {n} occurrences")
+        print(f"    * {cat:<20} : {n} occurrences")
 
     fn_match = fn_breakdown_by_match_type(stats["fn_records"])
     if fn_match:
         print(f"\n  False negatives by match-type layer (which layer wrongly accepted them):")
         for mt, n in sorted(fn_match.items(), key=lambda x: -x[1]):
-            print(f"    • {mt:<12} : {n}")
+            print(f"    * {mt:<12} : {n}")
 
     if stats["repeat_offenders"]:
         print(f"\n  Repeat-offender images (≥2 errors):")
         for img, cnt in sorted(stats["repeat_offenders"].items(),
                                key=lambda x: -x[1])[:10]:
-            print(f"    • {img}: {cnt} errors")
+            print(f"    * {img}: {cnt} errors")
 
     print(f"\n  Sample false positive examples:")
     for ex in stats["fp_records"][:5]:
-        print(f"    • [{ex['image_id']}] '{ex['noun']}' (COCO: {ex['category']})")
+        print(f"    * [{ex['image_id']}] '{ex['noun']}' (COCO: {ex['category']})")
         print(f"      YOLO saw: {ex['yolo_saw']}")
         print(f"      Caption: {ex['caption']}")
         print()
@@ -206,7 +206,7 @@ def plot_failure(stats: dict, out_path: Path, dpi: int):
         ax.set_yticklabels(cats, fontsize=9)
         ax.invert_yaxis()
     ax.set_xlabel("False Positive Count")
-    ax.set_title("Wrongly Flagged Categories\n(YOLO missed → falsely called hallucination)",
+    ax.set_title("Wrongly Flagged Categories\n(YOLO missed -> falsely called hallucination)",
                  fontweight="bold", fontsize=10)
     ax.spines[["top", "right"]].set_visible(False)
 
@@ -226,7 +226,7 @@ def plot_failure(stats: dict, out_path: Path, dpi: int):
         ax.set_yticklabels(cats, fontsize=9)
         ax.invert_yaxis()
     ax.set_xlabel("False Negative Count")
-    ax.set_title("Wrongly Confirmed Categories\n(YOLO false positive → pipeline accepted)",
+    ax.set_title("Wrongly Confirmed Categories\n(YOLO false positive -> pipeline accepted)",
                  fontweight="bold", fontsize=10)
     ax.spines[["top", "right"]].set_visible(False)
 

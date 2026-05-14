@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 
 
-# ── Issue detectors ────────────────────────────────────────────────────────────
+# -- Issue detectors ------------------------------------------------------------
 
 # Dangling preposition/article at end: "sitting at ." / "a ." / "the ."
 RE_DANGLING_PREP = re.compile(
@@ -152,7 +152,7 @@ def print_report(stats: dict):
     for key in all_keys:
         ov = stats["issue_counter_orig"].get(key, 0)
         cv = stats["issue_counter_corr"].get(key, 0)
-        flag = " ⚠" if cv > ov else (" ✓" if cv < ov else "")
+        flag = " [!]" if cv > ov else (" [OK]" if cv < ov else "")
         print(f"  {key:<25} {ov:>10} {cv:>11}{flag}")
 
     print()
@@ -177,7 +177,7 @@ def plot_quality(stats: dict, out_path: Path, dpi: int):
     fig.suptitle("Caption Linguistic Quality Analysis",
                  fontsize=13, fontweight="bold")
 
-    # ── Panel 1: Overall broken rate before/after ──
+    # -- Panel 1: Overall broken rate before/after --
     ax = axes[0]
     ax.set_facecolor("#F9F9F9")
     labels = ["Original\nCaption", "Corrected\nCaption"]
@@ -193,7 +193,7 @@ def plot_quality(stats: dict, out_path: Path, dpi: int):
     ax.set_ylim(0, max(vals)*1.35)
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── Panel 2: Issue type breakdown ──
+    # -- Panel 2: Issue type breakdown --
     ax = axes[1]
     ax.set_facecolor("#F9F9F9")
     all_keys = sorted(
@@ -212,7 +212,7 @@ def plot_quality(stats: dict, out_path: Path, dpi: int):
     ax.legend(fontsize=9)
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── Panel 3: Re-hallucination ──
+    # -- Panel 3: Re-hallucination --
     ax = axes[2]
     ax.set_facecolor("#F9F9F9")
     n = stats["n"]

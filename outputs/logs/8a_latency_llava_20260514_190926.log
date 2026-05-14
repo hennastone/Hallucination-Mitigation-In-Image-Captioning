@@ -1,0 +1,36 @@
+C:\Users\PC1\OneDrive\Desktop\ders\2\vision\project\latency_distribution.py:147: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  bp = ax.boxplot(data, labels=stage_labels, patch_artist=True,
+[*] Loading outputs\results_llava_yolo.json...
+[+] 200 results loaded.
+
+
+========================================================================
+  LATENCY DISTRIBUTION  (200 images)
+========================================================================
+  Stage              Mean   Median      P95      P99      Max
+  ------------------------------------------------------------
+  caption_s         2.51s    2.56s    2.99s    3.16s    3.19s
+  detection_s       0.01s    0.01s    0.02s    0.03s    0.25s
+  noun_s          0.0122s  0.0122s  0.0144s  0.0151s  0.0164s
+  validation_s    0.0018s  0.0000s  0.0084s  0.0193s  0.0220s
+  correction_s      2.58s    0.00s    7.97s    8.92s   10.05s
+  total_s           5.11s    3.02s   10.84s   12.01s   13.12s
+
+  Stage as % of total mean (5.11s):
+    caption_s      :  49.0%
+    detection_s    :   0.2%
+    noun_s         :   0.2%
+    validation_s   :   0.0%
+    correction_s   :  50.5%
+
+  Latency by image type:
+    Hallucinated (n=97):
+      mean=7.86s  median=8.34s  p95=11.61s  max=13.12s
+    Clean (n=103):
+      mean=2.52s  median=2.60s  p95=2.96s  max=3.21s
+
+  Average correction overhead: 5.34s (212% over clean baseline)
+========================================================================
+
+[+] Latency figure saved: outputs\results_llava_yolo_latency_distribution.png
+[+] JSON report saved: outputs\results_llava_yolo_latency_distribution.json

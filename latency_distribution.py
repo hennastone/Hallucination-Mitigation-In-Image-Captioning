@@ -137,7 +137,7 @@ def plot_latency(stats: dict, out_path: Path, dpi: int):
     fig.patch.set_facecolor("#F9F9F9")
     fig.suptitle("Pipeline Latency Distribution", fontsize=13, fontweight="bold")
 
-    # ── Panel 1: Per-stage box plot ──
+    # -- Panel 1: Per-stage box plot --
     ax = axes[0][0]
     ax.set_facecolor("#F9F9F9")
     stage_labels = ["Caption", "Detection", "Noun ext.", "Validation", "Correction"]
@@ -155,7 +155,7 @@ def plot_latency(stats: dict, out_path: Path, dpi: int):
     ax.spines[["top", "right"]].set_visible(False)
     ax.tick_params(axis="x", rotation=20)
 
-    # ── Panel 2: Stage breakdown pie ──
+    # -- Panel 2: Stage breakdown pie --
     ax = axes[0][1]
     ax.set_facecolor("#F9F9F9")
     means = [stats["stage_percentiles"][k]["mean"] for k in stage_keys]
@@ -167,7 +167,7 @@ def plot_latency(stats: dict, out_path: Path, dpi: int):
                  f"(total mean = {stats['stage_percentiles']['total_s']['mean']:.2f}s)",
                  fontweight="bold")
 
-    # ── Panel 3: Total latency histogram with percentile markers ──
+    # -- Panel 3: Total latency histogram with percentile markers --
     ax = axes[1][0]
     ax.set_facecolor("#F9F9F9")
     totals = stats["stage_values"]["total_s"]
@@ -185,7 +185,7 @@ def plot_latency(stats: dict, out_path: Path, dpi: int):
     ax.legend(fontsize=9)
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── Panel 4: Hallucinated vs clean ──
+    # -- Panel 4: Hallucinated vs clean --
     ax = axes[1][1]
     ax.set_facecolor("#F9F9F9")
     if stats["hall_lat"] and stats["clean_lat"]:
