@@ -1,0 +1,34 @@
+[*] Loading outputs\results_llava_yolo.json...
+[+] 200 results loaded.
+
+
+========================================================================
+  LATENCY DISTRIBUTION  (200 images)
+========================================================================
+  Stage              Mean   Median      P95      P99      Max
+  ------------------------------------------------------------
+  caption_s         2.44s    2.51s    2.75s    2.77s    3.79s
+  detection_s       0.01s    0.01s    0.03s    0.03s    0.44s
+  noun_s          0.0122s  0.0120s  0.0146s  0.0153s  0.0281s
+  validation_s    0.0017s  0.0000s  0.0080s  0.0185s  0.0212s
+  correction_s      2.49s    0.00s    7.86s    8.26s    8.27s
+  total_s           4.95s    2.78s   10.62s   10.94s   11.03s
+
+  Stage as % of total mean (4.95s):
+    caption_s      :  49.2%
+    detection_s    :   0.2%
+    noun_s         :   0.2%
+    validation_s   :   0.0%
+    correction_s   :  50.2%
+
+  Latency by image type:
+    Hallucinated (n=97):
+      mean=7.60s  median=8.19s  p95=10.82s  max=11.03s
+    Clean (n=103):
+      mean=2.45s  median=2.53s  p95=2.77s  max=2.80s
+
+  Average correction overhead: 5.15s (210% over clean baseline)
+========================================================================
+
+[+] Latency figure saved: outputs\results_llava_yolo_latency_distribution.png
+[+] JSON report saved: outputs\results_llava_yolo_latency_distribution.json

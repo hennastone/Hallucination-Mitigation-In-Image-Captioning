@@ -1,0 +1,52 @@
+[*] Loading outputs\results_llava_yolo.json...
+[+] 500 results loaded.
+
+
+======================================================================
+  LINGUISTIC QUALITY ANALYSIS  (500 captions)
+======================================================================
+                          ORIGINAL    CORRECTED
+  Captions with issues  :     33 (6.6%)      34 (6.8%)
+
+  Issue Type                  Original   Corrected
+  --------------------------------------------------
+  broken_ending                     25          26 [!]
+  dangling_preposition               1           0 [OK]
+  repeated_word                      0           5 [!]
+  too_long                           8           4 [OK]
+
+  Re-hallucination:
+    Images where flagged nouns reappear : 0 / 500
+    Total reappeared nouns              : 0
+
+  Examples of linguistically broken corrected captions:
+
+    [coco_000000322352]
+    Issues    : broken_ending
+    Corrected : The image features a dining room with a table surrounded by chairs. The table is set with a variety of items, including 
+    Removed   : ['cup', 'bowl']
+
+    [coco_000000022479]
+    Issues    : broken_ending
+    Corrected : The image features a man performing a skateboard trick, flying through the air while riding the skateboard. The skateboa
+    Removed   : ['bench']
+
+    [coco_000000326128]
+    Issues    : repeated_word
+    Corrected : The image features a snowy mountain with a man standing on top of it. He is wearing a blue jacket and and he is smiling 
+    Removed   : ['backpack']
+
+    [coco_000000157767]
+    Issues    : broken_ending
+    Corrected : The image depicts a lively gathering of people in a room, with a dining table filled with various food items. There are 
+    Removed   : ['sandwich', 'cake', 'bottle', 'donut']
+
+    [coco_000000156643]
+    Issues    : broken_ending
+    Corrected : The image features a man sitting at a dining table with a cake in front of him. The cake is decorated with fruit and the
+    Removed   : ['knife']
+
+======================================================================
+
+[+] Quality figure saved: outputs\results_llava_yolo_linguistic_quality.png
+[+] JSON report saved: outputs\results_llava_yolo_linguistic_quality.json

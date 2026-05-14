@@ -633,22 +633,33 @@ def correct_caption(
     avoid_str = ", ".join(hallucinated_nouns)
 
     def _build_prompt(extra: str = "") -> str:
-        base = (
-            f"An object detector was run on this image. The detector did NOT find "
-            f"the following objects: [{avoid_str}].\n"
-            f"{extra}"
-            f"Describe this image in detail, including all objects, "
-            f"their colors, positions, and the overall scene context. "
-            f"Write at least 3 sentences.\n"
-            f"STRICT RULES:\n"
-            f"1. Do NOT use the words: {avoid_str}.\n"
-            f"2. Do NOT use synonyms of those words.\n"
-            f"3. Only describe objects and scenery that are actually visible."
-        )
         if model_name == "llava":
+            base = (
+                f"An object detector was run on this image. The detector did NOT find "
+                f"the following objects: [{avoid_str}].\n"
+                f"{extra}"
+                f"Describe this image in detail, including all objects, "
+                f"their colors, positions, and the overall scene context. "
+                f"Write at least 3 sentences.\n"
+                f"STRICT RULES:\n"
+                f"1. Do NOT use the words: {avoid_str}.\n"
+                f"2. Do NOT use synonyms of those words.\n"
+                f"3. Only describe objects and scenery that are actually visible."
+            )
             return f"USER: <image>\n{base}\nASSISTANT:"
         else:
-            return base
+            # InstructBLIP requires short, direct prompts.
+            # Long STRICT RULES format causes the model to emit EOS immediately
+            # (generating nothing), so we use a concise instruction instead.
+            extra_note = (
+                f"You previously mentioned {avoid_str} by mistake. " if extra else ""
+            )
+            return (
+                f"Describe this image carefully. "
+                f"{extra_note}"
+                f"Do not mention {avoid_str} as these objects are not in the image. "
+                f"Describe the visible objects, their colors, positions and the overall scene."
+            )
 
     def _run_model(prompt_text: str) -> str:
         if model_name == "llava":
@@ -678,7 +689,7 @@ def correct_caption(
     for attempt in range(max_retries + 1):
         candidate = _run_model(prompt)
         attempts += 1
-        print(f"  [DEBUG] InstructBLIP candidate (attempt {attempt}): '{candidate[:60]}'")
+        print(f"  [DEBUG] {model_name.upper()} candidate (attempt {attempt}): '{candidate[:60]}'")
 
         if not candidate or len(candidate.split()) < 3:
             break

@@ -1,319 +1,191 @@
 {
-  "total_sample": 200,
+  "total_sample": 500,
   "total_full": 4952,
-  "mean_abs_bias": 0.8902261712439419,
+  "mean_abs_bias": 0.5521425686591276,
   "max_bias_cat": {
-    "category": "dining table",
-    "full_freq": 10.117124394184168,
-    "sample_freq": 15.0,
-    "bias": 4.882875605815832,
-    "full_count": 501,
-    "sample_count": 30
+    "category": "cup",
+    "full_freq": 7.875605815831987,
+    "sample_freq": 10.4,
+    "bias": 2.5243941841680133,
+    "full_count": 390,
+    "sample_count": 52
   },
   "categories": [
     {
-      "category": "dining table",
-      "full_freq": 10.117124394184168,
-      "sample_freq": 15.0,
-      "bias": 4.882875605815832,
-      "full_count": 501,
-      "sample_count": 30
-    },
-    {
-      "category": "bench",
-      "full_freq": 4.745557350565428,
-      "sample_freq": 2.0,
-      "bias": -2.745557350565428,
-      "full_count": 235,
-      "sample_count": 4
-    },
-    {
-      "category": "vase",
-      "full_freq": 2.7665589660743133,
-      "sample_freq": 5.5,
-      "bias": 2.7334410339256867,
-      "full_count": 137,
-      "sample_count": 11
-    },
-    {
-      "category": "backpack",
-      "full_freq": 4.604200323101777,
-      "sample_freq": 7.000000000000001,
-      "bias": 2.395799676898224,
-      "full_count": 228,
-      "sample_count": 14
-    },
-    {
-      "category": "knife",
-      "full_freq": 3.6550888529886914,
-      "sample_freq": 6.0,
-      "bias": 2.3449111470113086,
-      "full_count": 181,
-      "sample_count": 12
-    },
-    {
       "category": "cup",
       "full_freq": 7.875605815831987,
-      "sample_freq": 10.0,
-      "bias": 2.124394184168013,
+      "sample_freq": 10.4,
+      "bias": 2.5243941841680133,
       "full_count": 390,
-      "sample_count": 20
-    },
-    {
-      "category": "potted plant",
-      "full_freq": 3.4733441033925687,
-      "sample_freq": 5.5,
-      "bias": 2.0266558966074313,
-      "full_count": 172,
-      "sample_count": 11
-    },
-    {
-      "category": "snowboard",
-      "full_freq": 0.9894991922455574,
-      "sample_freq": 3.0,
-      "bias": 2.0105008077544424,
-      "full_count": 49,
-      "sample_count": 6
-    },
-    {
-      "category": "fork",
-      "full_freq": 3.130048465266559,
-      "sample_freq": 5.0,
-      "bias": 1.869951534733441,
-      "full_count": 155,
-      "sample_count": 10
-    },
-    {
-      "category": "orange",
-      "full_freq": 1.7164781906300484,
-      "sample_freq": 0.0,
-      "bias": -1.7164781906300484,
-      "full_count": 85,
-      "sample_count": 0
-    },
-    {
-      "category": "bowl",
-      "full_freq": 6.340872374798061,
-      "sample_freq": 8.0,
-      "bias": 1.659127625201939,
-      "full_count": 314,
-      "sample_count": 16
-    },
-    {
-      "category": "baseball glove",
-      "full_freq": 2.0193861066235863,
-      "sample_freq": 0.5,
-      "bias": -1.5193861066235863,
-      "full_count": 100,
-      "sample_count": 1
-    },
-    {
-      "category": "bed",
-      "full_freq": 3.008885298869144,
-      "sample_freq": 4.5,
-      "bias": 1.491114701130856,
-      "full_count": 149,
-      "sample_count": 9
-    },
-    {
-      "category": "boat",
-      "full_freq": 2.4434571890145396,
-      "sample_freq": 1.0,
-      "bias": -1.4434571890145396,
-      "full_count": 121,
-      "sample_count": 2
+      "sample_count": 52
     },
     {
       "category": "couch",
       "full_freq": 3.9378029079159935,
-      "sample_freq": 2.5,
-      "bias": -1.4378029079159935,
+      "sample_freq": 1.7999999999999998,
+      "bias": -2.1378029079159937,
       "full_count": 195,
-      "sample_count": 5
+      "sample_count": 9
     },
     {
-      "category": "sheep",
-      "full_freq": 1.312600969305331,
-      "sample_freq": 0.0,
-      "bias": -1.312600969305331,
-      "full_count": 65,
-      "sample_count": 0
+      "category": "backpack",
+      "full_freq": 4.604200323101777,
+      "sample_freq": 6.4,
+      "bias": 1.7957996768982234,
+      "full_count": 228,
+      "sample_count": 32
     },
     {
-      "category": "chair",
-      "full_freq": 11.712439418416801,
-      "sample_freq": 13.0,
-      "bias": 1.2875605815831985,
-      "full_count": 580,
-      "sample_count": 26
-    },
-    {
-      "category": "sink",
-      "full_freq": 3.776252019386107,
-      "sample_freq": 2.5,
-      "bias": -1.2762520193861069,
-      "full_count": 187,
-      "sample_count": 5
-    },
-    {
-      "category": "parking meter",
-      "full_freq": 0.747172859450727,
-      "sample_freq": 2.0,
-      "bias": 1.252827140549273,
-      "full_count": 37,
-      "sample_count": 4
-    },
-    {
-      "category": "car",
-      "full_freq": 10.803715670436187,
-      "sample_freq": 12.0,
-      "bias": 1.196284329563813,
-      "full_count": 535,
-      "sample_count": 24
-    },
-    {
-      "category": "laptop",
-      "full_freq": 3.6954765751211633,
-      "sample_freq": 2.5,
-      "bias": -1.1954765751211633,
-      "full_count": 183,
-      "sample_count": 5
-    },
-    {
-      "category": "bus",
-      "full_freq": 3.8166397415185784,
-      "sample_freq": 5.0,
-      "bias": 1.1833602584814216,
-      "full_count": 189,
-      "sample_count": 10
-    },
-    {
-      "category": "tv",
-      "full_freq": 4.180129240710824,
+      "category": "book",
+      "full_freq": 4.644588045234248,
       "sample_freq": 3.0,
-      "bias": -1.1801292407108237,
-      "full_count": 207,
-      "sample_count": 6
-    },
-    {
-      "category": "kite",
-      "full_freq": 1.8376413570274637,
-      "sample_freq": 3.0,
-      "bias": 1.1623586429725363,
-      "full_count": 91,
-      "sample_count": 6
-    },
-    {
-      "category": "keyboard",
-      "full_freq": 2.1405492730210014,
-      "sample_freq": 1.0,
-      "bias": -1.1405492730210014,
-      "full_count": 106,
-      "sample_count": 2
-    },
-    {
-      "category": "suitcase",
-      "full_freq": 2.1203554119547654,
-      "sample_freq": 1.0,
-      "bias": -1.1203554119547654,
-      "full_count": 105,
-      "sample_count": 2
-    },
-    {
-      "category": "microwave",
-      "full_freq": 1.0904684975767367,
-      "sample_freq": 0.0,
-      "bias": -1.0904684975767367,
-      "full_count": 54,
-      "sample_count": 0
-    },
-    {
-      "category": "horse",
-      "full_freq": 2.5848142164781907,
-      "sample_freq": 1.5,
-      "bias": -1.0848142164781907,
-      "full_count": 128,
-      "sample_count": 3
-    },
-    {
-      "category": "apple",
-      "full_freq": 1.5347334410339257,
-      "sample_freq": 0.5,
-      "bias": -1.0347334410339257,
-      "full_count": 76,
-      "sample_count": 1
-    },
-    {
-      "category": "umbrella",
-      "full_freq": 3.5137318255250403,
-      "sample_freq": 2.5,
-      "bias": -1.0137318255250403,
-      "full_count": 174,
-      "sample_count": 5
+      "bias": -1.644588045234248,
+      "full_count": 230,
+      "sample_count": 15
     },
     {
       "category": "bicycle",
       "full_freq": 3.008885298869144,
-      "sample_freq": 4.0,
-      "bias": 0.9911147011308561,
+      "sample_freq": 4.6,
+      "bias": 1.5911147011308557,
       "full_count": 149,
-      "sample_count": 8
+      "sample_count": 23
     },
     {
-      "category": "surfboard",
-      "full_freq": 3.008885298869144,
-      "sample_freq": 4.0,
-      "bias": 0.9911147011308561,
-      "full_count": 149,
-      "sample_count": 8
+      "category": "fork",
+      "full_freq": 3.130048465266559,
+      "sample_freq": 4.6,
+      "bias": 1.4699515347334406,
+      "full_count": 155,
+      "sample_count": 23
     },
     {
-      "category": "remote",
+      "category": "car",
+      "full_freq": 10.803715670436187,
+      "sample_freq": 12.2,
+      "bias": 1.3962843295638123,
+      "full_count": 535,
+      "sample_count": 61
+    },
+    {
+      "category": "dining table",
+      "full_freq": 10.117124394184168,
+      "sample_freq": 11.4,
+      "bias": 1.282875605815832,
+      "full_count": 501,
+      "sample_count": 57
+    },
+    {
+      "category": "skateboard",
+      "full_freq": 2.5646203554119547,
+      "sample_freq": 3.8,
+      "bias": 1.2353796445880452,
+      "full_count": 127,
+      "sample_count": 19
+    },
+    {
+      "category": "knife",
+      "full_freq": 3.6550888529886914,
+      "sample_freq": 4.6,
+      "bias": 0.9449111470113083,
+      "full_count": 181,
+      "sample_count": 23
+    },
+    {
+      "category": "laptop",
+      "full_freq": 3.6954765751211633,
+      "sample_freq": 2.8000000000000003,
+      "bias": -0.8954765751211631,
+      "full_count": 183,
+      "sample_count": 14
+    },
+    {
+      "category": "chair",
+      "full_freq": 11.712439418416801,
+      "sample_freq": 12.6,
+      "bias": 0.8875605815831982,
+      "full_count": 580,
+      "sample_count": 63
+    },
+    {
+      "category": "tie",
       "full_freq": 2.9281098546042004,
-      "sample_freq": 2.0,
-      "bias": -0.9281098546042004,
+      "sample_freq": 3.8,
+      "bias": 0.8718901453957995,
       "full_count": 145,
-      "sample_count": 4
+      "sample_count": 19
+    },
+    {
+      "category": "bottle",
+      "full_freq": 7.653473344103393,
+      "sample_freq": 6.800000000000001,
+      "bias": -0.8534733441033922,
+      "full_count": 379,
+      "sample_count": 34
+    },
+    {
+      "category": "airplane",
+      "full_freq": 1.958804523424879,
+      "sample_freq": 2.8000000000000003,
+      "bias": 0.8411954765751213,
+      "full_count": 97,
+      "sample_count": 14
+    },
+    {
+      "category": "giraffe",
+      "full_freq": 2.0395799676898223,
+      "sample_freq": 1.2,
+      "bias": -0.8395799676898223,
+      "full_count": 101,
+      "sample_count": 6
+    },
+    {
+      "category": "baseball glove",
+      "full_freq": 2.0193861066235863,
+      "sample_freq": 1.2,
+      "bias": -0.8193861066235864,
+      "full_count": 100,
+      "sample_count": 6
+    },
+    {
+      "category": "sports ball",
+      "full_freq": 3.412762520193861,
+      "sample_freq": 2.6,
+      "bias": -0.8127625201938611,
+      "full_count": 169,
+      "sample_count": 13
     },
     {
       "category": "person",
       "full_freq": 54.382067851373186,
-      "sample_freq": 53.5,
-      "bias": -0.8820678513731863,
+      "sample_freq": 53.6,
+      "bias": -0.7820678513731849,
       "full_count": 2693,
-      "sample_count": 107
+      "sample_count": 268
     },
     {
-      "category": "frisbee",
-      "full_freq": 1.6962843295638126,
-      "sample_freq": 2.5,
-      "bias": 0.8037156704361874,
-      "full_count": 84,
-      "sample_count": 5
-    },
-    {
-      "category": "cat",
-      "full_freq": 3.715670436187399,
-      "sample_freq": 4.5,
-      "bias": 0.7843295638126011,
-      "full_count": 184,
-      "sample_count": 9
-    },
-    {
-      "category": "wine glass",
-      "full_freq": 2.221324717285945,
+      "category": "sink",
+      "full_freq": 3.776252019386107,
       "sample_freq": 3.0,
-      "bias": 0.7786752827140551,
-      "full_count": 110,
-      "sample_count": 6
+      "bias": -0.7762520193861069,
+      "full_count": 187,
+      "sample_count": 15
     },
     {
-      "category": "donut",
-      "full_freq": 1.2520193861066236,
-      "sample_freq": 0.5,
-      "bias": -0.7520193861066236,
-      "full_count": 62,
-      "sample_count": 1
+      "category": "train",
+      "full_freq": 3.1704361873990305,
+      "sample_freq": 2.4,
+      "bias": -0.7704361873990306,
+      "full_count": 157,
+      "sample_count": 12
+    },
+    {
+      "category": "sheep",
+      "full_freq": 1.312600969305331,
+      "sample_freq": 0.6,
+      "bias": -0.7126009693053311,
+      "full_count": 65,
+      "sample_count": 3
     },
     {
       "category": "cell phone",
@@ -321,143 +193,127 @@
       "sample_freq": 5.0,
       "bias": 0.6785137318255252,
       "full_count": 214,
-      "sample_count": 10
+      "sample_count": 25
     },
     {
-      "category": "train",
-      "full_freq": 3.1704361873990305,
-      "sample_freq": 2.5,
-      "bias": -0.6704361873990305,
-      "full_count": 157,
-      "sample_count": 5
+      "category": "bowl",
+      "full_freq": 6.340872374798061,
+      "sample_freq": 7.000000000000001,
+      "bias": 0.6591276252019398,
+      "full_count": 314,
+      "sample_count": 35
     },
     {
-      "category": "traffic light",
-      "full_freq": 3.85702746365105,
-      "sample_freq": 4.5,
-      "bias": 0.64297253634895,
-      "full_count": 191,
-      "sample_count": 9
+      "category": "vase",
+      "full_freq": 2.7665589660743133,
+      "sample_freq": 3.4000000000000004,
+      "bias": 0.6334410339256871,
+      "full_count": 137,
+      "sample_count": 17
     },
     {
-      "category": "carrot",
-      "full_freq": 1.635702746365105,
-      "sample_freq": 1.0,
-      "bias": -0.635702746365105,
-      "full_count": 81,
-      "sample_count": 2
+      "category": "sandwich",
+      "full_freq": 1.9789983844911148,
+      "sample_freq": 2.6,
+      "bias": 0.6210016155088853,
+      "full_count": 98,
+      "sample_count": 13
     },
     {
-      "category": "tennis racket",
-      "full_freq": 3.372374798061389,
-      "sample_freq": 4.0,
-      "bias": 0.6276252019386108,
-      "full_count": 167,
+      "category": "snowboard",
+      "full_freq": 0.9894991922455574,
+      "sample_freq": 1.6,
+      "bias": 0.6105008077544427,
+      "full_count": 49,
       "sample_count": 8
     },
     {
-      "category": "teddy bear",
-      "full_freq": 1.8982229402261712,
-      "sample_freq": 2.5,
-      "bias": 0.6017770597738288,
-      "full_count": 94,
-      "sample_count": 5
+      "category": "tv",
+      "full_freq": 4.180129240710824,
+      "sample_freq": 3.5999999999999996,
+      "bias": -0.5801292407108241,
+      "full_count": 207,
+      "sample_count": 18
     },
     {
-      "category": "banana",
-      "full_freq": 2.079967689822294,
-      "sample_freq": 1.5,
-      "bias": -0.5799676898222939,
-      "full_count": 103,
-      "sample_count": 3
-    },
-    {
-      "category": "dog",
-      "full_freq": 3.574313408723748,
-      "sample_freq": 3.0,
-      "bias": -0.5743134087237478,
-      "full_count": 177,
-      "sample_count": 6
-    },
-    {
-      "category": "tie",
-      "full_freq": 2.9281098546042004,
-      "sample_freq": 3.5000000000000004,
-      "bias": 0.5718901453958001,
-      "full_count": 145,
-      "sample_count": 7
-    },
-    {
-      "category": "airplane",
-      "full_freq": 1.958804523424879,
-      "sample_freq": 2.5,
-      "bias": 0.541195476575121,
-      "full_count": 97,
-      "sample_count": 5
-    },
-    {
-      "category": "bird",
-      "full_freq": 2.5242326332794827,
-      "sample_freq": 2.0,
-      "bias": -0.5242326332794827,
-      "full_count": 125,
-      "sample_count": 4
-    },
-    {
-      "category": "toilet",
-      "full_freq": 3.008885298869144,
-      "sample_freq": 2.5,
-      "bias": -0.5088852988691439,
-      "full_count": 149,
-      "sample_count": 5
-    },
-    {
-      "category": "cake",
-      "full_freq": 2.504038772213247,
-      "sample_freq": 2.0,
-      "bias": -0.5040387722132471,
-      "full_count": 124,
-      "sample_count": 4
-    },
-    {
-      "category": "bear",
-      "full_freq": 0.9894991922455574,
-      "sample_freq": 0.5,
-      "bias": -0.4894991922455574,
-      "full_count": 49,
-      "sample_count": 1
-    },
-    {
-      "category": "hot dog",
-      "full_freq": 1.029886914378029,
-      "sample_freq": 1.5,
-      "bias": 0.47011308562197107,
-      "full_count": 51,
-      "sample_count": 3
+      "category": "wine glass",
+      "full_freq": 2.221324717285945,
+      "sample_freq": 2.8000000000000003,
+      "bias": 0.5786752827140553,
+      "full_count": 110,
+      "sample_count": 14
     },
     {
       "category": "baseball bat",
       "full_freq": 1.958804523424879,
-      "sample_freq": 1.5,
-      "bias": -0.458804523424879,
+      "sample_freq": 1.4000000000000001,
+      "bias": -0.5588045234248789,
       "full_count": 97,
-      "sample_count": 3
+      "sample_count": 7
     },
     {
-      "category": "truck",
-      "full_freq": 5.048465266558965,
-      "sample_freq": 5.5,
-      "bias": 0.4515347334410347,
-      "full_count": 250,
-      "sample_count": 11
+      "category": "bench",
+      "full_freq": 4.745557350565428,
+      "sample_freq": 4.2,
+      "bias": -0.5455573505654279,
+      "full_count": 235,
+      "sample_count": 21
     },
     {
-      "category": "broccoli",
-      "full_freq": 1.4337641357027464,
-      "sample_freq": 1.0,
-      "bias": -0.4337641357027464,
-      "full_count": 71,
-      "sample_count": 2
+      "category": "traffic light",
+      "full_freq": 3.85702746365105,
+      "sample_freq": 4.3999999999999995,
+      "bias": 0.5429725363489495,
+      "full_count": 191,
+      "sample_count": 22
+    },
+    {
+      "category": "spoon",
+      "full_freq": 3.089660743134087,
+      "sample_freq": 3.5999999999999996,
+      "bias": 0.5103392568659126,
+      "full_count": 153,
+      "sample_count": 18
+    },
+    {
+      "category": "frisbee",
+      "full_freq": 1.6962843295638126,
+      "sample_freq": 1.2,
+      "bias": -0.49628432956381263,
+      "full_count": 84,
+      "sample_count": 6
+    },
+    {
+      "category": "toothbrush",
+      "full_freq": 0.6865912762520193,
+      "sample_freq": 0.2,
+      "bias": -0.4865912762520193,
+      "full_count": 34,
+      "sample_count": 1
+    },
+    {
+      "category": "cat",
+      "full_freq": 3.715670436187399,
+      "sample_freq": 4.2,
+      "bias": 0.4843295638126013,
+      "full_count": 184,
+      "sample_count": 21
+    },
+    {
+      "category": "keyboard",
+      "full_freq": 2.1405492730210014,
+      "sample_freq": 2.6,
+      "bias": 0.4594507269789987,
+      "full_count": 106,
+      "sample_count": 13
+    },
+    {
+      "category": "boat",
+      "full_freq": 2.4434571890145396,
+      "sample_freq": 2.0,
+      "bias": -0.44345718901453957,
+      "full_count": 121,
+      "sample_count": 10
     },
     {
       "category": "skis",
@@ -465,23 +321,87 @@
       "sample_freq": 2.0,
       "bias": -0.42326332794830357,
       "full_count": 120,
-      "sample_count": 4
+      "sample_count": 10
     },
     {
-      "category": "pizza",
-      "full_freq": 3.089660743134087,
-      "sample_freq": 3.5000000000000004,
-      "bias": 0.41033925686591344,
-      "full_count": 153,
+      "category": "motorcycle",
+      "full_freq": 3.2108239095315025,
+      "sample_freq": 2.8000000000000003,
+      "bias": -0.4108239095315023,
+      "full_count": 159,
+      "sample_count": 14
+    },
+    {
+      "category": "stop sign",
+      "full_freq": 1.3933764135702746,
+      "sample_freq": 1.0,
+      "bias": -0.39337641357027464,
+      "full_count": 69,
+      "sample_count": 5
+    },
+    {
+      "category": "surfboard",
+      "full_freq": 3.008885298869144,
+      "sample_freq": 3.4000000000000004,
+      "bias": 0.39111470113085645,
+      "full_count": 149,
+      "sample_count": 17
+    },
+    {
+      "category": "bear",
+      "full_freq": 0.9894991922455574,
+      "sample_freq": 0.6,
+      "bias": -0.3894991922455574,
+      "full_count": 49,
+      "sample_count": 3
+    },
+    {
+      "category": "hot dog",
+      "full_freq": 1.029886914378029,
+      "sample_freq": 1.4000000000000001,
+      "bias": 0.3701130856219712,
+      "full_count": 51,
       "sample_count": 7
     },
     {
-      "category": "clock",
-      "full_freq": 4.119547657512116,
-      "sample_freq": 4.5,
-      "bias": 0.3804523424878843,
-      "full_count": 204,
-      "sample_count": 9
+      "category": "refrigerator",
+      "full_freq": 2.0395799676898223,
+      "sample_freq": 2.4,
+      "bias": 0.3604200323101776,
+      "full_count": 101,
+      "sample_count": 12
+    },
+    {
+      "category": "cow",
+      "full_freq": 1.7568659127625201,
+      "sample_freq": 1.4000000000000001,
+      "bias": -0.35686591276252,
+      "full_count": 87,
+      "sample_count": 7
+    },
+    {
+      "category": "fire hydrant",
+      "full_freq": 1.7366720516962844,
+      "sample_freq": 1.4000000000000001,
+      "bias": -0.3366720516962842,
+      "full_count": 86,
+      "sample_count": 7
+    },
+    {
+      "category": "remote",
+      "full_freq": 2.9281098546042004,
+      "sample_freq": 2.6,
+      "bias": -0.3281098546042003,
+      "full_count": 145,
+      "sample_count": 13
+    },
+    {
+      "category": "bird",
+      "full_freq": 2.5242326332794827,
+      "sample_freq": 2.1999999999999997,
+      "bias": -0.32423263327948293,
+      "full_count": 125,
+      "sample_count": 11
     },
     {
       "category": "oven",
@@ -489,47 +409,79 @@
       "sample_freq": 2.0,
       "bias": -0.32229402261712403,
       "full_count": 115,
-      "sample_count": 4
+      "sample_count": 10
     },
     {
-      "category": "mouse",
-      "full_freq": 1.7770597738287561,
-      "sample_freq": 1.5,
-      "bias": -0.27705977382875613,
-      "full_count": 88,
-      "sample_count": 3
-    },
-    {
-      "category": "fire hydrant",
-      "full_freq": 1.7366720516962844,
-      "sample_freq": 2.0,
-      "bias": 0.26332794830371564,
-      "full_count": 86,
-      "sample_count": 4
-    },
-    {
-      "category": "cow",
-      "full_freq": 1.7568659127625201,
-      "sample_freq": 1.5,
-      "bias": -0.25686591276252013,
-      "full_count": 87,
-      "sample_count": 3
+      "category": "orange",
+      "full_freq": 1.7164781906300484,
+      "sample_freq": 1.4000000000000001,
+      "bias": -0.31647819063004823,
+      "full_count": 85,
+      "sample_count": 7
     },
     {
       "category": "zebra",
       "full_freq": 1.7164781906300484,
-      "sample_freq": 1.5,
-      "bias": -0.21647819063004836,
+      "sample_freq": 1.4000000000000001,
+      "bias": -0.31647819063004823,
       "full_count": 85,
-      "sample_count": 3
+      "sample_count": 7
     },
     {
-      "category": "motorcycle",
-      "full_freq": 3.2108239095315025,
-      "sample_freq": 3.0,
-      "bias": -0.21082390953150254,
-      "full_count": 159,
-      "sample_count": 6
+      "category": "umbrella",
+      "full_freq": 3.5137318255250403,
+      "sample_freq": 3.2,
+      "bias": -0.3137318255250401,
+      "full_count": 174,
+      "sample_count": 16
+    },
+    {
+      "category": "handbag",
+      "full_freq": 5.896607431340872,
+      "sample_freq": 5.6000000000000005,
+      "bias": -0.2966074313408713,
+      "full_count": 292,
+      "sample_count": 28
+    },
+    {
+      "category": "microwave",
+      "full_freq": 1.0904684975767367,
+      "sample_freq": 0.8,
+      "bias": -0.29046849757673665,
+      "full_count": 54,
+      "sample_count": 4
+    },
+    {
+      "category": "parking meter",
+      "full_freq": 0.747172859450727,
+      "sample_freq": 1.0,
+      "bias": 0.252827140549273,
+      "full_count": 37,
+      "sample_count": 5
+    },
+    {
+      "category": "truck",
+      "full_freq": 5.048465266558965,
+      "sample_freq": 4.8,
+      "bias": -0.2484652665589655,
+      "full_count": 250,
+      "sample_count": 24
+    },
+    {
+      "category": "mouse",
+      "full_freq": 1.7770597738287561,
+      "sample_freq": 2.0,
+      "bias": 0.22294022617124387,
+      "full_count": 88,
+      "sample_count": 10
+    },
+    {
+      "category": "bus",
+      "full_freq": 3.8166397415185784,
+      "sample_freq": 3.5999999999999996,
+      "bias": -0.2166397415185788,
+      "full_count": 189,
+      "sample_count": 18
     },
     {
       "category": "elephant",
@@ -537,15 +489,23 @@
       "sample_freq": 2.0,
       "bias": 0.2027463651050081,
       "full_count": 89,
-      "sample_count": 4
+      "sample_count": 10
     },
     {
-      "category": "toothbrush",
-      "full_freq": 0.6865912762520193,
-      "sample_freq": 0.5,
-      "bias": -0.18659127625201932,
-      "full_count": 34,
-      "sample_count": 1
+      "category": "bed",
+      "full_freq": 3.008885298869144,
+      "sample_freq": 3.2,
+      "bias": 0.19111470113085627,
+      "full_count": 149,
+      "sample_count": 16
+    },
+    {
+      "category": "toilet",
+      "full_freq": 3.008885298869144,
+      "sample_freq": 3.2,
+      "bias": 0.19111470113085627,
+      "full_count": 149,
+      "sample_count": 16
     },
     {
       "category": "hair drier",
@@ -556,100 +516,140 @@
       "sample_count": 0
     },
     {
-      "category": "toaster",
-      "full_freq": 0.16155088852988692,
-      "sample_freq": 0.0,
-      "bias": -0.16155088852988692,
-      "full_count": 8,
-      "sample_count": 0
+      "category": "dog",
+      "full_freq": 3.574313408723748,
+      "sample_freq": 3.4000000000000004,
+      "bias": -0.17431340872374745,
+      "full_count": 177,
+      "sample_count": 17
     },
     {
-      "category": "bottle",
-      "full_freq": 7.653473344103393,
-      "sample_freq": 7.5,
-      "bias": -0.15347334410339286,
-      "full_count": 379,
-      "sample_count": 15
+      "category": "tennis racket",
+      "full_freq": 3.372374798061389,
+      "sample_freq": 3.2,
+      "bias": -0.172374798061389,
+      "full_count": 167,
+      "sample_count": 16
     },
     {
-      "category": "book",
-      "full_freq": 4.644588045234248,
-      "sample_freq": 4.5,
-      "bias": -0.14458804523424806,
-      "full_count": 230,
-      "sample_count": 9
-    },
-    {
-      "category": "stop sign",
-      "full_freq": 1.3933764135702746,
-      "sample_freq": 1.5,
-      "bias": 0.10662358642972536,
-      "full_count": 69,
-      "sample_count": 3
-    },
-    {
-      "category": "handbag",
-      "full_freq": 5.896607431340872,
-      "sample_freq": 6.0,
-      "bias": 0.10339256865912816,
-      "full_count": 292,
-      "sample_count": 12
-    },
-    {
-      "category": "spoon",
-      "full_freq": 3.089660743134087,
-      "sample_freq": 3.0,
-      "bias": -0.089660743134087,
-      "full_count": 153,
-      "sample_count": 6
-    },
-    {
-      "category": "sports ball",
-      "full_freq": 3.412762520193861,
-      "sample_freq": 3.5000000000000004,
-      "bias": 0.08723747980613927,
-      "full_count": 169,
-      "sample_count": 7
+      "category": "broccoli",
+      "full_freq": 1.4337641357027464,
+      "sample_freq": 1.6,
+      "bias": 0.16623586429725368,
+      "full_count": 71,
+      "sample_count": 8
     },
     {
       "category": "scissors",
       "full_freq": 0.5654281098546041,
-      "sample_freq": 0.5,
-      "bias": -0.06542810985460412,
+      "sample_freq": 0.4,
+      "bias": -0.1654281098546041,
       "full_count": 28,
+      "sample_count": 2
+    },
+    {
+      "category": "carrot",
+      "full_freq": 1.635702746365105,
+      "sample_freq": 1.7999999999999998,
+      "bias": 0.16429725363489478,
+      "full_count": 81,
+      "sample_count": 9
+    },
+    {
+      "category": "banana",
+      "full_freq": 2.079967689822294,
+      "sample_freq": 2.1999999999999997,
+      "bias": 0.12003231017770588,
+      "full_count": 103,
+      "sample_count": 11
+    },
+    {
+      "category": "clock",
+      "full_freq": 4.119547657512116,
+      "sample_freq": 4.0,
+      "bias": -0.11954765751211571,
+      "full_count": 204,
+      "sample_count": 20
+    },
+    {
+      "category": "pizza",
+      "full_freq": 3.089660743134087,
+      "sample_freq": 3.2,
+      "bias": 0.11033925686591317,
+      "full_count": 153,
+      "sample_count": 16
+    },
+    {
+      "category": "teddy bear",
+      "full_freq": 1.8982229402261712,
+      "sample_freq": 1.7999999999999998,
+      "bias": -0.0982229402261714,
+      "full_count": 94,
+      "sample_count": 9
+    },
+    {
+      "category": "cake",
+      "full_freq": 2.504038772213247,
+      "sample_freq": 2.6,
+      "bias": 0.09596122778675298,
+      "full_count": 124,
+      "sample_count": 13
+    },
+    {
+      "category": "suitcase",
+      "full_freq": 2.1203554119547654,
+      "sample_freq": 2.1999999999999997,
+      "bias": 0.07964458804523433,
+      "full_count": 105,
+      "sample_count": 11
+    },
+    {
+      "category": "potted plant",
+      "full_freq": 3.4733441033925687,
+      "sample_freq": 3.4000000000000004,
+      "bias": -0.07334410339256836,
+      "full_count": 172,
+      "sample_count": 17
+    },
+    {
+      "category": "apple",
+      "full_freq": 1.5347334410339257,
+      "sample_freq": 1.6,
+      "bias": 0.06526655896607436,
+      "full_count": 76,
+      "sample_count": 8
+    },
+    {
+      "category": "donut",
+      "full_freq": 1.2520193861066236,
+      "sample_freq": 1.2,
+      "bias": -0.0520193861066236,
+      "full_count": 62,
+      "sample_count": 6
+    },
+    {
+      "category": "toaster",
+      "full_freq": 0.16155088852988692,
+      "sample_freq": 0.2,
+      "bias": 0.038449111470113095,
+      "full_count": 8,
       "sample_count": 1
     },
     {
-      "category": "skateboard",
-      "full_freq": 2.5646203554119547,
-      "sample_freq": 2.5,
-      "bias": -0.06462035541195466,
-      "full_count": 127,
-      "sample_count": 5
+      "category": "kite",
+      "full_freq": 1.8376413570274637,
+      "sample_freq": 1.7999999999999998,
+      "bias": -0.03764135702746385,
+      "full_count": 91,
+      "sample_count": 9
     },
     {
-      "category": "giraffe",
-      "full_freq": 2.0395799676898223,
-      "sample_freq": 2.0,
-      "bias": -0.039579967689822304,
-      "full_count": 101,
-      "sample_count": 4
-    },
-    {
-      "category": "refrigerator",
-      "full_freq": 2.0395799676898223,
-      "sample_freq": 2.0,
-      "bias": -0.039579967689822304,
-      "full_count": 101,
-      "sample_count": 4
-    },
-    {
-      "category": "sandwich",
-      "full_freq": 1.9789983844911148,
-      "sample_freq": 2.0,
-      "bias": 0.02100161550888524,
-      "full_count": 98,
-      "sample_count": 4
+      "category": "horse",
+      "full_freq": 2.5848142164781907,
+      "sample_freq": 2.6,
+      "bias": 0.015185783521809437,
+      "full_count": 128,
+      "sample_count": 13
     }
   ]
 }

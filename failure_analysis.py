@@ -170,7 +170,7 @@ def print_report(stats: dict):
             print(f"    * {mt:<12} : {n}")
 
     if stats["repeat_offenders"]:
-        print(f"\n  Repeat-offender images (≥2 errors):")
+        print(f"\n  Repeat-offender images (>=2 errors):")
         for img, cnt in sorted(stats["repeat_offenders"].items(),
                                key=lambda x: -x[1])[:10]:
             print(f"    * {img}: {cnt} errors")

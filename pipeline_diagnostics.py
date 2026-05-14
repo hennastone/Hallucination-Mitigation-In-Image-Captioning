@@ -147,7 +147,7 @@ def print_report(stats: dict):
           f"max={max(h)}  total={sum(h)}")
     print(f"    images with 0 halluc : {sum(1 for v in h if v == 0)}")
     print(f"    images with 1 halluc : {sum(1 for v in h if v == 1)}")
-    print(f"    images with ≥3 halluc: {sum(1 for v in h if v >= 3)}")
+    print(f"    images with >=3 halluc: {sum(1 for v in h if v >= 3)}")
 
     # Detector activity
     d = stats["det_per_image"]

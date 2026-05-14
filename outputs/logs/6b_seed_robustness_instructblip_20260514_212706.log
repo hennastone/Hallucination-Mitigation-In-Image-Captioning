@@ -1,0 +1,30 @@
+[*] Loading results from outputs\results_instructblip_yolo.json...
+[+] 500 results loaded.
+[*] Loading COCO GT from coco2017...
+[*] Running across 6 seeds (subsample=100 each)...
+
+  seed=   42: CHAIR_i 22.1%->6.5%  CIDEr 1.972->1.981  F1=84.8%
+  seed=  123: CHAIR_i 22.0%->6.0%  CIDEr 1.980->1.942  F1=83.3%
+  seed=    7: CHAIR_i 25.2%->6.9%  CIDEr 1.868->1.820  F1=84.1%
+  seed=  999: CHAIR_i 19.0%->5.9%  CIDEr 1.914->1.862  F1=80.0%
+  seed= 2024: CHAIR_i 25.5%->8.9%  CIDEr 1.974->1.960  F1=92.1%
+  seed=  314: CHAIR_i 27.0%->5.5%  CIDEr 1.954->1.952  F1=88.9%
+
+======================================================================
+  SEED ROBUSTNESS SUMMARY  (n_seeds=6, subsample=100)
+======================================================================
+  Metric                       Mean      Std      Min      Max 95% CI
+  --------------------------------------------------------------------
+  CHAIR_i_before             23.48%    2.71%   19.01%   27.05%  ±2.17%
+  CHAIR_i_after               6.60%    1.10%    5.49%    8.86%  ±0.88%
+  CIDEr_before                1.94    0.04    1.87    1.98  ±0.03
+  CIDEr_after                 1.92    0.06    1.82    1.98  ±0.05
+  F1                         85.53%    3.92%   80.00%   92.06%  ±3.13%
+  Precision                  85.50%    4.44%   78.57%   90.62%  ±3.55%
+  Recall                     85.80%    5.56%   78.12%   93.55%  ±4.45%
+
+  -> Results are STABLE across seeds (CHAIR_i std = 1.10 pp)
+======================================================================
+
+[+] Robustness figure saved: outputs\results_instructblip_yolo_seed_robustness.png
+[+] JSON report saved: outputs\results_instructblip_yolo_seed_robustness.json

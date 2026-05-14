@@ -1,0 +1,227 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+W0514 23:38:27.552000 23656 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+[*] Loading models...
+[*] Loading LLaVA (llava-hf/llava-1.5-7b-hf, 4-bit quantized)...
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|##########| 3/3 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/686 [00:00<?, ?it/s]Loading weights:   0%|          | 2/686 [00:00<01:02, 11.01it/s]C:\Users\PC1\AppData\Local\Programs\Python\Python312\Lib\site-packages\bitsandbytes\backends\cuda\ops.py:213: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+  torch._check_is_size(blocksize)
+Loading weights:   1%|          | 6/686 [00:00<00:32, 21.06it/s]Loading weights:   2%|2         | 14/686 [00:00<00:16, 40.00it/s]Loading weights:   3%|3         | 22/686 [00:00<00:13, 50.68it/s]Loading weights:   4%|4         | 29/686 [00:00<00:11, 55.28it/s]Loading weights:   5%|5         | 35/686 [00:00<00:11, 54.68it/s]Loading weights:   6%|5         | 41/686 [00:00<00:11, 55.14it/s]Loading weights:   7%|7         | 49/686 [00:00<00:10, 59.22it/s]Loading weights:   8%|8         | 55/686 [00:01<00:10, 58.05it/s]Loading weights:   9%|8         | 61/686 [00:01<00:10, 56.84it/s]Loading weights:  10%|9         | 68/686 [00:01<00:10, 57.84it/s]Loading weights:  11%|#1        | 76/686 [00:01<00:10, 60.93it/s]Loading weights:  12%|#2        | 83/686 [00:01<00:09, 60.92it/s]Loading weights:  13%|#3        | 90/686 [00:01<00:10, 59.13it/s]Loading weights:  14%|#3        | 96/686 [00:01<00:10, 55.45it/s]Loading weights:  15%|#5        | 104/686 [00:01<00:10, 57.82it/s]Loading weights:  16%|#6        | 112/686 [00:02<00:09, 59.92it/s]Loading weights:  17%|#7        | 118/686 [00:02<00:09, 59.38it/s]Loading weights:  18%|#8        | 124/686 [00:02<00:09, 57.85it/s]Loading weights:  19%|#9        | 131/686 [00:02<00:09, 57.64it/s]Loading weights:  20%|##        | 139/686 [00:02<00:09, 60.18it/s]Loading weights:  21%|##1       | 146/686 [00:02<00:09, 59.53it/s]Loading weights:  22%|##2       | 152/686 [00:02<00:09, 57.24it/s]Loading weights:  23%|##3       | 158/686 [00:02<00:09, 56.74it/s]Loading weights:  24%|##4       | 166/686 [00:02<00:08, 58.17it/s]Loading weights:  25%|##5       | 172/686 [00:03<00:08, 57.20it/s]Loading weights:  26%|##5       | 178/686 [00:03<00:09, 55.78it/s]Loading weights:  27%|##6       | 185/686 [00:03<00:08, 56.59it/s]Loading weights:  28%|##8       | 193/686 [00:03<00:08, 60.22it/s]Loading weights:  29%|##9       | 200/686 [00:03<00:08, 60.15it/s]Loading weights:  30%|###       | 207/686 [00:03<00:08, 59.05it/s]Loading weights:  31%|###1      | 213/686 [00:03<00:08, 55.63it/s]Loading weights:  32%|###2      | 221/686 [00:03<00:07, 58.50it/s]Loading weights:  33%|###3      | 229/686 [00:04<00:07, 59.50it/s]Loading weights:  34%|###4      | 235/686 [00:04<00:07, 56.80it/s]Loading weights:  35%|###5      | 241/686 [00:04<00:08, 55.02it/s]Loading weights:  36%|###6      | 248/686 [00:04<00:07, 55.57it/s]Loading weights:  37%|###7      | 256/686 [00:04<00:07, 59.34it/s]Loading weights:  38%|###8      | 262/686 [00:04<00:07, 59.02it/s]Loading weights:  39%|###9      | 268/686 [00:04<00:07, 57.02it/s]Loading weights:  40%|####      | 275/686 [00:04<00:07, 56.74it/s]Loading weights:  41%|####1     | 283/686 [00:05<00:06, 58.87it/s]Loading weights:  42%|####2     | 289/686 [00:05<00:06, 56.93it/s]Loading weights:  54%|#####4    | 372/686 [00:05<00:01, 261.71it/s]Loading weights:  70%|######9   | 480/686 [00:05<00:00, 485.26it/s]Loading weights:  84%|########4 | 578/686 [00:05<00:00, 619.83it/s]Loading weights: 100%|##########| 686/686 [00:05<00:00, 750.24it/s]Loading weights: 100%|##########| 686/686 [00:05<00:00, 123.93it/s]
+[+] LLaVA loaded.
+
+[*] Loading YOLOv10...
+[+] YOLOv10 loaded.
+
+[*] Loading spaCy...
+[+] spaCy loaded.
+
+[*] Loading RT-DETR (PekingU/rtdetr_r50vd_coco_o365)...
+Loading weights:   0%|          | 0/764 [00:00<?, ?it/s]Loading weights:  43%|####2     | 327/764 [00:00<00:00, 3235.64it/s]Loading weights:  91%|#########1| 699/764 [00:00<00:00, 3499.41it/s]Loading weights: 100%|##########| 764/764 [00:00<00:00, 3542.89it/s]
+C:\Users\PC1\AppData\Local\Programs\Python\Python312\Lib\site-packages\bitsandbytes\backends\cuda\ops.py:468: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+  torch._check_is_size(blocksize)
+[+] RT-DETR loaded.
+
+[*] Loading COCO ground truth...
+[*] Sampling COCO images...
+[*] Loading COCO annotations from coco2017\annotations\instances_val2017.json...
+[+] Sampled 50 images from COCO val2017.
+
+[*] Pre-generating captions (done once for all configs)...
+[+] 50 captions generated.
+
+
+------------------------------------------------------------
+  Running: model=llava, detector=yolo, conf=0.20
+------------------------------------------------------------
+  [DEBUG] LLAVA candidate (attempt 0): 'A man is standing next to a large elephant that is inside a '
+  [DEBUG] LLAVA candidate (attempt 1): 'A man is standing next to a large elephant that is inside a '
+  [DEBUG] LLAVA candidate (attempt 2): 'A man is standing next to a large elephant that is inside a '
+  [DEBUG] LLAVA candidate (attempt 0): 'A person is riding a skateboard on a street, performing a tr'
+  [DEBUG] LLAVA candidate (attempt 1): 'A person is riding a skateboard on a street, performing a tr'
+  [DEBUG] LLAVA candidate (attempt 2): 'A person is riding a skateboard on a street, performing a tr'
+  [DEBUG] LLAVA candidate (attempt 0): 'A man is standing in a kitchen, holding a pizza box with a p'
+  [DEBUG] LLAVA candidate (attempt 1): 'A man is standing in a kitchen, holding a pizza box with a p'
+  [DEBUG] LLAVA candidate (attempt 2): 'A man is standing in a kitchen, holding a pizza box with a p'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a table with various items on it, includi'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a table with various items on it, includi'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a dining table with a variety of food and'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a cozy living room with a couch, a dining'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a desk with two computer monitors, a keyb'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a desk with two computer monitors, a keyb'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a desk with two computer monitors, a keyb'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a bathroom with a white toilet and a smal'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a large white and red airplane parked on '
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a large white and red airplane parked on '
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a large white and red airplane parked on '
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a large black dog lying on a bed, possibl'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a black dog lying on a bed, possibly a do'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a black dog lying on a bed, possibly a do'
+  [DEBUG] LLAVA candidate (attempt 0): 'A young boy is sitting on a couch, holding a Wii remote in h'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a train yard with multiple train cars and'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a train yard with multiple train cars and'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a train yard with multiple train cars and'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a plate of pancakes stacked on top of eac'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a plate of pancakes stacked on top of eac'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a plate of pancakes stacked on top of eac'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a pair of gold scissors with a woven patt'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a pair of gold scissors with a woven patt'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a bookshelf filled with various books, so'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a bookshelf filled with various books, so'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a bookshelf filled with various books, so'
+  [DEBUG] LLAVA candidate (attempt 0): 'A woman is sitting at a dining table with a plate of food in'
+  [DEBUG] LLAVA candidate (attempt 1): 'A woman is sitting at a dining table with various items on i'
+  [DEBUG] LLAVA candidate (attempt 2): 'A woman is sitting at a dining table with various items on i'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a desk with a black phone and a banana pl'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a desk with a black phone and a banana pl'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a dining table with a vase filled with fl'
+  [DEBUG] LLAVA candidate (attempt 0): 'A woman is standing in a kitchen, holding a plate with a pie'
+  [DEBUG] LLAVA candidate (attempt 1): 'A woman is standing in a kitchen, holding a plate with a pie'
+  [DEBUG] LLAVA candidate (attempt 2): 'A woman is standing in a kitchen, holding a plate with a pie'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a large clock tower with a red roof, stan'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a large clock tower with a red roof, stan'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a large clock tower with a red roof, stan'
+  [DEBUG] LLAVA candidate (attempt 0): 'A man is sitting on a bench in front of a church. He is read'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a man sitting on a bench in front of a ch'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a man sitting on a bench in front of a ch'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a stop sign with a note taped to it. The '
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a stop sign with a note taped to it. The '
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features two cats lying down next to each other. O'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a dining table with a delicious pizza on '
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a dining table with a delicious pizza on '
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a red and white bus driving down a street'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a red and white bus driving down a street'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a red and white bus driving down a street'
+  [DEBUG] LLAVA candidate (attempt 0): 'The tennis player is wearing a green shirt and blue shorts. '
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a tennis player in a green shirt and blue'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a tennis player in a green shirt and blue'
+  CHAIR_i: 20.9% -> 5.4%  (v15.5 pp)
+  CIDEr  : 2.0320 -> 2.0268
+  Obj mentioned (after): 56
+
+------------------------------------------------------------
+  Running: model=llava, detector=rtdetr, conf=0.20
+------------------------------------------------------------
+  [DEBUG] LLAVA candidate (attempt 0): 'A person is riding a skateboard on a street, performing a tr'
+  [DEBUG] LLAVA candidate (attempt 1): 'A person is riding a skateboard on a street, performing a tr'
+  [DEBUG] LLAVA candidate (attempt 2): 'A person is riding a skateboard on a street, performing a tr'
+  [DEBUG] LLAVA candidate (attempt 0): 'A man is standing in a kitchen, holding a pizza box with a p'
+  [DEBUG] LLAVA candidate (attempt 1): 'A man is standing in a kitchen, holding a pizza box with a p'
+  [DEBUG] LLAVA candidate (attempt 2): 'A man is standing in a kitchen, holding a pizza box with a p'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a table with various items on it, includi'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a table with various items on it, includi'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a dining table with a variety of food and'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a dining table with a variety of food and'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a cozy living room with a couch, a dining'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a cozy living room with a red couch and a'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a cozy living room with a red couch and a'
+  [DEBUG] LLAVA candidate (attempt 0): 'A man is sitting at a table in a train station, working on h'
+  [DEBUG] LLAVA candidate (attempt 1): 'A man is sitting at a wooden table in a train station, worki'
+  [DEBUG] LLAVA candidate (attempt 2): 'A man is sitting at a wooden table in a train station, worki'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a desk with two computer monitors on it. '
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a desk with two computer monitors on it. '
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a desk with two computer monitors on it. '
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a bathroom with a white toilet and a smal'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a large white and red airplane parked on '
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a large white and red airplane parked on '
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a large white and red airplane parked on '
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a beautifully decorated wedding cake, whi'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a beautifully decorated wedding cake, whi'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a beautifully decorated wedding cake, whi'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a plate of pancakes stacked on top of eac'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a pair of gold scissors with a woven patt'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a pair of gold scissors with a woven patt'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a bookshelf filled with various books, so'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a bookshelf filled with various books, so'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a bookshelf filled with various books, so'
+  [DEBUG] LLAVA candidate (attempt 0): 'A woman is sitting at a dining table with various items on i'
+  [DEBUG] LLAVA candidate (attempt 1): 'A woman is sitting at a dining table, holding a cup of coffe'
+  [DEBUG] LLAVA candidate (attempt 2): 'A woman is sitting at a dining table, holding a cup of coffe'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a desk with a black phone and a banana pl'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a desk with a black phone and a banana pl'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a desk with a black phone and a banana pl'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a dining table with a vase filled with fl'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a dining table with a vase filled with fl'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a dining table with a vase filled with fl'
+  [DEBUG] LLAVA candidate (attempt 0): 'A woman is standing in a kitchen, holding a plate with a pie'
+  [DEBUG] LLAVA candidate (attempt 1): 'A woman is standing in a kitchen, holding a plate with a pie'
+  [DEBUG] LLAVA candidate (attempt 2): 'A woman is standing in a kitchen, holding a plate with a pie'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a living room with a white couch and a wh'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a spacious living room with a large windo'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a spacious living room with a large windo'
+  [DEBUG] LLAVA candidate (attempt 0): 'A man is sitting on a bench in front of a church. He is read'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a man sitting on a bench in front of a ch'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a man sitting on a bench in front of a ch'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a stop sign with a note taped to it. The '
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a stop sign with a note taped to it. The '
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a large silver airplane with a flag on th'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features two cats lying down next to each other. O'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a dining table with a delicious pizza on '
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a dining table with a delicious pizza on '
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a dining table with a delicious pizza on '
+  [DEBUG] LLAVA candidate (attempt 0): 'The tennis player is wearing a green shirt and blue shorts. '
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a tennis player in a green shirt and blue'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a tennis player in a green shirt and blue'
+  CHAIR_i: 20.9% -> 8.2%  (v12.7 pp)
+  CIDEr  : 2.0320 -> 2.0067
+  Obj mentioned (after): 49
+
+------------------------------------------------------------
+  Running: model=llava, detector=ensemble, conf=0.20
+------------------------------------------------------------
+  [DEBUG] LLAVA candidate (attempt 0): 'A person is riding a skateboard on a street, performing a tr'
+  [DEBUG] LLAVA candidate (attempt 1): 'A person is riding a skateboard on a street, performing a tr'
+  [DEBUG] LLAVA candidate (attempt 2): 'A person is riding a skateboard on a street, performing a tr'
+  [DEBUG] LLAVA candidate (attempt 0): 'A man is standing in a kitchen, holding a pizza box with a p'
+  [DEBUG] LLAVA candidate (attempt 1): 'A man is standing in a kitchen, holding a pizza box with a p'
+  [DEBUG] LLAVA candidate (attempt 2): 'A man is standing in a kitchen, holding a pizza box with a p'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a table with various items on it, includi'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a table with various items on it, includi'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a cozy living room with a couch, a dining'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a desk with two computer monitors, a keyb'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a desk with two computer monitors, a keyb'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a desk with two computer monitors, a keyb'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a bathroom with a white toilet and a smal'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a large white and red airplane parked on '
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a large white and red airplane parked on '
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a large white and red airplane parked on '
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a pair of gold scissors with a woven patt'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a pair of gold scissors with a woven patt'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a bookshelf filled with various books, so'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a bookshelf filled with various books, so'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a bookshelf filled with various books, so'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a desk with a black phone and a banana pl'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a desk with a black phone and a banana pl'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a desk with a black phone and a banana pl'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a dining table with a vase filled with fl'
+  [DEBUG] LLAVA candidate (attempt 0): 'A woman is standing in a kitchen, holding a plate with a pie'
+  [DEBUG] LLAVA candidate (attempt 1): 'A woman is standing in a kitchen, holding a plate with a pie'
+  [DEBUG] LLAVA candidate (attempt 2): 'A woman is standing in a kitchen, holding a plate with a pie'
+  [DEBUG] LLAVA candidate (attempt 0): 'A man is sitting on a bench in front of a church. He is read'
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a man sitting on a bench in front of a ch'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a man sitting on a bench in front of a ch'
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features a stop sign with a note taped to it. The '
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a stop sign with a note taped to it. The '
+  [DEBUG] LLAVA candidate (attempt 0): 'The image features two cats lying down next to each other. O'
+  [DEBUG] LLAVA candidate (attempt 0): 'The tennis player is wearing a green shirt and blue shorts. '
+  [DEBUG] LLAVA candidate (attempt 1): 'The image features a tennis player in a green shirt and blue'
+  [DEBUG] LLAVA candidate (attempt 2): 'The image features a tennis player in a green shirt and blue'
+  CHAIR_i: 20.9% -> 6.8%  (v14.1 pp)
+  CIDEr  : 2.0320 -> 2.0472
+  Obj mentioned (after): 59
+
+============================================================================================
+  ABLATION RESULTS
+============================================================================================
++----------+----------+--------------+--------------+--------------+------------+------------+----------+
+|Conf      |Detector  |CHAIR_i Bef   |CHAIR_i Aft   |CHAIR_i Δ     |CIDEr Bef   |CIDEr Aft   |Obj Men   |
++----------+----------+--------------+--------------+--------------+------------+------------+----------+
+|0.20      |yolo      |20.9%         |5.4%          |v15.5pp       |2.0320      |2.0268      |56        |
+|0.20      |rtdetr    |20.9%         |8.2%          |v12.7pp       |2.0320      |2.0067      |49        |
+|0.20      |ensemble  |20.9%         |6.8%          |v14.1pp       |2.0320      |2.0472      |59        |
++----------+----------+--------------+--------------+--------------+------------+------------+----------+
+
+  Obj Men = objects mentioned in corrected captions (higher = less info lost)
+  CHAIR_i Δ = reduction in hallucination rate (higher = better)
+  CIDEr = caption quality vs human refs, no length penalty (higher = better)
+
+[+] Ablation figure saved: outputs\ablation_detector_compare.png
+[+] Raw results saved: outputs\ablation_detector_compare.json

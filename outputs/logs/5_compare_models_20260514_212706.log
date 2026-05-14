@@ -1,0 +1,31 @@
+[*] Loaded 500 results for LLaVA-1.5-7B
+[*] Loaded 500 results for InstructBLIP-7B
+[*] Loading COCO GT...
+[*] Computing metrics...
+
+==============================================================================
+  MODEL COMPARISON: LLaVA-1.5-7B  vs  InstructBLIP-7B
+==============================================================================
+  Metric                            LLaVA-1.5-7B InstructBLIP-7B
+  --------------------------------------------------------------------------
+  CHAIR_i (before)               20.7 [OK]     23.7  
+  CHAIR_i (after)                9.0       6.7 [OK]
+  CHAIR_s (before)               26.9 [OK]     30.7  
+  CHAIR_s (after)                11.4       8.5 [OK]
+  --------------------------------------------------------------------------
+  CIDEr (before)                 1.8912       1.9434 [OK]
+  CIDEr (after)                  1.8461       1.9127 [OK]
+  BLEU-4 (before)                0.0408       0.0419 [OK]
+  BLEU-4 (after)                 0.0427       0.0465 [OK]
+  --------------------------------------------------------------------------
+  Pipeline F1                    83.3       83.8 [OK]
+  Pipeline Precision             79.4       81.5 [OK]
+  Pipeline Recall                87.5 [OK]     86.3  
+  --------------------------------------------------------------------------
+  Avg latency (s)                5.79 [OK]     7.08  
+    Caption gen (s)              2.79 [OK]     3.97  
+    Detection (s)                0.01 [OK]     0.01  
+==============================================================================
+
+[+] Comparison figure saved: outputs\model_comparison.png
+[+] Comparison report saved: outputs\model_comparison.json

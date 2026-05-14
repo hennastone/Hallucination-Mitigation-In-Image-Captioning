@@ -1,0 +1,30 @@
+[*] Loading results from outputs\results_llava_yolo.json...
+[+] 500 results loaded.
+[*] Loading COCO GT from coco2017...
+[*] Running across 6 seeds (subsample=100 each)...
+
+  seed=   42: CHAIR_i 21.8%->9.1%  CIDEr 1.964->1.941  F1=87.1%
+  seed=  123: CHAIR_i 15.4%->7.2%  CIDEr 1.893->1.865  F1=89.5%
+  seed=    7: CHAIR_i 23.6%->5.7%  CIDEr 1.852->1.807  F1=86.2%
+  seed=  999: CHAIR_i 16.7%->6.7%  CIDEr 1.868->1.841  F1=83.0%
+  seed= 2024: CHAIR_i 16.0%->6.0%  CIDEr 1.960->1.897  F1=85.7%
+  seed=  314: CHAIR_i 25.5%->6.0%  CIDEr 1.889->1.852  F1=89.7%
+
+======================================================================
+  SEED ROBUSTNESS SUMMARY  (n_seeds=6, subsample=100)
+======================================================================
+  Metric                       Mean      Std      Min      Max 95% CI
+  --------------------------------------------------------------------
+  CHAIR_i_before             19.81%    3.97%   15.38%   25.49%  ±3.18%
+  CHAIR_i_after               6.79%    1.14%    5.75%    9.09%  ±0.92%
+  CIDEr_before                1.90    0.04    1.85    1.96  ±0.03
+  CIDEr_after                 1.87    0.04    1.81    1.94  ±0.03
+  F1                         86.86%    2.28%   83.02%   89.66%  ±1.82%
+  Precision                  85.05%    3.07%   80.65%   89.47%  ±2.45%
+  Recall                     88.92%    3.85%   81.48%   92.86%  ±3.08%
+
+  -> Results are STABLE across seeds (CHAIR_i std = 1.14 pp)
+======================================================================
+
+[+] Robustness figure saved: outputs\results_llava_yolo_seed_robustness.png
+[+] JSON report saved: outputs\results_llava_yolo_seed_robustness.json

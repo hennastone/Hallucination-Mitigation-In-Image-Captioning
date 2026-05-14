@@ -1,56 +1,56 @@
 {
   "source_results": "outputs\\results_llava_yolo.json",
   "yolo_quality": {
-    "recall": 0.8029556650246306,
-    "precision": 0.9022140221402214,
-    "total_gt": 609,
-    "total_tp": 489,
-    "total_miss": 120,
-    "total_extra": 53
+    "recall": 0.8104487608841259,
+    "precision": 0.8897058823529411,
+    "total_gt": 1493,
+    "total_tp": 1210,
+    "total_miss": 283,
+    "total_extra": 150
   },
   "pipeline_decisions": {
-    "tp": 46,
-    "fp": 16,
-    "tn": 232,
-    "fn": 10,
-    "precision": 0.7419354838709677,
-    "recall": 0.8214285714285714,
-    "f1": 0.7796610169491526
+    "tp": 125,
+    "fp": 32,
+    "tn": 583,
+    "fn": 20,
+    "precision": 0.7961783439490446,
+    "recall": 0.8620689655172413,
+    "f1": 0.8278145695364237
   },
   "chair_metric": {
     "before": {
-      "CHAIR_i": 0.2017167381974249,
-      "CHAIR_s": 0.2905405405405405,
-      "mentioned": 233,
-      "hallucinated": 47,
-      "sentences": 148,
-      "halluc_sentences": 43
+      "CHAIR_i": 0.218213058419244,
+      "CHAIR_s": 0.29110512129380056,
+      "mentioned": 582,
+      "hallucinated": 127,
+      "sentences": 371,
+      "halluc_sentences": 108
     },
     "after": {
-      "CHAIR_i": 0.11940298507462686,
-      "CHAIR_s": 0.15,
-      "mentioned": 201,
-      "hallucinated": 24,
-      "sentences": 140,
-      "halluc_sentences": 21
+      "CHAIR_i": 0.10121457489878542,
+      "CHAIR_s": 0.1286549707602339,
+      "mentioned": 494,
+      "hallucinated": 50,
+      "sentences": 342,
+      "halluc_sentences": 44
     }
   },
   "cider_metric": {
-    "before": 1.9284473830883553,
-    "after": 1.9158950200156408,
-    "delta": -0.012552363072714456,
+    "before": 1.8911569486251674,
+    "after": 1.8460714873689734,
+    "delta": -0.04508546125619395,
     "use_length_penalty": false,
     "sigma": 6.0
   },
   "bleu_metric": {
     "n": 4,
-    "before": 0.042401868318427634,
-    "after": 0.047483300108793855,
-    "delta": 0.005081431790366221
+    "before": 0.04080018859267345,
+    "after": 0.04268733917384107,
+    "delta": 0.0018871505811676181
   },
   "meteor_metric": {
-    "before": 0.44634253743094804,
-    "after": 0.4539819026971507,
-    "delta": 0.00763936526620268
+    "before": 0.43851847221437695,
+    "after": 0.4393021280959706,
+    "delta": 0.0007836558815936256
   }
 }

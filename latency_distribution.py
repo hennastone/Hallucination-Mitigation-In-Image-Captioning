@@ -144,7 +144,7 @@ def plot_latency(stats: dict, out_path: Path, dpi: int):
     stage_keys   = ["caption_s", "detection_s", "noun_s",
                     "validation_s", "correction_s"]
     data = [stats["stage_values"][k] for k in stage_keys]
-    bp = ax.boxplot(data, labels=stage_labels, patch_artist=True,
+    bp = ax.boxplot(data, tick_labels=stage_labels, patch_artist=True,
                     medianprops={"color": "white", "linewidth": 2})
     colors = ["#3498DB", "#E74C3C", "#F39C12", "#1ABC9C", "#9B59B6"]
     for patch, color in zip(bp["boxes"], colors):

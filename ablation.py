@@ -182,7 +182,7 @@ def compute_cider(results, gt_captions, caption_field):
         if coco_id not in gt_captions: continue
         refs_toks = [_tokenize(ref) for ref in gt_captions[coco_id]]
         hyp_toks  = _tokenize(r[caption_field])
-        scores.append(_cider_d_score(hyp_toks, refs_toks, df, num_docs))
+        scores.append(_cider_d_score(hyp_toks, refs_toks, df, num_docs, use_length_penalty=False))
     return float(np.mean(scores)) if scores else 0.0
 
 

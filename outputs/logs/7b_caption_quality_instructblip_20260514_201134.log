@@ -1,0 +1,51 @@
+[*] Loading outputs\results_instructblip_yolo.json...
+[+] 200 results loaded.
+
+
+======================================================================
+  LINGUISTIC QUALITY ANALYSIS  (200 captions)
+======================================================================
+                          ORIGINAL    CORRECTED
+  Captions with issues  :     15 (7.5%)      14 (7.0%)
+
+  Issue Type                  Original   Corrected
+  --------------------------------------------------
+  broken_ending                     10          12 [!]
+  dangling_preposition               1           1
+  too_long                           6           2 [OK]
+
+  Re-hallucination:
+    Images where flagged nouns reappear : 0 / 200
+    Total reappeared nouns              : 0
+
+  Examples of linguistically broken corrected captions:
+
+    [coco_000000056344]
+    Issues    : broken_ending
+    Corrected : The image features with two computer monitors, a keyboard and a mouse. The monitors are positioned side by side, with th
+    Removed   : ['desk']
+
+    [coco_000000017436]
+    Issues    : too_long
+    Corrected : In the image, a man is sitting on a bench in a park, surrounded by a variety of plants and trees. The scene is captured 
+    Removed   : ['plant']
+
+    [coco_000000394275]
+    Issues    : broken_ending
+    Corrected : In the scene, a green and white bus is driving down a street, carrying passengers. The bus is, with a capacity for multi
+    Removed   : ['vehicle', 'car', 'truck']
+
+    [coco_000000216419]
+    Issues    : too_long, broken_ending
+    Corrected : The image features a street scene with a clock tower standing on a sidewalk, surrounded by tall buildings. The clock tow
+    Removed   : ['pedestrian']
+
+    [coco_000000328430]
+    Issues    : broken_ending
+    Corrected : In the scene, a woman is playing tennis on a clay court, reaching high to hit the ball with her racket. She is wearing a
+    Removed   : ['bench']
+
+======================================================================
+
+[+] Quality figure saved: outputs\results_instructblip_yolo_linguistic_quality.png
+[+] JSON report saved: outputs\results_instructblip_yolo_linguistic_quality.json
