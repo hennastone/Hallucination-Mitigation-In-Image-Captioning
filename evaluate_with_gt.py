@@ -9,24 +9,26 @@ Answers three critical questions:
   3. Does the corrected caption match human-written captions? (CIDEr-like quality)
 
 Inputs:
-  - outputs/results.json       (from pipeline.py)
-  - /coco2017/annotations/instances_val2017.json   (object GT)
-  - /coco2017/annotations/captions_val2017.json    (caption GT)
+  - outputs/results_<model>_yolo.json              (from pipeline.py)
+  - coco2017/annotations/instances_val2017.json    (object GT)
+
+Reference captions are read from the results file (pipeline.py stores them),
+so captions_val2017.json is optional. All metrics come from metrics.py.
 
 Run:
-    python evaluate_with_gt.py
+    python evaluate_with_gt.py --results outputs/results_llava_yolo.json
 """
 
 import json
-import re
-import math
 import argparse
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pathlib import Path
-from collections import defaultdict
+
+import metrics as M
+from metrics import canonicalize as canonicalize_to_coco
 
 OUTPUT_DIR = Path("outputs")
 COCO_DIR   = Path("coco2017")
@@ -34,73 +36,25 @@ INST_ANN   = COCO_DIR / "annotations" / "instances_val2017.json"
 CAP_ANN    = COCO_DIR / "annotations" / "captions_val2017.json"
 
 
-# -- COCO 80-class name list (supercategory -> class names) ---------------------
-# COCO category name normalization — maps to the same form as YOLO_DETECTABLE
-COCO_CATEGORY_SYNONYMS = {
-    "person":       {"person", "man", "woman", "boy", "girl", "child", "people",
-                     "player", "rider", "athlete", "pedestrian", "kid", "adult"},
-    "bicycle":      {"bicycle", "bike", "cycle"},
-    "car":          {"car", "vehicle", "automobile", "sedan"},
-    "motorcycle":   {"motorcycle", "motorbike", "scooter"},
-    "airplane":     {"airplane", "plane", "aircraft", "jet"},
-    "bus":          {"bus"},
-    "train":        {"train", "locomotive"},
-    "truck":        {"truck", "lorry", "pickup"},
-    "boat":         {"boat", "ship", "vessel"},
-    "couch":        {"couch", "sofa", "settee"},
-    "tv":           {"tv", "television", "monitor", "screen"},
-    "cell phone":   {"cell phone", "phone", "smartphone", "mobile"},
-    "dining table": {"dining table", "table", "desk"},
-    "potted plant": {"potted plant", "plant", "flower", "pot"},
-    "hot dog":      {"hot dog", "hotdog", "sausage"},
-    "sports ball":  {"sports ball", "ball", "football", "basketball", "soccer ball"},
-    "tennis racket":{"tennis racket", "racket"},
-    "baseball bat": {"baseball bat", "bat"},
-    "baseball glove":{"baseball glove", "glove", "mitt"},
-    "wine glass":   {"wine glass", "glass", "goblet"},
-    "teddy bear":   {"teddy bear", "teddy", "bear"},
-    # (The rest of the 80 classes match their own name directly.)
-}
-
-
-def canonicalize_to_coco(noun: str) -> str | None:
-    """
-    Map a free-text noun to its canonical COCO category name (or None if
-    it doesn't correspond to any COCO class).
-    """
-    noun = noun.lower().strip()
-    for coco_cat, synonyms in COCO_CATEGORY_SYNONYMS.items():
-        if noun == coco_cat or noun in synonyms:
-            return coco_cat
-    # If the noun is already an exact COCO class name not in synonyms dict
-    return None  # Caller will also check against raw COCO class names
-
-
 # -- Load COCO ground truth -----------------------------------------------------
 
-def load_coco_gt():
-    print(f"[*] Loading COCO instance annotations...")
-    with open(INST_ANN, "r") as f:
-        inst_data = json.load(f)
-
-    # image_id -> set of COCO category names present in that image
-    categories = {c["id"]: c["name"].lower() for c in inst_data["categories"]}
-    image_to_classes = defaultdict(set)
-    for ann in inst_data["annotations"]:
-        image_to_classes[ann["image_id"]].add(categories[ann["category_id"]])
-
-    print(f"[*] Loading COCO caption annotations...")
-    with open(CAP_ANN, "r") as f:
-        cap_data = json.load(f)
-
-    # image_id -> list of human caption strings
-    image_to_captions = defaultdict(list)
-    for ann in cap_data["annotations"]:
-        image_to_captions[ann["image_id"]].append(ann["caption"])
-
-    print(f"[+] Loaded GT for {len(image_to_classes)} images, "
-          f"{len(image_to_captions)} captioned images.\n")
-    return dict(image_to_classes), dict(image_to_captions), set(categories.values())
+def load_coco_gt(results: list[dict]):
+    """Object GT from instances_val2017.json; caption GT from the results file
+    (falls back to captions_val2017.json if a record has no stored captions)."""
+    print("[*] Loading COCO instance annotations...")
+    gt_objects = M.load_gt_objects(INST_ANN)
+    gt_captions = M.gt_captions_from_results(results)
+    missing = [M.coco_id(r) for r in results if M.coco_id(r) not in gt_captions]
+    if missing and CAP_ANN.exists():
+        with open(CAP_ANN, "r") as f:
+            cap_data = json.load(f)
+        want = set(missing)
+        for ann in cap_data["annotations"]:
+            if ann["image_id"] in want:
+                gt_captions.setdefault(ann["image_id"], []).append(ann["caption"])
+    print(f"[+] Loaded object GT for {len(gt_objects)} images, "
+          f"reference captions for {len(gt_captions)} evaluated images.\n")
+    return gt_objects, gt_captions
 
 
 # -- Validation 1: YOLO detector quality ----------------------------------------
@@ -125,7 +79,7 @@ def validate_yolo(results: list[dict], gt_objects: dict) -> dict:
     per_image = []
 
     for r in results:
-        coco_id = int(r["image_id"].split("_")[-1])
+        coco_id = M.coco_id(r)
         if coco_id not in gt_objects:
             continue
 
@@ -133,16 +87,7 @@ def validate_yolo(results: list[dict], gt_objects: dict) -> dict:
         yolo_set = set()
         for label in r["detected_objects"]:
             label = label.lower()
-            if label in gt_set or any(label in s for s in COCO_CATEGORY_SYNONYMS.values()):
-                # Normalize YOLO output to COCO class name
-                for cat, syns in COCO_CATEGORY_SYNONYMS.items():
-                    if label == cat or label in syns:
-                        yolo_set.add(cat)
-                        break
-                else:
-                    yolo_set.add(label)
-            else:
-                yolo_set.add(label)
+            yolo_set.add(canonicalize_to_coco(label) or label)
 
         tp     = gt_set & yolo_set
         missed = gt_set - yolo_set
@@ -197,7 +142,7 @@ def validate_pipeline_decisions(results: list[dict], gt_objects: dict) -> dict:
     true_positives  = []   # correctly flagged hallucinations
 
     for r in results:
-        coco_id = int(r["image_id"].split("_")[-1])
+        coco_id = M.coco_id(r)
         if coco_id not in gt_objects:
             continue
         gt_set = gt_objects[coco_id]
@@ -238,404 +183,34 @@ def validate_pipeline_decisions(results: list[dict], gt_objects: dict) -> dict:
     }
 
 
-# -- Validation 3: Simplified CHAIR metric --------------------------------------
+# -- Validation 3: CHAIR metric ----------------------------------------------------
 
 def compute_chair(results: list[dict], gt_objects: dict) -> dict:
     """
-    CHAIR_i : fraction of mentioned objects that are hallucinated (per-instance)
-    CHAIR_s : fraction of sentences/captions with at least one hallucination
-
-    Computed on the ORIGINAL caption (baseline) and the CORRECTED caption
-    (after DGCV) so we can show the improvement.
+    CHAIR_i / CHAIR_s over all 80 COCO classes (see metrics.chair), computed on
+    the ORIGINAL caption (baseline) and the CORRECTED caption (after DGCV).
     """
-    def _score(caption_field: str):
-        total_mentioned = 0
-        total_halluc    = 0
-        sentences       = 0
-        halluc_sentences = 0
-
-        for r in results:
-            coco_id = int(r["image_id"].split("_")[-1])
-            if coco_id not in gt_objects:
-                continue
-            gt_set = gt_objects[coco_id]
-
-            # Extract COCO-mappable nouns from the target caption
-            caption_words = re.findall(r"\b[a-z]+\b", r[caption_field].lower())
-            mentioned_classes = set()
-            for w in caption_words:
-                cat = canonicalize_to_coco(w)
-                if cat:
-                    mentioned_classes.add(cat)
-
-            if not mentioned_classes:
-                continue
-
-            sentences += 1
-            halluc_in_this = mentioned_classes - gt_set
-            total_mentioned += len(mentioned_classes)
-            total_halluc    += len(halluc_in_this)
-            if halluc_in_this:
-                halluc_sentences += 1
-
-        chair_i = total_halluc / total_mentioned if total_mentioned > 0 else 0
-        chair_s = halluc_sentences / sentences   if sentences > 0 else 0
-        return {
-            "CHAIR_i": chair_i,
-            "CHAIR_s": chair_s,
-            "mentioned": total_mentioned,
-            "hallucinated": total_halluc,
-            "sentences": sentences,
-            "halluc_sentences": halluc_sentences,
-        }
-
     return {
-        "before": _score("original_caption"),
-        "after":  _score("corrected_caption"),
+        "before": M.chair_summary(M.chair(results, gt_objects, "original_caption")),
+        "after":  M.chair_summary(M.chair(results, gt_objects, "corrected_caption")),
     }
 
 
-# -- Validation 4: CIDEr metric ------------------------------------------------
-# CIDEr measures how similar a generated caption is to a set of human
-# reference captions. Higher is better (0.0 = no overlap, ~1.0 = human-level).
-# We implement CIDEr-D (the standard variant) from scratch.
+# -- Validation 4-6: caption quality (official COCO caption toolkit) ---------------
 
-def _tokenize(text: str) -> list[str]:
-    """Lowercase, remove punctuation, split into tokens."""
-    text = text.lower()
-    text = re.sub(r"[^a-z0-9\s]", "", text)
-    return text.split()
+def compute_caption_quality(results: list[dict], gt_captions: dict):
+    """BLEU-4, METEOR and CIDEr-D via pycocoevalcap, before and after correction."""
+    before = M.caption_metrics(results, "original_caption", gt_captions)
+    after  = M.caption_metrics(results, "corrected_caption", gt_captions)
 
+    def pack(key):
+        return {"before": before[key], "after": after[key], "delta": after[key] - before[key]}
 
-def _get_ngrams(tokens: list[str], n: int) -> dict:
-    """Return a frequency dict of n-grams from a token list."""
-    ngrams = defaultdict(int)
-    for i in range(len(tokens) - n + 1):
-        ngrams[tuple(tokens[i:i+n])] += 1
-    return ngrams
-
-
-def _compute_doc_freq(all_refs_tokens: list[list[str]], n_max: int = 4) -> dict[int, dict]:
-    """
-    For each n (1..n_max), count how many reference documents contain each n-gram.
-    Returns {n: {ngram: doc_count}}.
-    """
-    doc_freq = {n: defaultdict(int) for n in range(1, n_max + 1)}
-    for ref_tokens in all_refs_tokens:
-        for n in range(1, n_max + 1):
-            seen = set(_get_ngrams(ref_tokens, n).keys())
-            for ngram in seen:
-                doc_freq[n][ngram] += 1
-    return doc_freq
-
-
-def _cider_d_score(
-    hyp_tokens: list[str],
-    refs_tokens: list[list[str]],
-    doc_freq: dict,
-    num_docs: int,
-    n_max: int = 4,
-    sigma: float = 6.0,
-    use_length_penalty: bool = True,
-) -> float:
-    """
-    Compute CIDEr-D score for a single hypothesis against its references.
-
-    Note: standard CIDEr-D uses sigma=6.0, designed for the case where
-    hypothesis and reference captions are similarly short (~10 tokens).
-    When the hypothesis is much longer (e.g. detailed VLM captions of
-    50+ tokens), the Gaussian penalty collapses to ~0 and skews scores.
-    Use sigma=15-20 or set `use_length_penalty=False` in that case.
-    """
-    if not hyp_tokens or not refs_tokens:
-        return 0.0
-
-    scores_per_n = []
-
-    for n in range(1, n_max + 1):
-        hyp_ngrams  = _get_ngrams(hyp_tokens, n)
-        refs_ngrams = [_get_ngrams(r, n) for r in refs_tokens]
-        df_n        = doc_freq.get(n, {})
-
-        def idf(ngram):
-            df = df_n.get(ngram, 0)
-            return math.log((num_docs + 1.0) / (df + 1.0))
-
-        # Clip hypothesis n-grams by max reference count
-        clipped = {}
-        for ngram, count in hyp_ngrams.items():
-            max_ref = max((r.get(ngram, 0) for r in refs_ngrams), default=0)
-            clipped[ngram] = min(count, max_ref)
-
-        def weighted_vec(ngrams_dict):
-            return {ng: cnt * idf(ng) for ng, cnt in ngrams_dict.items()}
-
-        def vec_norm(v):
-            s = sum(x * x for x in v.values())
-            return math.sqrt(s) if s > 0 else 0.0
-
-        hyp_vec  = weighted_vec(clipped)
-        hyp_norm = vec_norm(hyp_vec)
-
-        n_score = 0.0
-        for i, ref_tokens_i in enumerate(refs_tokens):
-            ref_vec  = weighted_vec(_get_ngrams(ref_tokens_i, n))
-            ref_norm = vec_norm(ref_vec)
-
-            if hyp_norm == 0 or ref_norm == 0:
-                continue
-
-            dot = sum(hyp_vec.get(ng, 0.0) * w for ng, w in ref_vec.items())
-            cos = dot / (hyp_norm * ref_norm)
-
-            if use_length_penalty:
-                ref_len = len(refs_tokens[i])
-                hyp_len = len(hyp_tokens)
-                penalty = math.exp(-((hyp_len - ref_len) ** 2) / (2.0 * sigma ** 2))
-                n_score += penalty * cos
-            else:
-                n_score += cos
-
-        if refs_tokens:
-            n_score /= len(refs_tokens)
-
-        scores_per_n.append(n_score)
-
-    return (10.0 / n_max) * sum(scores_per_n)
-
-
-def compute_cider(
-    results: list[dict],
-    gt_captions: dict,
-    sigma: float = 6.0,
-    use_length_penalty: bool = True,
-) -> dict:
-    """
-    Compute CIDEr-D scores for original and corrected captions.
-
-    For long-caption pipelines (LLaVA with detailed prompt), pass
-    sigma=15 or use_length_penalty=False to avoid the Gaussian penalty
-    collapsing the score to 0.
-    """
-    print("[*] Computing CIDEr scores...")
-
-    # Collect all reference token lists for corpus-level IDF
-    all_refs_tokens = []
-    for refs in gt_captions.values():
-        for ref in refs:
-            all_refs_tokens.append(_tokenize(ref))
-
-    doc_freq = _compute_doc_freq(all_refs_tokens)
-    num_docs = len(all_refs_tokens)
-
-    # Inspect length distribution to warn the user about penalty collapse
-    sample_orig = [_tokenize(r["original_caption"]) for r in results[:20]]
-    sample_ref  = []
-    for r in results[:20]:
-        coco_id = int(r["image_id"].split("_")[-1])
-        if coco_id in gt_captions:
-            for ref in gt_captions[coco_id]:
-                sample_ref.append(_tokenize(ref))
-    if sample_orig and sample_ref:
-        avg_hyp = sum(len(t) for t in sample_orig) / len(sample_orig)
-        avg_ref = sum(len(t) for t in sample_ref)  / len(sample_ref)
-        diff = abs(avg_hyp - avg_ref)
-        print(f"    avg hypothesis length : {avg_hyp:.1f} tokens")
-        print(f"    avg reference length  : {avg_ref:.1f} tokens")
-        if use_length_penalty and diff > 3 * sigma:
-            penalty_at_diff = math.exp(-(diff ** 2) / (2 * sigma ** 2))
-            print(f"    [!] Length gap is {diff:.1f}, much larger than sigma={sigma}.")
-            print(f"        Gaussian penalty ≈ {penalty_at_diff:.2e} — scores will collapse to ~0.")
-            print(f"        Consider sigma=15 or use_length_penalty=False.")
-
-    before_scores, after_scores = [], []
-
-    for r in results:
-        coco_id = int(r["image_id"].split("_")[-1])
-        if coco_id not in gt_captions:
-            continue
-
-        refs        = gt_captions[coco_id]
-        refs_tokens = [_tokenize(ref) for ref in refs]
-
-        hyp_before = _tokenize(r["original_caption"])
-        hyp_after  = _tokenize(r["corrected_caption"])
-
-        score_before = _cider_d_score(hyp_before, refs_tokens, doc_freq, num_docs,
-                                       sigma=sigma, use_length_penalty=use_length_penalty)
-        score_after  = _cider_d_score(hyp_after,  refs_tokens, doc_freq, num_docs,
-                                       sigma=sigma, use_length_penalty=use_length_penalty)
-
-        before_scores.append(score_before)
-        after_scores.append(score_after)
-
-    avg_before = float(np.mean(before_scores)) if before_scores else 0.0
-    avg_after  = float(np.mean(after_scores))  if after_scores  else 0.0
-
-    print(f"[+] CIDEr computed on {len(before_scores)} images.")
-
-    return {
-        "before": {"cider": avg_before, "per_image": before_scores},
-        "after":  {"cider": avg_after,  "per_image": after_scores},
-        "delta":  avg_after - avg_before,
-    }
-
-
-# -- Validation 5: BLEU-4 ------------------------------------------------------
-
-def _bleu_brevity_penalty(hyp_len: int, ref_len: int) -> float:
-    if hyp_len >= ref_len:
-        return 1.0
-    if hyp_len == 0:
-        return 0.0
-    return math.exp(1 - ref_len / hyp_len)
-
-
-def _modified_precision(hyp_tokens: list[str], refs_tokens: list[list[str]], n: int) -> tuple[int, int]:
-    """Clipped n-gram precision numerator and denominator."""
-    hyp_ngrams = _get_ngrams(hyp_tokens, n)
-    if not hyp_ngrams:
-        return 0, 0
-    clipped_count = 0
-    for ngram, count in hyp_ngrams.items():
-        max_ref_count = max((_get_ngrams(r, n).get(ngram, 0) for r in refs_tokens), default=0)
-        clipped_count += min(count, max_ref_count)
-    return clipped_count, sum(hyp_ngrams.values())
-
-
-def _bleu_score(hyp_tokens: list[str], refs_tokens: list[list[str]], max_n: int = 4) -> float:
-    """Sentence-level BLEU-N (geometric mean of clipped precisions × BP)."""
-    if not hyp_tokens:
-        return 0.0
-    precisions = []
-    for n in range(1, max_n + 1):
-        num, denom = _modified_precision(hyp_tokens, refs_tokens, n)
-        if denom == 0:
-            precisions.append(0.0)
-        elif num == 0:
-            return 0.0   # any zero precision -> BLEU = 0
-        else:
-            precisions.append(num / denom)
-    log_avg = sum(math.log(p) for p in precisions) / max_n
-    ref_len  = min(len(r) for r in refs_tokens)
-    bp       = _bleu_brevity_penalty(len(hyp_tokens), ref_len)
-    return bp * math.exp(log_avg)
-
-
-def compute_bleu(results: list[dict], gt_captions: dict, n: int = 4) -> dict:
-    """Corpus-level BLEU-N for original and corrected captions."""
-    print(f"[*] Computing BLEU-{n} scores...")
-    before_scores, after_scores = [], []
-    for r in results:
-        coco_id = int(r["image_id"].split("_")[-1])
-        if coco_id not in gt_captions:
-            continue
-        refs_tokens = [_tokenize(ref) for ref in gt_captions[coco_id]]
-        before_scores.append(_bleu_score(_tokenize(r["original_caption"]),  refs_tokens, n))
-        after_scores.append( _bleu_score(_tokenize(r["corrected_caption"]), refs_tokens, n))
-    avg_b = float(np.mean(before_scores)) if before_scores else 0.0
-    avg_a = float(np.mean(after_scores))  if after_scores  else 0.0
-    print(f"[+] BLEU-{n} computed on {len(before_scores)} images.")
-    return {
-        "n": n,
-        "before": avg_b,
-        "after":  avg_a,
-        "delta":  avg_a - avg_b,
-        "per_image_before": before_scores,
-        "per_image_after":  after_scores,
-    }
-
-
-# -- Validation 6: METEOR -----------------------------------------------------
-# METEOR aligns hypothesis and reference tokens (exact + stem), then computes
-# precision, recall, and a fragmentation penalty.
-
-def _stem(word: str) -> str:
-    """Minimal suffix-stripping stemmer (Porter-lite)."""
-    suffixes = ["ing", "tion", "ness", "ment", "er", "est", "ed", "ly", "es", "s"]
-    for suf in suffixes:
-        if word.endswith(suf) and len(word) - len(suf) >= 3:
-            return word[:-len(suf)]
-    return word
-
-
-def _meteor_score(hyp_tokens: list[str], refs_tokens: list[list[str]],
-                  alpha: float = 0.9, beta: float = 3.0, gamma: float = 0.5) -> float:
-    """Compute METEOR for one hypothesis against multiple references (best match)."""
-    if not hyp_tokens:
-        return 0.0
-
-    best = 0.0
-    for ref_tokens in refs_tokens:
-        # Build alignment: match hyp tokens to ref tokens (exact, then stem)
-        ref_available = list(range(len(ref_tokens)))
-        matched_hyp   = set()
-        matched_ref   = set()
-
-        # Pass 1: exact matches
-        for i, hw in enumerate(hyp_tokens):
-            for j in ref_available:
-                if hw == ref_tokens[j] and j not in matched_ref:
-                    matched_hyp.add(i)
-                    matched_ref.add(j)
-                    break
-
-        # Pass 2: stem matches
-        for i, hw in enumerate(hyp_tokens):
-            if i in matched_hyp:
-                continue
-            for j in ref_available:
-                if j in matched_ref:
-                    continue
-                if _stem(hw) == _stem(ref_tokens[j]):
-                    matched_hyp.add(i)
-                    matched_ref.add(j)
-                    break
-
-        m = len(matched_hyp)
-        if m == 0:
-            continue
-
-        precision = m / len(hyp_tokens)
-        recall    = m / len(ref_tokens)
-        if precision + recall == 0:
-            continue
-        f_mean = precision * recall / (alpha * precision + (1 - alpha) * recall)
-
-        # Fragmentation penalty
-        chunks = 1
-        sorted_hyp = sorted(matched_hyp)
-        sorted_ref = sorted(matched_ref)
-        for k in range(1, len(sorted_hyp)):
-            if sorted_hyp[k] != sorted_hyp[k-1] + 1 or sorted_ref[k] != sorted_ref[k-1] + 1:
-                chunks += 1
-        penalty = gamma * (chunks / m) ** beta
-        score   = f_mean * (1 - penalty)
-        best    = max(best, score)
-    return best
-
-
-def compute_meteor(results: list[dict], gt_captions: dict) -> dict:
-    """Corpus-level METEOR for original and corrected captions."""
-    print("[*] Computing METEOR scores...")
-    before_scores, after_scores = [], []
-    for r in results:
-        coco_id = int(r["image_id"].split("_")[-1])
-        if coco_id not in gt_captions:
-            continue
-        refs_tokens = [_tokenize(ref) for ref in gt_captions[coco_id]]
-        before_scores.append(_meteor_score(_tokenize(r["original_caption"]),  refs_tokens))
-        after_scores.append( _meteor_score(_tokenize(r["corrected_caption"]), refs_tokens))
-    avg_b = float(np.mean(before_scores)) if before_scores else 0.0
-    avg_a = float(np.mean(after_scores))  if after_scores  else 0.0
-    print(f"[+] METEOR computed on {len(before_scores)} images.")
-    return {
-        "before": avg_b,
-        "after":  avg_a,
-        "delta":  avg_a - avg_b,
-        "per_image_before": before_scores,
-        "per_image_after":  after_scores,
-    }
+    cider = {"before": {"cider": before["CIDEr"]}, "after": {"cider": after["CIDEr"]},
+             "delta": after["CIDEr"] - before["CIDEr"]}
+    bleu = {"n": 4, **pack("BLEU-4")}
+    meteor = pack("METEOR")
+    return cider, bleu, meteor
 
 
 # -- Reporting ------------------------------------------------------------------
@@ -847,12 +422,6 @@ def main():
                         help="Root path of COCO 2017 dataset")
     parser.add_argument("--output-dir", type=Path, default=Path("outputs"),
                         help="Directory to save validation figures and report JSON")
-    parser.add_argument("--cider-length-penalty", action="store_true",
-                        help="Enable Gaussian length penalty in CIDEr "
-                             "(turn ON only if hyp/ref have similar lengths)")
-    parser.add_argument("--cider-sigma", type=float, default=6.0,
-                        help="Sigma for CIDEr length penalty (only used if "
-                             "--cider-length-penalty is set)")
     parser.add_argument("--report-name", default="gt_validation_report.json",
                         help="Filename for the validation report JSON")
     parser.add_argument("--figure-name", default="gt_validation.png",
@@ -879,28 +448,18 @@ def main():
     if not INST_ANN.exists():
         print(f"[!] COCO instance annotations not found: {INST_ANN}")
         return
-    if not CAP_ANN.exists():
-        print(f"[!] COCO caption annotations not found: {CAP_ANN}")
-        print(f"    CIDEr cannot be computed without captions_val2017.json.")
-        return
 
     print(f"[*] Loading results from {results_path}...")
     with open(results_path, "r") as f:
         results = json.load(f)
     print(f"[+] Loaded {len(results)} pipeline results.\n")
 
-    gt_objects, gt_captions, _coco_class_names = load_coco_gt()
+    gt_objects, gt_captions = load_coco_gt(results)
 
     yolo_eval     = validate_yolo(results, gt_objects)
     pipeline_eval = validate_pipeline_decisions(results, gt_objects)
     chair         = compute_chair(results, gt_objects)
-    cider         = compute_cider(
-        results, gt_captions,
-        sigma=args.cider_sigma,
-        use_length_penalty=args.cider_length_penalty,
-    )
-    bleu   = compute_bleu(results, gt_captions, n=4)
-    meteor = compute_meteor(results, gt_captions)
+    cider, bleu, meteor = compute_caption_quality(results, gt_captions)
 
     print_yolo_report(yolo_eval)
     print_pipeline_report(pipeline_eval)
@@ -912,7 +471,9 @@ def main():
                        fig_name=args.figure_name)
 
     full_report = {
-        "source_results":     str(results_path),
+        "source_results":     results_path.as_posix(),
+        "n_images":           len(results),
+        "chair_vocabulary":   "all 80 MS-COCO classes (metrics.py)",
         "yolo_quality":       {k: v for k, v in yolo_eval.items() if k != "per_image"},
         "pipeline_decisions": {k: v for k, v in pipeline_eval.items()
                                if k not in ("false_positives", "false_negatives", "true_positives")},
@@ -921,8 +482,7 @@ def main():
             "before": cider["before"]["cider"],
             "after":  cider["after"]["cider"],
             "delta":  cider["delta"],
-            "use_length_penalty": args.cider_length_penalty,
-            "sigma": args.cider_sigma,
+            "implementation": "pycocoevalcap CIDEr-D",
         },
         "bleu_metric": {
             "n":      bleu["n"],

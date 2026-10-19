@@ -19,53 +19,24 @@ Usage:
 """
 
 import json
-import re
 import argparse
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pathlib import Path
-from collections import defaultdict, Counter
+from collections import Counter
+
+import metrics as M
 
 
-# -- Same COCO synonym map as the pipeline --------------------------------------
-COCO_SYNONYMS = {
-    "person":       {"person","man","woman","boy","girl","child","people","player",
-                     "rider","athlete","pedestrian","kid","adult"},
-    "bicycle":      {"bicycle","bike","cycle"},
-    "car":          {"car","vehicle","automobile","sedan"},
-    "motorcycle":   {"motorcycle","motorbike","scooter"},
-    "airplane":     {"airplane","plane","aircraft","jet"},
-    "bus":          {"bus"}, "train": {"train","locomotive"},
-    "truck":        {"truck","lorry","pickup"},
-    "boat":         {"boat","ship","vessel"},
-    "couch":        {"couch","sofa","settee"},
-    "tv":           {"tv","television","monitor","screen"},
-    "cell phone":   {"cell phone","phone","smartphone","mobile"},
-    "dining table": {"dining table","table","desk"},
-    "potted plant": {"potted plant","plant","flower","pot"},
-    "hot dog":      {"hot dog","hotdog","sausage"},
-    "sports ball":  {"sports ball","ball","football","basketball","soccer ball"},
-    "tennis racket":{"tennis racket","racket"},
-}
-
-
-def _canonicalize(noun):
-    n = noun.lower().strip()
-    for cat, syns in COCO_SYNONYMS.items():
-        if n == cat or n in syns:
-            return cat
-    return None
-
+# -- Metrics (shared implementation in metrics.py) ---------------------------
 
 def load_gt(coco_dir: Path):
-    inst = json.loads((coco_dir / "annotations" / "instances_val2017.json").read_text())
-    cats = {c["id"]: c["name"].lower() for c in inst["categories"]}
-    gt = defaultdict(set)
-    for a in inst["annotations"]:
-        gt[a["image_id"]].add(cats[a["category_id"]])
-    return dict(gt)
+    return M.load_gt_objects(coco_dir / "annotations" / "instances_val2017.json")
+
+
+_canonicalize = M.canonicalize
 
 
 def categorize_failures(results: list[dict], gt_objects: dict) -> dict:
@@ -78,7 +49,7 @@ def categorize_failures(results: list[dict], gt_objects: dict) -> dict:
     fn_per_image  = Counter()
 
     for r in results:
-        coco_id = int(r["image_id"].split("_")[-1])
+        coco_id = M.coco_id(r)
         if coco_id not in gt_objects:
             continue
         gt_set = gt_objects[coco_id]

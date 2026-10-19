@@ -15,14 +15,13 @@ Usage:
     python ablation.py --mode detector_compare --conf 0.20
 
 Outputs:
-    outputs/ablation_threshold.png   — trade-off curve (CHAIR vs CIDEr)
+    outputs/ablation_threshold.png   — trade-off curve (CHAIR vs METEOR)
     outputs/ablation_results.json    — all raw numbers
 """
 
 import argparse
 import json
 import math
-import re
 import random
 import numpy as np
 import matplotlib
@@ -31,7 +30,8 @@ import matplotlib.pyplot as plt
 from PIL import Image
 from pathlib import Path
 from collections import defaultdict
-from evaluate_with_gt import _cider_d_score
+
+import metrics as M
 
 # -- Re-use everything from pipeline.py ----------------------------------------
 from pipeline import (
@@ -94,96 +94,16 @@ def load_gt():
     return dict(gt_objects), dict(gt_captions)
 
 
-# -- Metrics (standalone, no dependency on evaluate_with_gt.py) ----------------
-
-COCO_SYNONYMS = {
-    "person":       {"person","man","woman","boy","girl","child","people","player","rider","athlete","pedestrian","kid","adult"},
-    "bicycle":      {"bicycle","bike","cycle"},
-    "car":          {"car","vehicle","automobile","sedan"},
-    "motorcycle":   {"motorcycle","motorbike","scooter"},
-    "airplane":     {"airplane","plane","aircraft","jet"},
-    "bus":          {"bus"}, "train": {"train","locomotive"},
-    "truck":        {"truck","lorry","pickup"},
-    "boat":         {"boat","ship","vessel"},
-    "couch":        {"couch","sofa","settee"},
-    "tv":           {"tv","television","monitor","screen"},
-    "cell phone":   {"cell phone","phone","smartphone","mobile"},
-    "dining table": {"dining table","table","desk"},
-    "potted plant": {"potted plant","plant","flower","pot"},
-    "hot dog":      {"hot dog","hotdog","sausage"},
-    "sports ball":  {"sports ball","ball","football","basketball","soccer ball"},
-    "tennis racket":{"tennis racket","racket"},
-}
-
-def _canonicalize(noun: str) -> str | None:
-    noun = noun.lower().strip()
-    for cat, syns in COCO_SYNONYMS.items():
-        if noun == cat or noun in syns:
-            return cat
-    return None
-
+# -- Metrics (shared implementation in metrics.py) ---------------------------
 
 def compute_chair(results: list[dict], gt_objects: dict, caption_field: str) -> dict:
-    total_mentioned = total_halluc = sentences = halluc_sentences = 0
-    for r in results:
-        coco_id = int(r["image_id"].split("_")[-1])
-        if coco_id not in gt_objects:
-            continue
-        gt_set = gt_objects[coco_id]
-        words  = re.findall(r"\b[a-z]+\b", r[caption_field].lower())
-        mentioned = set()
-        for w in words:
-            cat = _canonicalize(w)
-            if cat:
-                mentioned.add(cat)
-        if not mentioned:
-            continue
-        sentences += 1
-        halluc = mentioned - gt_set
-        total_mentioned += len(mentioned)
-        total_halluc    += len(halluc)
-        if halluc:
-            halluc_sentences += 1
-    return {
-        "CHAIR_i": total_halluc / total_mentioned if total_mentioned else 0,
-        "CHAIR_s": halluc_sentences / sentences   if sentences       else 0,
-        "mentioned":  total_mentioned,
-        "hallucinated": total_halluc,
-    }
+    return M.chair_summary(M.chair(results, gt_objects, caption_field))
 
 
-def _tokenize(text: str) -> list[str]:
-    return re.sub(r"[^a-z0-9\s]", "", text.lower()).split()
-
-def _get_ngrams(tokens, n):
-    ng = defaultdict(int)
-    for i in range(len(tokens) - n + 1):
-        ng[tuple(tokens[i:i+n])] += 1
-    return ng
-
-def _doc_freq(all_tok, n_max=4):
-    df = {n: defaultdict(int) for n in range(1, n_max+1)}
-    for toks in all_tok:
-        for n in range(1, n_max+1):
-            for ng in set(_get_ngrams(toks, n).keys()):
-                df[n][ng] += 1
-    return df
-
-
-def compute_cider(results, gt_captions, caption_field):
-    all_ref_toks = [_tokenize(ref)
-                    for refs in gt_captions.values()
-                    for ref in refs]
-    df = _doc_freq(all_ref_toks)
-    num_docs = len(all_ref_toks)
-    scores = []
-    for r in results:
-        coco_id = int(r["image_id"].split("_")[-1])
-        if coco_id not in gt_captions: continue
-        refs_toks = [_tokenize(ref) for ref in gt_captions[coco_id]]
-        hyp_toks  = _tokenize(r[caption_field])
-        scores.append(_cider_d_score(hyp_toks, refs_toks, df, num_docs, use_length_penalty=False))
-    return float(np.mean(scores)) if scores else 0.0
+def compute_meteor(results, gt_captions, caption_field):
+    """Official METEOR (pycocoevalcap). CIDEr-D is not reported: its length
+    penalty collapses to ~0 for 60-70 token captions vs ~10 token references."""
+    return M.caption_metrics(results, caption_field, gt_captions)["METEOR"]
 
 
 # -- Single ablation run --------------------------------------------------------
@@ -237,8 +157,8 @@ def run_one_config(
 
     chair_before = compute_chair(results, gt_objects, "original_caption")
     chair_after  = compute_chair(results, gt_objects, "corrected_caption")
-    cider_before = compute_cider(results, gt_captions, "original_caption")
-    cider_after  = compute_cider(results, gt_captions, "corrected_caption")
+    meteor_before = compute_meteor(results, gt_captions, "original_caption")
+    meteor_after  = compute_meteor(results, gt_captions, "corrected_caption")
 
     total_hall  = sum(len(r["hallucinated_nouns"]) for r in results)
     total_conf  = sum(len(r["confirmed_nouns"])    for r in results)
@@ -257,9 +177,9 @@ def run_one_config(
         "CHAIR_s_before":        chair_before["CHAIR_s"] * 100,
         "CHAIR_s_after":         chair_after["CHAIR_s"]  * 100,
         "CHAIR_i_reduction":     (chair_before["CHAIR_i"] - chair_after["CHAIR_i"]) * 100,
-        "CIDEr_before":          cider_before,
-        "CIDEr_after":           cider_after,
-        "CIDEr_delta":           cider_after - cider_before,
+        "METEOR_before":          meteor_before,
+        "METEOR_after":           meteor_after,
+        "METEOR_delta":           meteor_after - meteor_before,
         "obj_mentioned_before":  obj_mentioned_before,
         "obj_mentioned_after":   obj_mentioned_after,
         "total_hallucinations":  total_hall,
@@ -272,7 +192,7 @@ def print_ablation_table(rows: list[dict]):
     """Print a compact comparison table."""
     col_w = [10, 10, 14, 14, 14, 12, 12, 10]
     headers = ["Conf", "Detector", "CHAIR_i Bef", "CHAIR_i Aft",
-               "CHAIR_i Δ", "CIDEr Bef", "CIDEr Aft", "Obj Men"]
+               "CHAIR_i Δ", "METEOR Bef", "METEOR Aft", "Obj Men"]
     sep = "+" + "+".join("-"*w for w in col_w) + "+"
     fmt = "|" + "|".join(f"{{:<{w}}}" for w in col_w) + "|"
 
@@ -290,15 +210,15 @@ def print_ablation_table(rows: list[dict]):
             f"{r['CHAIR_i_before']:.1f}%",
             f"{r['CHAIR_i_after']:.1f}%",
             f"v{r['CHAIR_i_reduction']:.1f}pp",
-            f"{r['CIDEr_before']:.4f}",
-            f"{r['CIDEr_after']:.4f}",
+            f"{r['METEOR_before']:.4f}",
+            f"{r['METEOR_after']:.4f}",
             f"{r['obj_mentioned_after']}",
         ))
 
     print(sep)
     print(f"\n  Obj Men = objects mentioned in corrected captions (higher = less info lost)")
     print(f"  CHAIR_i Δ = reduction in hallucination rate (higher = better)")
-    print(f"  CIDEr = caption quality vs human refs, no length penalty (higher = better)")
+    print(f"  METEOR = caption quality vs human refs, official pycocoevalcap (higher = better)")
 
 
 def plot_ablation(rows: list[dict], mode: str):
@@ -327,8 +247,8 @@ def plot_ablation(rows: list[dict], mode: str):
             axes[1].plot(confs, [r["CHAIR_i_reduction"] for r in det_rows],
                          "o-", color=color, linewidth=2, label=det)
 
-            axes[2].plot(confs, [r["CIDEr_after"] for r in det_rows],
-                         "o-", color=color, linewidth=2, label=f"{det} CIDEr")
+            axes[2].plot(confs, [r["METEOR_after"] for r in det_rows],
+                         "o-", color=color, linewidth=2, label=f"{det} METEOR")
             ax2 = axes[2].twinx()
             ax2.plot(confs, [r["obj_mentioned_after"] for r in det_rows],
                      "s--", color=color, linewidth=1.5, alpha=0.5,
@@ -338,7 +258,7 @@ def plot_ablation(rows: list[dict], mode: str):
             axes,
             ["CHAIR_i Before vs After", "Hallucination Reduction vs Threshold",
              "Caption Quality vs Objects Mentioned"],
-            ["CHAIR_i (%)", "CHAIR_i Reduction (pp)", "CIDEr (after)"],
+            ["CHAIR_i (%)", "CHAIR_i Reduction (pp)", "METEOR (after)"],
         ):
             ax.set_facecolor("#F9F9F9")
             ax.set_xlabel("Confidence Threshold")
@@ -393,30 +313,30 @@ def plot_ablation(rows: list[dict], mode: str):
                      fontweight="bold", fontsize=10)
         ax.spines[["top", "right"]].set_visible(False)
 
-        # Panel 3: CIDEr after + obj mentioned per detector
+        # Panel 3: METEOR after + obj mentioned per detector
         ax  = axes[2]
         ax2 = ax.twinx()
         ax.set_facecolor("#F9F9F9")
-        ciders   = [r["CIDEr_after"]          for r in rows]
+        meteors   = [r["METEOR_after"]          for r in rows]
         obj_mens = [r["obj_mentioned_after"]   for r in rows]
-        bars_c = ax.bar(x - w/2, ciders,   w, label="CIDEr (after)",
+        bars_c = ax.bar(x - w/2, meteors,   w, label="METEOR (after)",
                         color="#9B59B6", edgecolor="white")
         bars_o = ax2.bar(x + w/2, obj_mens, w, label="Obj Mentioned",
                          color="#F39C12", edgecolor="white", alpha=0.8)
-        for bar, v in zip(bars_c, ciders):
+        for bar, v in zip(bars_c, meteors):
             ax.text(bar.get_x()+bar.get_width()/2, v+0.01,
                     f"{v:.3f}", ha="center", fontsize=8, fontweight="bold")
         for bar, v in zip(bars_o, obj_mens):
             ax2.text(bar.get_x()+bar.get_width()/2, v+0.3,
                      str(v), ha="center", fontsize=8, fontweight="bold")
         ax.set_xticks(x); ax.set_xticklabels(detectors)
-        ax.set_ylabel("CIDEr (after)", color="#9B59B6")
+        ax.set_ylabel("METEOR (after)", color="#9B59B6")
         ax2.set_ylabel("Objects Mentioned (after)", color="#F39C12")
         ax.set_title("Caption Quality vs Objects Mentioned",
                      fontweight="bold", fontsize=10)
         lines = [plt.Rectangle((0,0),1,1, color="#9B59B6"),
                  plt.Rectangle((0,0),1,1, color="#F39C12", alpha=0.8)]
-        ax.legend(lines, ["CIDEr (after)", "Obj Mentioned"], fontsize=9)
+        ax.legend(lines, ["METEOR (after)", "Obj Mentioned"], fontsize=9)
         ax.spines[["top", "right"]].set_visible(False)
 
         out_name = "ablation_detector_compare.png"
@@ -541,8 +461,8 @@ def main():
 
         chair_before = compute_chair(results, gt_objects, "original_caption")
         chair_after  = compute_chair(results, gt_objects, "corrected_caption")
-        cider_before = compute_cider(results, gt_captions, "original_caption")
-        cider_after  = compute_cider(results, gt_captions, "corrected_caption")
+        meteor_before = compute_meteor(results, gt_captions, "original_caption")
+        meteor_after  = compute_meteor(results, gt_captions, "corrected_caption")
 
         total_hall = sum(len(r["hallucinated_nouns"]) for r in results)
         total_conf = sum(len(r["confirmed_nouns"])    for r in results)
@@ -557,9 +477,9 @@ def main():
             "CHAIR_s_before":       chair_before["CHAIR_s"] * 100,
             "CHAIR_s_after":        chair_after["CHAIR_s"]  * 100,
             "CHAIR_i_reduction":    (chair_before["CHAIR_i"] - chair_after["CHAIR_i"]) * 100,
-            "CIDEr_before":         cider_before,
-            "CIDEr_after":          cider_after,
-            "CIDEr_delta":          cider_after - cider_before,
+            "METEOR_before":         meteor_before,
+            "METEOR_after":          meteor_after,
+            "METEOR_delta":          meteor_after - meteor_before,
             "obj_mentioned_before": chair_before["mentioned"],
             "obj_mentioned_after":  chair_after["mentioned"],
             "total_hallucinations": total_hall,
@@ -568,7 +488,7 @@ def main():
 
         print(f"  CHAIR_i: {row['CHAIR_i_before']:.1f}% -> {row['CHAIR_i_after']:.1f}%"
               f"  (v{row['CHAIR_i_reduction']:.1f} pp)")
-        print(f"  CIDEr  : {row['CIDEr_before']:.4f} -> {row['CIDEr_after']:.4f}")
+        print(f"  METEOR : {row['METEOR_before']:.4f} -> {row['METEOR_after']:.4f}")
         print(f"  Obj mentioned (after): {row['obj_mentioned_after']}")
 
     print_ablation_table(rows)
