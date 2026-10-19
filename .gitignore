@@ -1,7 +1,16 @@
+# Data and model weights
 coco2017/
-outputs/llava
-outputs/instructblip
 *.pt
-__pycache__/
 *.zip
-*.txt
+*.rar
+
+# Python
+__pycache__/
+.pytest_cache/
+
+# Local run artifacts
+outputs/logs/
+outputs/llava/
+outputs/instructblip/
+outputs/hallucinated/
+demo/

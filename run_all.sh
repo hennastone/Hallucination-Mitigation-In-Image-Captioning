@@ -1,333 +1,113 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  run_all.sh  —  DGCV Pipeline: Tüm Hesaplamaları Sıfırdan Çalıştır
+#  run_all.sh — reproduce every number in the README
 #
-#  Çalıştırma:
-#      chmod +x run_all.sh
-#      ./run_all.sh
+#  Usage:
+#      ./run_all.sh                     # captioning + correction (GPU) and all evaluation
+#      SKIP_PIPELINE=1 ./run_all.sh     # re-evaluate the included outputs/results_*.json (CPU only)
+#      RUN_ABLATIONS=1 ./run_all.sh     # also run the threshold / detector ablations (slow, GPU)
 #
-#  Seçimlik ortam değişkenleri (varsayılanları geçersiz kılmak için):
-#      COCO_DIR=/başka/yol  ./run_all.sh
-#      SAMPLES=50           ./run_all.sh   # hızlı test için
+#  Optional overrides:
+#      COCO_DIR=coco2017  OUTPUT_DIR=outputs  SAMPLES=500  SEED=42  PYTHON=python  STRICT=1
+#
+#  README numbers: SAMPLES=500, SEED=42 (same 500 val2017 images for both VLMs).
 # =============================================================================
 
-set -euo pipefail   # hata olunca dur, tanımsız değişkeni yakala
+set -euo pipefail
 
-# ── Yapılandırma ──────────────────────────────────────────────────────────────
 COCO_DIR="${COCO_DIR:-coco2017}"
 OUTPUT_DIR="${OUTPUT_DIR:-outputs}"
-SAMPLES="${SAMPLES:-200}"          # ana deney: 200; hızlı test için 50
-ABLATION_SAMPLES="${ABLATION_SAMPLES:-200}"   # ablation da 200 → Tablo 1/2 karşılaştırılabilir
+SAMPLES="${SAMPLES:-500}"
 SEED="${SEED:-42}"
 PYTHON="${PYTHON:-python}"
-
-# Renk kodları
-RED='\033[0;31m'
-GRN='\033[0;32m'
-YLW='\033[1;33m'
-BLU='\033[0;34m'
-NC='\033[0m'   # renk sıfırla
+SKIP_PIPELINE="${SKIP_PIPELINE:-0}"
+RUN_ABLATIONS="${RUN_ABLATIONS:-0}"
+STRICT="${STRICT:-0}"           # 1 = stop at the first failing step
 
 LOG_DIR="${OUTPUT_DIR}/logs"
 mkdir -p "${LOG_DIR}"
-
-# Zaman damgası
 TS=$(date '+%Y%m%d_%H%M%S')
 MASTER_LOG="${LOG_DIR}/run_all_${TS}.log"
 
-log()  { echo -e "${GRN}[$(date '+%H:%M:%S')]${NC} $*" | tee -a "${MASTER_LOG}"; }
-warn() { echo -e "${YLW}[WARN]${NC} $*" | tee -a "${MASTER_LOG}"; }
-err()  { echo -e "${RED}[ERROR]${NC} $*" | tee -a "${MASTER_LOG}"; }
+log()  { echo "[$(date '+%H:%M:%S')] $*" | tee -a "${MASTER_LOG}"; }
+warn() { echo "[WARN] $*" | tee -a "${MASTER_LOG}"; }
 
-# Her adımı çalıştır; başarısız olursa uyar ama devam et
 run_step() {
-    local step_name="$1"
-    shift
-    local step_log="${LOG_DIR}/${step_name}_${TS}.log"
-
-    log "▶  ${step_name}"
-    log "   Komut: $*"
-
-    if "$@" 2>&1 | tee -a "${step_log}" | tee -a "${MASTER_LOG}"; then
-        log "✓  ${step_name} tamamlandı"
-        echo ""
+    local name="$1"; shift
+    local step_log="${LOG_DIR}/${name}_${TS}.log"
+    log ">> ${name}: $*"
+    if "$@" 2>&1 | tee -a "${step_log}" >> "${MASTER_LOG}"; then
+        log "   done: ${name}"
     else
-        err "✗  ${step_name} BAŞARISIZ (log: ${step_log})"
-        echo ""
-        # --strict modunda hata ile dur; yoksa devam et
-        if [[ "${STRICT:-0}" == "1" ]]; then
-            exit 1
-        fi
+        warn "   FAILED: ${name} (see ${step_log})"
+        if [[ "${STRICT}" == "1" ]]; then exit 1; fi
     fi
 }
 
-# ── Başlık ────────────────────────────────────────────────────────────────────
-echo ""
-echo -e "${BLU}╔══════════════════════════════════════════════════════════════╗${NC}"
-echo -e "${BLU}║            DGCV  —  Tam Pipeline Çalıştırması               ║${NC}"
-echo -e "${BLU}╚══════════════════════════════════════════════════════════════╝${NC}"
-echo ""
-log "COCO_DIR        = ${COCO_DIR}"
-log "OUTPUT_DIR      = ${OUTPUT_DIR}"
-log "SAMPLES         = ${SAMPLES}"
-log "ABLATION_SAMPLES= ${ABLATION_SAMPLES}"
-log "SEED            = ${SEED}"
-log "PYTHON          = ${PYTHON}"
-log "Master log      = ${MASTER_LOG}"
-echo ""
+section() { echo ""; log "==== $* ===="; }
 
-# ── Ön Kontrol: Klasörler ve Ek Bağımlılıklar ───────────────────────────────
-log "Ön kontroller yapılıyor..."
+log "COCO_DIR=${COCO_DIR} OUTPUT_DIR=${OUTPUT_DIR} SAMPLES=${SAMPLES} SEED=${SEED}"
+log "SKIP_PIPELINE=${SKIP_PIPELINE} RUN_ABLATIONS=${RUN_ABLATIONS}"
 
-if [[ ! -d "${COCO_DIR}/val2017" ]]; then
-    warn "COCO görsel dizini bulunamadı: ${COCO_DIR}/val2017"
-    warn "Lütfen COCO_DIR değişkenini doğru konuma ayarlayın."
-fi
 if [[ ! -f "${COCO_DIR}/annotations/instances_val2017.json" ]]; then
-    warn "instances_val2017.json bulunamadı — GT metrikleri çalışmayabilir."
+    warn "${COCO_DIR}/annotations/instances_val2017.json not found — CHAIR needs it."
 fi
-if [[ ! -f "${COCO_DIR}/annotations/captions_val2017.json" ]]; then
-    warn "captions_val2017.json bulunamadı — CIDEr/METEOR çalışmayabilir."
+if [[ "${SKIP_PIPELINE}" != "1" && ! -d "${COCO_DIR}/val2017" ]]; then
+    warn "${COCO_DIR}/val2017 not found — the captioning step needs the images."
 fi
 
-mkdir -p "${OUTPUT_DIR}"
+MODELS=(llava instructblip)
 
-echo ""
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo -e "${YLW}  BÖLÜM 1  —  Ana Pipeline (LLaVA + YOLO, 200 görsel)        ${NC}"
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo ""
+# -- 1. Caption + verify + correct (GPU) ------------------------------------------
+if [[ "${SKIP_PIPELINE}" != "1" ]]; then
+    section "1. DGCV pipeline (${SAMPLES} images)"
+    for m in "${MODELS[@]}"; do
+        run_step "1_pipeline_${m}" \
+            ${PYTHON} pipeline.py --model "${m}" --detector yolo \
+                --samples "${SAMPLES}" --seed "${SEED}" \
+                --coco-dir "${COCO_DIR}" --output-dir "${OUTPUT_DIR}" \
+                --results-name "results_${m}_yolo.json" --no-figures
+    done
+else
+    section "1. DGCV pipeline skipped — using existing ${OUTPUT_DIR}/results_*_yolo.json"
+fi
 
-# ── Adım 1a: LLaVA + YOLO (ana sonuç) ────────────────────────────────────────
-run_step "1a_pipeline_llava_yolo" \
-    ${PYTHON} pipeline.py \
-        --model llava \
-        --detector yolo \
-        --samples "${SAMPLES}" \
-        --seed "${SEED}" \
-        --coco-dir "${COCO_DIR}" \
-        --output-dir "${OUTPUT_DIR}" \
-        --results-name "results_llava_yolo.json" \
-        --no-figures
+# -- 2. Main results vs COCO ground truth ---------------------------------------------
+section "2. Ground-truth evaluation (CHAIR, BLEU-4, METEOR, flag precision/recall)"
+for m in "${MODELS[@]}"; do
+    run_step "2_evaluate_${m}" \
+        ${PYTHON} evaluate_with_gt.py --results "${OUTPUT_DIR}/results_${m}_yolo.json" \
+            --coco-dir "${COCO_DIR}" --output-dir "${OUTPUT_DIR}" \
+            --report-name "gt_report_${m}.json" --figure-name "gt_validation_${m}.png"
+done
 
-# ── Adım 1b: InstructBLIP + YOLO (ana sonuç) ─────────────────────────────────
-run_step "1b_pipeline_instructblip_yolo" \
-    ${PYTHON} pipeline.py \
-        --model instructblip \
-        --detector yolo \
-        --samples "${SAMPLES}" \
-        --seed "${SEED}" \
-        --coco-dir "${COCO_DIR}" \
-        --output-dir "${OUTPUT_DIR}" \
-        --results-name "results_instructblip_yolo.json" \
-        --no-figures
-
-echo ""
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo -e "${YLW}  BÖLÜM 2  —  GT Değerlendirmesi (Tablo 1 sayıları)           ${NC}"
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo ""
-
-# ── Adım 2a: LLaVA GT değerlendirmesi ────────────────────────────────────────
-#   --cider-length-penalty geçilmiyor → penalty kapalı (ablation ile tutarlı)
-run_step "2a_evaluate_llava" \
-    ${PYTHON} evaluate_with_gt.py \
-        --results "${OUTPUT_DIR}/results_llava_yolo.json" \
-        --coco-dir "${COCO_DIR}" \
-        --output-dir "${OUTPUT_DIR}" \
-        --report-name "gt_report_llava.json" \
-        --figure-name "gt_validation_llava.png"
-
-# ── Adım 2b: InstructBLIP GT değerlendirmesi ─────────────────────────────────
-run_step "2b_evaluate_instructblip" \
-    ${PYTHON} evaluate_with_gt.py \
-        --results "${OUTPUT_DIR}/results_instructblip_yolo.json" \
-        --coco-dir "${COCO_DIR}" \
-        --output-dir "${OUTPUT_DIR}" \
-        --report-name "gt_report_instructblip.json" \
-        --figure-name "gt_validation_instructblip.png"
-
-echo ""
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo -e "${YLW}  BÖLÜM 3  —  Ablation Çalışmaları (Tablo 2 ve Tablo 3)      ${NC}"
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo ""
-
-# ── Adım 3a: Threshold ablation — LLaVA + YOLO ───────────────────────────────
-#   conf 0.10 → 0.50 arasında sweep, aynı 200 görsel (tutarlılık için)
-run_step "3a_ablation_threshold_llava" \
-    ${PYTHON} ablation.py \
-        --mode threshold \
-        --model llava \
-        --detector yolo \
-        --samples "${ABLATION_SAMPLES}" \
-        --coco-dir "${COCO_DIR}" \
-        --output-dir "${OUTPUT_DIR}"
-
-# ── Adım 3b: Detector karşılaştırması — LLaVA, conf=0.20 ─────────────────────
-run_step "3b_ablation_detector_compare_llava" \
-    ${PYTHON} ablation.py \
-        --mode detector_compare \
-        --model llava \
-        --conf 0.20 \
-        --samples "${ABLATION_SAMPLES}" \
-        --coco-dir "${COCO_DIR}" \
-        --output-dir "${OUTPUT_DIR}"
-
-echo ""
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo -e "${YLW}  BÖLÜM 4  —  Pipeline Diagnostics (Tablo 4)                  ${NC}"
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo ""
-
-# ── Adım 4a: LLaVA diagnostics ───────────────────────────────────────────────
-run_step "4a_diagnostics_llava" \
-    ${PYTHON} pipeline_diagnostics.py \
-        --results "${OUTPUT_DIR}/results_llava_yolo.json" \
-        --output-dir "${OUTPUT_DIR}"
-
-# ── Adım 4b: InstructBLIP diagnostics ────────────────────────────────────────
-run_step "4b_diagnostics_instructblip" \
-    ${PYTHON} pipeline_diagnostics.py \
-        --results "${OUTPUT_DIR}/results_instructblip_yolo.json" \
-        --output-dir "${OUTPUT_DIR}"
-
-echo ""
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo -e "${YLW}  BÖLÜM 5  —  Model Karşılaştırması (LLaVA vs InstructBLIP)  ${NC}"
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo ""
-
-run_step "5_compare_models" \
+section "3. Model comparison"
+run_step "3_compare_models" \
     ${PYTHON} compare_models.py \
         --results-a "${OUTPUT_DIR}/results_llava_yolo.json" \
         --results-b "${OUTPUT_DIR}/results_instructblip_yolo.json" \
-        --label-a "LLaVA-1.5-7B" \
-        --label-b "InstructBLIP-7B" \
-        --coco-dir "${COCO_DIR}" \
-        --output-dir "${OUTPUT_DIR}"
+        --label-a "LLaVA-1.5-7B" --label-b "InstructBLIP-7B" \
+        --coco-dir "${COCO_DIR}" --output-dir "${OUTPUT_DIR}"
 
-echo ""
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo -e "${YLW}  BÖLÜM 6  —  Seed Güvenilirliği (Tablo 7.4)                 ${NC}"
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo ""
-
-# ── Adım 6a: LLaVA seed robustness ───────────────────────────────────────────
-#   6 seed × 100 görsel alt-örneklem
-run_step "6a_seed_robustness_llava" \
-    ${PYTHON} analyze_seed_robustness.py \
-        --results "${OUTPUT_DIR}/results_llava_yolo.json" \
-        --coco-dir "${COCO_DIR}" \
-        --seeds 42 123 7 999 2024 314 \
-        --subsample 100 \
-        --output-dir "${OUTPUT_DIR}"
-
-# ── Adım 6b: InstructBLIP seed robustness ────────────────────────────────────
-run_step "6b_seed_robustness_instructblip" \
-    ${PYTHON} analyze_seed_robustness.py \
-        --results "${OUTPUT_DIR}/results_instructblip_yolo.json" \
-        --coco-dir "${COCO_DIR}" \
-        --seeds 42 123 7 999 2024 314 \
-        --subsample 100 \
-        --output-dir "${OUTPUT_DIR}"
-
-echo ""
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo -e "${YLW}  BÖLÜM 7  —  Caption Kalite ve Hata Analizi                  ${NC}"
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo ""
-
-# ── Adım 7a: Caption linguistic quality — LLaVA ──────────────────────────────
-run_step "7a_caption_quality_llava" \
-    ${PYTHON} analyze_caption_quality.py \
-        --results "${OUTPUT_DIR}/results_llava_yolo.json" \
-        --output-dir "${OUTPUT_DIR}"
-
-# ── Adım 7b: Caption linguistic quality — InstructBLIP ───────────────────────
-run_step "7b_caption_quality_instructblip" \
-    ${PYTHON} analyze_caption_quality.py \
-        --results "${OUTPUT_DIR}/results_instructblip_yolo.json" \
-        --output-dir "${OUTPUT_DIR}"
-
-# ── Adım 7c: Failure analysis — LLaVA ───────────────────────────────────────
-run_step "7c_failure_analysis_llava" \
-    ${PYTHON} failure_analysis.py \
-        --results "${OUTPUT_DIR}/results_llava_yolo.json" \
-        --coco-dir "${COCO_DIR}" \
-        --output-dir "${OUTPUT_DIR}"
-
-# ── Adım 7d: Failure analysis — InstructBLIP ─────────────────────────────────
-run_step "7d_failure_analysis_instructblip" \
-    ${PYTHON} failure_analysis.py \
-        --results "${OUTPUT_DIR}/results_instructblip_yolo.json" \
-        --coco-dir "${COCO_DIR}" \
-        --output-dir "${OUTPUT_DIR}"
-
-echo ""
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo -e "${YLW}  BÖLÜM 8  —  Latency Analizi                                 ${NC}"
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo ""
-
-# ── Adım 8a: Latency — LLaVA ────────────────────────────────────────────────
-run_step "8a_latency_llava" \
-    ${PYTHON} latency_distribution.py \
-        --results "${OUTPUT_DIR}/results_llava_yolo.json" \
-        --output-dir "${OUTPUT_DIR}"
-
-# ── Adım 8b: Latency — InstructBLIP ─────────────────────────────────────────
-run_step "8b_latency_instructblip" \
-    ${PYTHON} latency_distribution.py \
-        --results "${OUTPUT_DIR}/results_instructblip_yolo.json" \
-        --output-dir "${OUTPUT_DIR}"
-
-echo ""
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo -e "${YLW}  BÖLÜM 9  —  Sample Dağılım Analizi                          ${NC}"
-echo -e "${YLW}══════════════════════════════════════════════════════════════${NC}"
-echo ""
-
-# ── Adım 9a: Sample distribution — LLaVA ────────────────────────────────────
-run_step "9a_sample_distribution_llava" \
-    ${PYTHON} analyze_sample_distribution.py \
-        --results "${OUTPUT_DIR}/results_llava_yolo.json" \
-        --coco-dir "${COCO_DIR}" \
-        --output-dir "${OUTPUT_DIR}"
-
-# ── Adım 9b: Sample distribution — InstructBLIP ─────────────────────────────
-run_step "9b_sample_distribution_instructblip" \
-    ${PYTHON} analyze_sample_distribution.py \
-        --results "${OUTPUT_DIR}/results_instructblip_yolo.json" \
-        --coco-dir "${COCO_DIR}" \
-        --output-dir "${OUTPUT_DIR}"
-
-# ── Final Özet ────────────────────────────────────────────────────────────────
-echo ""
-echo -e "${BLU}╔══════════════════════════════════════════════════════════════╗${NC}"
-echo -e "${BLU}║                    TÜM ADIMLAR TAMAMLANDI                   ║${NC}"
-echo -e "${BLU}╚══════════════════════════════════════════════════════════════╝${NC}"
-echo ""
-log "Çıktılar: ${OUTPUT_DIR}/"
-log "Loglar  : ${LOG_DIR}/"
-echo ""
-
-# Üretilen JSON dosyalarını listele
-echo -e "${GRN}── Üretilen JSON Raporlar:${NC}"
-find "${OUTPUT_DIR}" -maxdepth 1 -name "*.json" -newer "${LOG_DIR}" \
-     2>/dev/null | sort | while read -r f; do
-    size=$(du -h "$f" 2>/dev/null | cut -f1)
-    echo "   ${size}  $f"
+# -- 4. Supporting analyses ----------------------------------------------------------
+section "4. Diagnostics, stability, failure and latency analyses"
+for m in "${MODELS[@]}"; do
+    R="${OUTPUT_DIR}/results_${m}_yolo.json"
+    run_step "4_diagnostics_${m}"      ${PYTHON} pipeline_diagnostics.py      --results "${R}" --output-dir "${OUTPUT_DIR}"
+    run_step "4_subsample_${m}"        ${PYTHON} analyze_seed_robustness.py   --results "${R}" --coco-dir "${COCO_DIR}" \
+                                                                               --seeds 42 123 7 999 2024 314 --subsample 100 \
+                                                                               --output-dir "${OUTPUT_DIR}"
+    run_step "4_caption_quality_${m}"  ${PYTHON} analyze_caption_quality.py   --results "${R}" --output-dir "${OUTPUT_DIR}"
+    run_step "4_failures_${m}"         ${PYTHON} failure_analysis.py          --results "${R}" --coco-dir "${COCO_DIR}" --output-dir "${OUTPUT_DIR}"
+    run_step "4_latency_${m}"          ${PYTHON} latency_distribution.py      --results "${R}" --output-dir "${OUTPUT_DIR}"
+    run_step "4_sample_dist_${m}"      ${PYTHON} analyze_sample_distribution.py --results "${R}" --coco-dir "${COCO_DIR}" --output-dir "${OUTPUT_DIR}"
 done
-echo ""
 
-# Üretilen PNG dosyalarını listele
-echo -e "${GRN}── Üretilen Grafikler:${NC}"
-find "${OUTPUT_DIR}" -maxdepth 1 -name "*.png" \
-     2>/dev/null | sort | while read -r f; do
-    echo "   $f"
-done
-echo ""
+# -- 5. Ablations (optional, GPU) -------------------------------------------------------
+if [[ "${RUN_ABLATIONS}" == "1" ]]; then
+    section "5. Ablations (threshold sweep, detector comparison)"
+    run_step "5_ablations" env COCO_DIR="${COCO_DIR}" OUTPUT_DIR="${OUTPUT_DIR}" \
+        SAMPLES="${SAMPLES}" PYTHON="${PYTHON}" bash run_ablations.sh
+fi
 
-log "Master log: ${MASTER_LOG}"
-echo ""
+section "Finished — outputs in ${OUTPUT_DIR}/, master log ${MASTER_LOG}"

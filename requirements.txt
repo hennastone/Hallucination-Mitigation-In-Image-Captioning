@@ -1,0 +1,27 @@
+# Core
+torch>=2.2.0
+torchvision>=0.17.0
+
+# Vision-language models (Hugging Face, 4-bit loading)
+transformers>=4.40.0
+accelerate>=0.29.0
+bitsandbytes>=0.43.0
+sentencepiece
+
+# Object detection (YOLOv10; RT-DETR comes from transformers)
+ultralytics>=8.2.0
+
+# Noun extraction and WordNet matching
+spacy>=3.7.0          # then: python -m spacy download en_core_web_sm
+nltk>=3.8
+
+# Evaluation (BLEU-4 / METEOR need Java 8+ on PATH)
+pycocoevalcap>=1.2
+
+# Images and plots
+Pillow>=10.0.0
+matplotlib>=3.8.0
+numpy>=1.26.0
+
+# Tests
+pytest>=7.0
