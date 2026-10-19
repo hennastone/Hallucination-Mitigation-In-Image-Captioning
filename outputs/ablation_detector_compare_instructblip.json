@@ -1,0 +1,50 @@
+[
+  {
+    "conf": 0.2,
+    "detector": "yolo",
+    "hall_rate_detectable": 26.12035851472471,
+    "CHAIR_i_before": 23.661485319516405,
+    "CHAIR_i_after": 7.079646017699115,
+    "CHAIR_s_before": 30.706521739130434,
+    "CHAIR_s_after": 9.146341463414634,
+    "CHAIR_i_reduction": 16.58183930181729,
+    "CIDEr_before": 1.9433637019562011,
+    "CIDEr_after": 1.909680973237514,
+    "CIDEr_delta": -0.03368272871868716,
+    "obj_mentioned_before": 579,
+    "obj_mentioned_after": 452,
+    "total_hallucinations": 408
+  },
+  {
+    "conf": 0.2,
+    "detector": "rtdetr",
+    "hall_rate_detectable": 23.81562099871959,
+    "CHAIR_i_before": 23.661485319516405,
+    "CHAIR_i_after": 7.673267326732673,
+    "CHAIR_s_before": 30.706521739130434,
+    "CHAIR_s_after": 9.602649006622517,
+    "CHAIR_i_reduction": 15.988217992783731,
+    "CIDEr_before": 1.9433637019562011,
+    "CIDEr_after": 1.8722220467692894,
+    "CIDEr_delta": -0.07114165518691173,
+    "obj_mentioned_before": 579,
+    "obj_mentioned_after": 404,
+    "total_hallucinations": 372
+  },
+  {
+    "conf": 0.2,
+    "detector": "ensemble",
+    "hall_rate_detectable": 18.82202304737516,
+    "CHAIR_i_before": 23.661485319516405,
+    "CHAIR_i_after": 7.991360691144708,
+    "CHAIR_s_before": 30.706521739130434,
+    "CHAIR_s_after": 10.365853658536585,
+    "CHAIR_i_reduction": 15.670124628371699,
+    "CIDEr_before": 1.9433637019562011,
+    "CIDEr_after": 1.9062394912048568,
+    "CIDEr_delta": -0.03712421075134431,
+    "obj_mentioned_before": 579,
+    "obj_mentioned_after": 463,
+    "total_hallucinations": 294
+  }
+]

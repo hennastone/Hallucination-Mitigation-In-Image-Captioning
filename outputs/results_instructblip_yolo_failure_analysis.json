@@ -1,43 +1,110 @@
 {
-  "total_fp": 33,
-  "total_fn": 23,
-  "n_unique_fp_images": 31,
-  "n_unique_fn_images": 21,
+  "total_fp": 82,
+  "total_fn": 56,
+  "n_unique_fp_images": 71,
+  "n_unique_fn_images": 47,
   "fp_categories": {
+    "elephant": 1,
     "truck": 5,
+    "umbrella": 1,
     "dining table": 11,
     "sports ball": 2,
+    "cup": 2,
+    "dog": 3,
+    "clock": 2,
+    "spoon": 2,
+    "bowl": 3,
+    "fork": 2,
     "person": 5,
+    "sink": 4,
+    "backpack": 2,
     "car": 3,
+    "snowboard": 1,
+    "chair": 4,
     "cell phone": 2,
+    "book": 1,
+    "sandwich": 2,
     "motorcycle": 1,
     "tennis racket": 2,
     "boat": 1,
-    "bicycle": 1
+    "toilet": 1,
+    "wine glass": 1,
+    "bed": 2,
+    "cat": 1,
+    "tie": 1,
+    "bicycle": 1,
+    "bench": 2,
+    "pizza": 1,
+    "kite": 1,
+    "baseball bat": 1,
+    "suitcase": 1,
+    "vase": 1,
+    "bottle": 1,
+    "banana": 1,
+    "surfboard": 2,
+    "orange": 1,
+    "remote": 1
   },
   "fn_categories": {
     "couch": 2,
     "potted plant": 2,
+    "bottle": 5,
     "truck": 3,
     "dining table": 5,
+    "cup": 4,
+    "bear": 7,
+    "tie": 1,
     "car": 6,
+    "dog": 3,
+    "sandwich": 1,
+    "bowl": 2,
+    "bird": 1,
     "person": 2,
     "cell phone": 1,
     "bicycle": 1,
-    "boat": 1
+    "boat": 1,
+    "cow": 1,
+    "bench": 2,
+    "spoon": 1,
+    "donut": 1,
+    "chair": 3,
+    "book": 1
   },
   "fn_by_match_type": {
-    "exact": 9,
+    "exact": 32,
     "synonym": 7,
-    "multiword": 7
+    "multiword": 17
   },
   "repeat_offenders": {
-    "coco_000000382030": 2,
-    "coco_000000421455": 2,
+    "coco_000000301061": 2,
+    "coco_000000382030": 3,
+    "coco_000000484978": 2,
+    "coco_000000139260": 2,
+    "coco_000000189752": 2,
+    "coco_000000223747": 2,
+    "coco_000000210032": 2,
+    "coco_000000421455": 3,
+    "coco_000000530836": 2,
+    "coco_000000334483": 2,
+    "coco_000000253433": 2,
+    "coco_000000460929": 2,
+    "coco_000000289702": 2,
+    "coco_000000127987": 2,
     "coco_000000509008": 2,
-    "coco_000000285047": 2
+    "coco_000000285047": 2,
+    "coco_000000409424": 2,
+    "coco_000000575081": 2
   },
   "fp_examples": [
+    {
+      "image_id": "coco_000000301061",
+      "noun": "elephant",
+      "category": "elephant",
+      "yolo_saw": [
+        "person"
+      ],
+      "caption": "In the image, a man is standing next to a truck, which is open and has a large elephant inside. The elephant is reaching"
+    },
     {
       "image_id": "coco_000000301061",
       "noun": "truck",
@@ -46,6 +113,16 @@
         "person"
       ],
       "caption": "In the image, a man is standing next to a truck, which is open and has a large elephant inside. The elephant is reaching"
+    },
+    {
+      "image_id": "coco_000000382030",
+      "noun": "umbrella",
+      "category": "umbrella",
+      "yolo_saw": [
+        "book",
+        "person"
+      ],
+      "caption": "The image features a table with a variety of objects, including a pair of black shoes, a pink umbrella, a green ball, an"
     },
     {
       "image_id": "coco_000000382030",
@@ -68,6 +145,33 @@
       "caption": "The image features a table with a variety of objects, including a pair of black shoes, a pink umbrella, a green ball, an"
     },
     {
+      "image_id": "coco_000000029596",
+      "noun": "cup",
+      "category": "cup",
+      "yolo_saw": [
+        "book",
+        "bowl",
+        "couch",
+        "vase",
+        "chair",
+        "tv",
+        "potted plant",
+        "dining table"
+      ],
+      "caption": "In the image, a living room is decorated with a red couch, a dining table, and a television. The room is well-lit, with "
+    },
+    {
+      "image_id": "coco_000000555005",
+      "noun": "dog",
+      "category": "dog",
+      "yolo_saw": [
+        "bed",
+        "book",
+        "person"
+      ],
+      "caption": "In the image, a dog is lying on a bed, which is covered with a plaid blanket. The dog is positioned in the center of the"
+    },
+    {
       "image_id": "coco_000000100274",
       "noun": "truck",
       "category": "truck",
@@ -76,6 +180,56 @@
         "train"
       ],
       "caption": "The image features a train yard with several trains parked on the tracks, surrounded by various vehicles, including truc"
+    },
+    {
+      "image_id": "coco_000000183049",
+      "noun": "clock",
+      "category": "clock",
+      "yolo_saw": [
+        "book"
+      ],
+      "caption": "In the image, a bookshelf is filled with various books of different colors, arranged neatly on the shelves. The shelves "
+    },
+    {
+      "image_id": "coco_000000484978",
+      "noun": "spoon",
+      "category": "spoon",
+      "yolo_saw": [
+        "fork",
+        "knife",
+        "dining table",
+        "bottle",
+        "person",
+        "cup"
+      ],
+      "caption": "In the black and white image, a woman is sitting at a dining table, holding a spoon and eating a piece of food. She is s"
+    },
+    {
+      "image_id": "coco_000000484978",
+      "noun": "bowl",
+      "category": "bowl",
+      "yolo_saw": [
+        "fork",
+        "knife",
+        "dining table",
+        "bottle",
+        "person",
+        "cup"
+      ],
+      "caption": "In the black and white image, a woman is sitting at a dining table, holding a spoon and eating a piece of food. She is s"
+    },
+    {
+      "image_id": "coco_000000007818",
+      "noun": "fork",
+      "category": "fork",
+      "yolo_saw": [
+        "wine glass",
+        "vase",
+        "chair",
+        "knife",
+        "dining table"
+      ],
+      "caption": "In the image, a dining table is set with a white tablecloth and a vase filled with white flowers. The vase is placed in "
     },
     {
       "image_id": "coco_000000425925",
@@ -98,6 +252,34 @@
         "bowl"
       ],
       "caption": "The image features a plate with a sandwich and french fries, both of which are nicely arranged on the plate. The sandwic"
+    },
+    {
+      "image_id": "coco_000000221708",
+      "noun": "sink",
+      "category": "sink",
+      "yolo_saw": [
+        "chair",
+        "dining table",
+        "refrigerator"
+      ],
+      "caption": "The image features a kitchen and dining area, both of which are decorated in a rustic, wooden style. The kitchen is equi"
+    },
+    {
+      "image_id": "coco_000000541291",
+      "noun": "sink",
+      "category": "sink",
+      "yolo_saw": [],
+      "caption": "The image is a black and white photograph of a bathroom with a sink and a window. The sink is located on the wall, and t"
+    },
+    {
+      "image_id": "coco_000000411530",
+      "noun": "backpack",
+      "category": "backpack",
+      "yolo_saw": [
+        "snowboard",
+        "person"
+      ],
+      "caption": "The scene depicts a large group of people gathered at a ski resort, with skiers and snowboarders of various ages and ski"
     },
     {
       "image_id": "coco_000000033759",
@@ -133,114 +315,6 @@
         "cup"
       ],
       "caption": "In the image, there is a picnic table set up with various objects, including a blender, a cooler, and a cup. The picnic "
-    },
-    {
-      "image_id": "coco_000000157601",
-      "noun": "table",
-      "category": "dining table",
-      "yolo_saw": [
-        "hot dog",
-        "sandwich",
-        "person",
-        "cup"
-      ],
-      "caption": "In the image, a woman is eating a sandwich while sitting at a table. She is surrounded by various cups, including a brow"
-    },
-    {
-      "image_id": "coco_000000302882",
-      "noun": "phone",
-      "category": "cell phone",
-      "yolo_saw": [
-        "person"
-      ],
-      "caption": "In the image, a man is taking a selfie with a cell phone, which is positioned in his hand. The man is shirtless, and the"
-    },
-    {
-      "image_id": "coco_000000135410",
-      "noun": "motorcycle",
-      "category": "motorcycle",
-      "yolo_saw": [
-        "car",
-        "person",
-        "parking meter"
-      ],
-      "caption": "In the scene, there is a parking meter on the sidewalk, which is positioned near a ladder. The ladder is leaning against"
-    },
-    {
-      "image_id": "coco_000000182923",
-      "noun": "racket",
-      "category": "tennis racket",
-      "yolo_saw": [
-        "tie",
-        "person"
-      ],
-      "caption": "In the scene, a woman is playing tennis on a grass court, wearing a white dress. She is in the middle of hitting a tenni"
-    },
-    {
-      "image_id": "coco_000000377882",
-      "noun": "boat",
-      "category": "boat",
-      "yolo_saw": [],
-      "caption": "The image features a fenced-in area with several boats docked along the shore. The boats are of various colors, includin"
-    },
-    {
-      "image_id": "coco_000000139260",
-      "noun": "table",
-      "category": "dining table",
-      "yolo_saw": [
-        "banana"
-      ],
-      "caption": "The image features a dessert in a clear plastic container, which is a banana split with whipped cream and cherries. The "
-    },
-    {
-      "image_id": "coco_000000545007",
-      "noun": "woman",
-      "category": "person",
-      "yolo_saw": [
-        "clock"
-      ],
-      "caption": "The scene features a large black clock tower with a statue of a woman holding a lantern on top of it. The clock tower is"
-    },
-    {
-      "image_id": "coco_000000513688",
-      "noun": "desk",
-      "category": "dining table",
-      "yolo_saw": [
-        "mouse",
-        "laptop",
-        "keyboard",
-        "chair"
-      ],
-      "caption": "The image features a wooden chair with a laptop computer placed on top of it, along with a mouse and a pen. The laptop i"
-    },
-    {
-      "image_id": "coco_000000329542",
-      "noun": "person",
-      "category": "person",
-      "yolo_saw": [
-        "cake"
-      ],
-      "caption": "In the image, a person is shown placing a cupcake on a black surface, which is likely a counter or table. The cupcake is"
-    },
-    {
-      "image_id": "coco_000000571857",
-      "noun": "bike",
-      "category": "bicycle",
-      "yolo_saw": [
-        "bottle",
-        "person",
-        "airplane"
-      ],
-      "caption": "The scene depicts a group of people gathered around a small airplane, which is parked on a sandy beach. The airplane is "
-    },
-    {
-      "image_id": "coco_000000463802",
-      "noun": "racket",
-      "category": "tennis racket",
-      "yolo_saw": [
-        "person"
-      ],
-      "caption": "In the image, a stuffed teddy bear is sitting next to a tennis player on a TV screen. The tennis player is holding a ten"
     }
   ],
   "fn_examples": [
@@ -270,6 +344,33 @@
       "caption": "In the image, a plate with a stack of pancakes is placed on a dining table. The pancakes are brown in color, and the pla"
     },
     {
+      "image_id": "coco_000000484978",
+      "noun": "bottle",
+      "category": "bottle",
+      "match_type": "exact",
+      "yolo_saw": [
+        "fork",
+        "knife",
+        "dining table",
+        "bottle",
+        "person",
+        "cup"
+      ],
+      "caption": "In the black and white image, a woman is sitting at a dining table, holding a spoon and eating a piece of food. She is s"
+    },
+    {
+      "image_id": "coco_000000054654",
+      "noun": "bottle",
+      "category": "bottle",
+      "match_type": "exact",
+      "yolo_saw": [
+        "bottle",
+        "person",
+        "oven"
+      ],
+      "caption": "In the scene, a woman is standing in a kitchen, holding a pot of food on a stove. She is wearing a blue sweater and is s"
+    },
+    {
       "image_id": "coco_000000425925",
       "noun": "truck",
       "category": "truck",
@@ -296,6 +397,55 @@
       "caption": "In the scene, a group of people are gathered around a table, enjoying a birthday celebration. The table is set with a bl"
     },
     {
+      "image_id": "coco_000000334483",
+      "noun": "cup",
+      "category": "cup",
+      "match_type": "exact",
+      "yolo_saw": [
+        "fork",
+        "cake",
+        "dining table",
+        "person",
+        "cup"
+      ],
+      "caption": "In the scene, a group of people are gathered around a table, enjoying a birthday celebration. The table is set with a bl"
+    },
+    {
+      "image_id": "coco_000000000776",
+      "noun": "bear",
+      "category": "bear",
+      "match_type": "multiword",
+      "yolo_saw": [
+        "couch",
+        "teddy bear"
+      ],
+      "caption": "In the image, there are three brown teddy bears, each with a different size and shape, sitting together on a bed. The la"
+    },
+    {
+      "image_id": "coco_000000253433",
+      "noun": "tie",
+      "category": "tie",
+      "match_type": "exact",
+      "yolo_saw": [
+        "bed",
+        "tie",
+        "teddy bear"
+      ],
+      "caption": "In the image, a teddy bear is dressed up in a leather outfit, complete with a bow tie and chains. The bear is sitting on"
+    },
+    {
+      "image_id": "coco_000000253433",
+      "noun": "bear",
+      "category": "bear",
+      "match_type": "multiword",
+      "yolo_saw": [
+        "bed",
+        "tie",
+        "teddy bear"
+      ],
+      "caption": "In the image, a teddy bear is dressed up in a leather outfit, complete with a bow tie and chains. The bear is sitting on"
+    },
+    {
       "image_id": "coco_000000460929",
       "noun": "car",
       "category": "car",
@@ -307,6 +457,80 @@
         "car"
       ],
       "caption": "The image features a hot dog and a bottle of Bubble Up soda, both placed on a piece of aluminum foil. The hot dog is sit"
+    },
+    {
+      "image_id": "coco_000000460929",
+      "noun": "dog",
+      "category": "dog",
+      "match_type": "multiword",
+      "yolo_saw": [
+        "hot dog",
+        "dining table",
+        "bottle",
+        "car"
+      ],
+      "caption": "The image features a hot dog and a bottle of Bubble Up soda, both placed on a piece of aluminum foil. The hot dog is sit"
+    },
+    {
+      "image_id": "coco_000000370900",
+      "noun": "bear",
+      "category": "bear",
+      "match_type": "multiword",
+      "yolo_saw": [
+        "teddy bear"
+      ],
+      "caption": "In the image, there are four white teddy bears wearing crowns, which are placed on a table. The teddy bears are arranged"
+    },
+    {
+      "image_id": "coco_000000530146",
+      "noun": "sandwich",
+      "category": "sandwich",
+      "match_type": "exact",
+      "yolo_saw": [
+        "fork",
+        "sandwich",
+        "bowl",
+        "knife",
+        "dining table",
+        "bottle",
+        "cup"
+      ],
+      "caption": "The image features a white plate with a sandwich and a side of french fries, accompanied by a fork and a knife. The sand"
+    },
+    {
+      "image_id": "coco_000000289702",
+      "noun": "bowl",
+      "category": "bowl",
+      "match_type": "exact",
+      "yolo_saw": [
+        "dog",
+        "bottle",
+        "bowl"
+      ],
+      "caption": "In the image, a black dog is sitting in front of a mirror, looking at its reflection. The dog is wearing a collar and ap"
+    },
+    {
+      "image_id": "coco_000000289702",
+      "noun": "bottle",
+      "category": "bottle",
+      "match_type": "exact",
+      "yolo_saw": [
+        "dog",
+        "bottle",
+        "bowl"
+      ],
+      "caption": "In the image, a black dog is sitting in front of a mirror, looking at its reflection. The dog is wearing a collar and ap"
+    },
+    {
+      "image_id": "coco_000000270402",
+      "noun": "bird",
+      "category": "bird",
+      "match_type": "exact",
+      "yolo_saw": [
+        "elephant",
+        "bird"
+      ],
+      "caption": "In the image, there are two elephants standing in a dirt area surrounded by a fence. The elephants are gray in color, an"
     },
     {
       "image_id": "coco_000000249219",
@@ -346,164 +570,6 @@
         "cup"
       ],
       "caption": "The image features a plate of food, consisting of a sandwich and a salad, placed on a table. The sandwich is on a black "
-    },
-    {
-      "image_id": "coco_000000435003",
-      "noun": "phone",
-      "category": "cell phone",
-      "match_type": "multiword",
-      "yolo_saw": [
-        "mouse",
-        "cell phone",
-        "chair",
-        "laptop",
-        "keyboard",
-        "tv"
-      ],
-      "caption": "The image features a desk with a computer monitor, a laptop, and a mouse. The monitor is positioned on the left side of "
-    },
-    {
-      "image_id": "coco_000000145620",
-      "noun": "bike",
-      "category": "bicycle",
-      "match_type": "synonym",
-      "yolo_saw": [
-        "motorcycle",
-        "person"
-      ],
-      "caption": "In the image, a man is riding a dirt bike on a dirt path, surrounded by a field. The dirt bike is black, and the man wea"
-    },
-    {
-      "image_id": "coco_000000362682",
-      "noun": "vehicle",
-      "category": "car",
-      "match_type": "synonym",
-      "yolo_saw": [
-        "truck",
-        "bus",
-        "person"
-      ],
-      "caption": "In the scene, a blue and white bus is driving down a city street, with a teddy bear painted on its side. The bus is surr"
-    },
-    {
-      "image_id": "coco_000000567011",
-      "noun": "boat",
-      "category": "boat",
-      "match_type": "exact",
-      "yolo_saw": [
-        "surfboard",
-        "boat",
-        "person"
-      ],
-      "caption": "In the scene, a man is surfing on a wave, riding a surfboard in the ocean. He is wearing a black wetsuit, which is typic"
-    },
-    {
-      "image_id": "coco_000000260470",
-      "noun": "table",
-      "category": "dining table",
-      "match_type": "multiword",
-      "yolo_saw": [
-        "dining table",
-        "car",
-        "person",
-        "cake"
-      ],
-      "caption": "The image features a bakery display, showcasing a variety of cakes and pastries. The cakes are arranged on a long table,"
-    },
-    {
-      "image_id": "coco_000000127987",
-      "noun": "player",
-      "category": "person",
-      "match_type": "synonym",
-      "yolo_saw": [
-        "mouse",
-        "baseball glove",
-        "keyboard",
-        "tv",
-        "bottle",
-        "person"
-      ],
-      "caption": "The image features a desk with a computer monitor, a keyboard, and a bobblehead doll of a baseball player. The bobblehea"
-    },
-    {
-      "image_id": "coco_000000509008",
-      "noun": "vehicle",
-      "category": "car",
-      "match_type": "synonym",
-      "yolo_saw": [
-        "truck",
-        "bus"
-      ],
-      "caption": "The image features a yellow and pink school bus parked on a grassy field. The bus is parked in a diagonal position, with"
-    },
-    {
-      "image_id": "coco_000000509008",
-      "noun": "truck",
-      "category": "truck",
-      "match_type": "exact",
-      "yolo_saw": [
-        "truck",
-        "bus"
-      ],
-      "caption": "The image features a yellow and pink school bus parked on a grassy field. The bus is parked in a diagonal position, with"
-    },
-    {
-      "image_id": "coco_000000463527",
-      "noun": "table",
-      "category": "dining table",
-      "match_type": "multiword",
-      "yolo_saw": [
-        "sandwich",
-        "bowl",
-        "knife",
-        "dining table",
-        "bottle",
-        "person",
-        "cup"
-      ],
-      "caption": "The image features a tray with a sandwich and a bowl of salad, both placed on a table. The sandwich is cut in half, and "
-    },
-    {
-      "image_id": "coco_000000280710",
-      "noun": "car",
-      "category": "car",
-      "match_type": "exact",
-      "yolo_saw": [
-        "handbag",
-        "car",
-        "bus",
-        "backpack",
-        "person"
-      ],
-      "caption": "The scene depicts a busy city street with a red double-decker bus, a green bus, and a black car parked on the sidewalk. "
-    },
-    {
-      "image_id": "coco_000000285047",
-      "noun": "car",
-      "category": "car",
-      "match_type": "exact",
-      "yolo_saw": [
-        "cell phone",
-        "car",
-        "dining table",
-        "person",
-        "cup"
-      ],
-      "caption": "In the scene, a man is sitting at a table, holding a cell phone in his hand. He is wearing a brown jacket and appears to"
-    },
-    {
-      "image_id": "coco_000000285047",
-      "noun": "table",
-      "category": "dining table",
-      "match_type": "multiword",
-      "yolo_saw": [
-        "cell phone",
-        "car",
-        "dining table",
-        "person",
-        "cup"
-      ],
-      "caption": "In the scene, a man is sitting at a table, holding a cell phone in his hand. He is wearing a brown jacket and appears to"
     }
   ]
 }

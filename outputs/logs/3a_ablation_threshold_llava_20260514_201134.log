@@ -1,451 +1,0 @@
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-W0514 20:40:19.977000 15184 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
-[*] Loading models...
-[*] Loading LLaVA (llava-hf/llava-1.5-7b-hf, 4-bit quantized)...
-Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|##########| 3/3 [00:00<?, ?it/s]
-Loading weights:   0%|          | 0/686 [00:00<?, ?it/s]Loading weights:   0%|          | 1/686 [00:00<02:05,  5.48it/s]Loading weights:   0%|          | 2/686 [00:00<02:07,  5.38it/s]C:\Users\PC1\AppData\Local\Programs\Python\Python312\Lib\site-packages\bitsandbytes\backends\cuda\ops.py:213: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
-  torch._check_is_size(blocksize)
-Loading weights:   1%|          | 4/686 [00:00<01:14,  9.15it/s]Loading weights:   1%|          | 6/686 [00:00<01:00, 11.18it/s]Loading weights:   2%|1         | 11/686 [00:00<00:31, 21.51it/s]Loading weights:   2%|2         | 14/686 [00:00<00:30, 21.90it/s]Loading weights:   3%|2         | 18/686 [00:00<00:26, 25.28it/s]Loading weights:   3%|3         | 22/686 [00:01<00:23, 27.87it/s]Loading weights:   4%|3         | 25/686 [00:01<00:25, 26.06it/s]Loading weights:   5%|4         | 31/686 [00:01<00:21, 30.09it/s]Loading weights:   5%|5         | 35/686 [00:01<00:22, 28.47it/s]Loading weights:   6%|5         | 40/686 [00:01<00:21, 30.54it/s]Loading weights:   6%|6         | 44/686 [00:01<00:22, 28.95it/s]Loading weights:   7%|7         | 49/686 [00:02<00:20, 30.91it/s]Loading weights:   8%|7         | 53/686 [00:02<00:21, 29.15it/s]Loading weights:   8%|8         | 58/686 [00:02<00:20, 30.84it/s]Loading weights:   9%|9         | 62/686 [00:02<00:21, 29.20it/s]Loading weights:  10%|9         | 67/686 [00:02<00:20, 30.58it/s]Loading weights:  10%|#         | 71/686 [00:02<00:21, 29.04it/s]Loading weights:  11%|#1        | 76/686 [00:02<00:19, 30.82it/s]Loading weights:  12%|#1        | 80/686 [00:03<00:20, 29.02it/s]Loading weights:  12%|#2        | 85/686 [00:03<00:19, 30.81it/s]Loading weights:  13%|#2        | 89/686 [00:03<00:20, 29.10it/s]Loading weights:  14%|#3        | 94/686 [00:03<00:19, 30.43it/s]Loading weights:  14%|#4        | 98/686 [00:03<00:20, 28.63it/s]Loading weights:  15%|#5        | 103/686 [00:03<00:19, 30.10it/s]Loading weights:  16%|#5        | 107/686 [00:03<00:20, 28.59it/s]Loading weights:  16%|#6        | 112/686 [00:04<00:18, 30.44it/s]Loading weights:  17%|#6        | 116/686 [00:04<00:19, 28.99it/s]Loading weights:  18%|#7        | 121/686 [00:04<00:18, 30.76it/s]Loading weights:  18%|#8        | 125/686 [00:04<00:19, 28.95it/s]Loading weights:  19%|#8        | 130/686 [00:04<00:18, 30.70it/s]Loading weights:  20%|#9        | 134/686 [00:04<00:18, 29.09it/s]Loading weights:  20%|##        | 139/686 [00:05<00:17, 30.67it/s]Loading weights:  21%|##        | 143/686 [00:05<00:18, 29.01it/s]Loading weights:  22%|##1       | 148/686 [00:05<00:17, 30.87it/s]Loading weights:  22%|##2       | 152/686 [00:05<00:18, 29.17it/s]Loading weights:  23%|##2       | 157/686 [00:05<00:17, 29.94it/s]Loading weights:  23%|##3       | 161/686 [00:05<00:18, 28.04it/s]Loading weights:  24%|##4       | 166/686 [00:05<00:17, 29.14it/s]Loading weights:  25%|##4       | 169/686 [00:06<00:19, 26.93it/s]Loading weights:  25%|##5       | 173/686 [00:06<00:17, 29.52it/s]Loading weights:  26%|##5       | 177/686 [00:06<00:19, 25.79it/s]Loading weights:  27%|##6       | 182/686 [00:06<00:16, 30.56it/s]Loading weights:  27%|##7       | 186/686 [00:06<00:19, 25.74it/s]Loading weights:  28%|##7       | 191/686 [00:06<00:16, 30.19it/s]Loading weights:  28%|##8       | 195/686 [00:07<00:18, 26.00it/s]Loading weights:  29%|##9       | 201/686 [00:07<00:14, 32.92it/s]Loading weights:  30%|##9       | 205/686 [00:07<00:17, 28.07it/s]Loading weights:  31%|###       | 210/686 [00:07<00:14, 32.61it/s]Loading weights:  31%|###1      | 214/686 [00:07<00:17, 27.50it/s]Loading weights:  32%|###1      | 218/686 [00:07<00:15, 29.82it/s]Loading weights:  32%|###2      | 222/686 [00:07<00:17, 26.33it/s]Loading weights:  33%|###3      | 229/686 [00:08<00:14, 31.25it/s]Loading weights:  34%|###3      | 233/686 [00:08<00:15, 29.57it/s]Loading weights:  35%|###4      | 238/686 [00:08<00:14, 31.09it/s]Loading weights:  35%|###5      | 242/686 [00:08<00:15, 29.02it/s]Loading weights:  36%|###6      | 247/686 [00:08<00:14, 30.21it/s]Loading weights:  37%|###6      | 251/686 [00:08<00:15, 28.64it/s]Loading weights:  37%|###7      | 256/686 [00:09<00:14, 30.41it/s]Loading weights:  38%|###7      | 260/686 [00:09<00:14, 28.90it/s]Loading weights:  39%|###8      | 265/686 [00:09<00:13, 30.85it/s]Loading weights:  39%|###9      | 269/686 [00:09<00:14, 29.23it/s]Loading weights:  40%|###9      | 274/686 [00:09<00:13, 30.30it/s]Loading weights:  41%|####      | 278/686 [00:09<00:14, 28.61it/s]Loading weights:  41%|####1     | 283/686 [00:09<00:13, 30.26it/s]Loading weights:  42%|####1     | 287/686 [00:10<00:13, 28.75it/s]Loading weights:  43%|####3     | 295/686 [00:10<00:10, 38.84it/s]Loading weights:  54%|#####3    | 368/686 [00:10<00:01, 198.28it/s]Loading weights:  64%|######4   | 442/686 [00:10<00:00, 330.51it/s]Loading weights:  75%|#######4  | 512/686 [00:10<00:00, 424.38it/s]Loading weights:  85%|########4 | 580/686 [00:10<00:00, 491.59it/s]Loading weights:  96%|#########5| 656/686 [00:10<00:00, 560.16it/s]Loading weights: 100%|##########| 686/686 [00:10<00:00, 63.63it/s] 
-C:\Users\PC1\AppData\Local\Programs\Python\Python312\Lib\site-packages\bitsandbytes\backends\cuda\ops.py:468: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
-  torch._check_is_size(blocksize)
-[+] LLaVA loaded.
-
-[*] Loading YOLOv10...
-[+] YOLOv10 loaded.
-
-[*] Loading spaCy...
-[+] spaCy loaded.
-
-[*] Loading COCO ground truth...
-[*] Sampling COCO images...
-[*] Loading COCO annotations from coco2017\annotations\instances_val2017.json...
-[+] Sampled 50 images from COCO val2017.
-
-[*] Pre-generating captions (done once for all configs)...
-[+] 50 captions generated.
-
-
-------------------------------------------------------------
-  Running: model=llava, detector=yolo, conf=0.10
-------------------------------------------------------------
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is standing next to a large elephant that is inside a '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A man is standing next to a large elephant that is inside a '
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A man is standing next to a large elephant that is inside a '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a table with various items on it, includi'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a table with various items on it, includi'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a variety of food and'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a cozy living room with a couch, a dining'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a bathroom with a white toilet and a smal'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large black dog lying on a bed, possibl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a black dog lying on a bed, possibly a do'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a black dog lying on a bed, possibly a do'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a pair of gold scissors with a woven patt'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a pair of gold scissors with a woven patt'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a desk with a black phone and a banana pl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a desk with a banana sitting on top of it'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a desk with a black phone and a banana pl'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a vase filled with fl'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is sitting on a bench in front of a church. He is read'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a man sitting on a bench in front of a ch'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a man sitting on a bench in front of a ch'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a stop sign with a note taped to it. The '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features two cats lying down next to each other. O'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a delicious pizza on '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a dining table with a delicious pizza on '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The tennis player is wearing a green shirt and blue shorts. '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a tennis player in a green shirt and blue'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a tennis player in a green shirt and blue'
-  CHAIR_i: 20.9% -> 5.2%  (v15.7 pp)
-  CIDEr  : 2.0320 -> 2.0441
-  Obj mentioned (after): 58
-
-------------------------------------------------------------
-  Running: model=llava, detector=yolo, conf=0.15
-------------------------------------------------------------
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is standing next to a large elephant that is inside a '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A man is standing next to a large elephant that is inside a '
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A man is standing next to a large elephant that is inside a '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a table with various items on it, includi'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a table with various items on it, includi'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a variety of food and'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a cozy living room with a couch, a dining'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a bathroom with a white toilet and a smal'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large black dog lying on a bed, possibl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a black dog lying on a bed, possibly a do'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a black dog lying on a bed, possibly a do'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a pair of gold scissors with a woven patt'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a pair of gold scissors with a woven patt'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A woman is sitting at a dining table with a plate of food in'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A woman is sitting at a dining table with various items on i'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A woman is sitting at a dining table with various items on i'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a desk with a black phone and a banana pl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a desk with a banana sitting on top of it'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a desk with a black phone and a banana pl'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a vase filled with fl'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is sitting on a bench in front of a church. He is read'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a man sitting on a bench in front of a ch'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a man sitting on a bench in front of a ch'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a stop sign with a note taped to it. The '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features two cats lying down next to each other. O'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a delicious pizza on '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a dining table with a delicious pizza on '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The tennis player is wearing a green shirt and blue shorts. '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a tennis player in a green shirt and blue'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a tennis player in a green shirt and blue'
-  CHAIR_i: 20.9% -> 3.4%  (v17.4 pp)
-  CIDEr  : 2.0320 -> 2.0289
-  Obj mentioned (after): 58
-
-------------------------------------------------------------
-  Running: model=llava, detector=yolo, conf=0.20
-------------------------------------------------------------
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is standing next to a large elephant that is inside a '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A man is standing next to a large elephant that is inside a '
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A man is standing next to a large elephant that is inside a '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a table with various items on it, includi'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a table with various items on it, includi'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a variety of food and'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a cozy living room with a couch, a dining'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a bathroom with a white toilet and a smal'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large black dog lying on a bed, possibl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a black dog lying on a bed, possibly a do'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a black dog lying on a bed, possibly a do'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A young boy is sitting on a couch, holding a Wii remote in h'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a train yard with multiple train cars and'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a train yard with multiple train cars and'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a train yard with multiple train cars and'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a pair of gold scissors with a woven patt'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a pair of gold scissors with a woven patt'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A woman is sitting at a dining table with a plate of food in'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A woman is sitting at a dining table with various items on i'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a desk with a black phone and a banana pl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a desk with a banana sitting on top of it'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a desk with a black phone and a banana pl'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a vase filled with fl'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large clock tower with a red roof, stan'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a large clock tower with a red roof, stan'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a large clock tower with a red roof, stan'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is sitting on a bench in front of a church. He is read'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a man sitting on a bench in front of a ch'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a man sitting on a bench in front of a ch'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a stop sign with a note taped to it. The '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features two cats lying down next to each other. O'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a delicious pizza on '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a dining table with a delicious pizza on '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The tennis player is wearing a green shirt and blue shorts. '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a tennis player in a green shirt and blue'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a tennis player in a green shirt and blue'
-  CHAIR_i: 20.9% -> 5.4%  (v15.5 pp)
-  CIDEr  : 2.0320 -> 2.0268
-  Obj mentioned (after): 56
-
-------------------------------------------------------------
-  Running: model=llava, detector=yolo, conf=0.30
-------------------------------------------------------------
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is standing next to a large elephant that is inside a '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A man is standing next to a large elephant that is inside a '
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A man is standing next to a large elephant that is inside a '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a table with various items on it, includi'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a table with various items on it, includi'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a variety of food and'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a cozy living room with a couch, a dining'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a bathroom with a white toilet and a smal'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large black dog lying on a bed, possibl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a black dog lying on a bed, possibly a do'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a black dog lying on a bed, possibly a do'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A young boy is sitting on a couch, holding a Wii remote in h'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a train yard with multiple train cars and'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a train yard with multiple train cars and'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a train yard with multiple train cars and'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a pair of gold scissors with a woven patt'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a pair of gold scissors with a woven patt'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A woman is sitting at a dining table with a plate of food in'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A woman is sitting at a dining table with various items on i'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a desk with a black phone and a banana pl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a desk with a banana sitting on top of it'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a desk with a black phone and a banana pl'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a vase filled with fl'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large clock tower with a red roof, stan'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a large clock tower with a red roof, stan'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a large clock tower with a red roof, stan'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is sitting on a bench in front of a church. He is read'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a man sitting on a bench in front of a ch'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a man sitting on a bench in front of a ch'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a stop sign with a note taped to it. The '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features two cats lying down next to each other. O'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a delicious pizza on '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a dining table with a delicious pizza on '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The tennis player is wearing a green shirt and blue shorts. '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a tennis player in a green shirt and blue'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a tennis player in a green shirt and blue'
-  CHAIR_i: 20.9% -> 5.5%  (v15.4 pp)
-  CIDEr  : 2.0320 -> 2.0257
-  Obj mentioned (after): 55
-
-------------------------------------------------------------
-  Running: model=llava, detector=yolo, conf=0.40
-------------------------------------------------------------
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large elephant standing inside a traile'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a large elephant standing inside a traile'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a large elephant standing inside a traile'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a table with various items on it, includi'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a table with various items on it, includi'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a variety of food and'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a cozy living room with a couch and a din'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a cozy living room with a couch, a dining'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a cozy living room with a couch, a dining'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a bathroom with a white toilet and a smal'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a beautifully decorated wedding cake, whi'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a beautifully decorated wedding cake, whi'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a beautifully decorated wedding cake, whi'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large black dog lying on a bed, possibl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a black dog lying on a bed, possibly a do'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a black dog lying on a bed, possibly a do'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A young boy is sitting on a couch, holding a Wii remote in h'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a train yard with multiple train cars and'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a train yard with multiple train cars and'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a train yard with multiple train cars and'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a pair of gold scissors with a woven patt'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a pair of gold scissors with a woven patt'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A woman is sitting at a dining table with a plate of food in'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A woman is sitting at a dining table with various items on i'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a desk with a black phone and a banana pl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a desk with a banana sitting on top of it'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a desk with a black phone and a banana pl'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image depicts a group of people walking down a street, w'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image depicts a group of people walking down a street, w'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image depicts a group of people walking down a street, w'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a vase filled with fl'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large clock tower with a red roof, stan'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a large clock tower with a red roof, stan'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a large clock tower with a red roof, stan'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is sitting on a bench in front of a church. He is read'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a man sitting on a bench in front of a ch'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a man sitting on a bench in front of a ch'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a stop sign with a note taped to it. The '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features two cats lying down next to each other. O'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a delicious pizza on '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a dining table with a delicious pizza on '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The tennis player is wearing a green shirt and blue shorts. '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a tennis player in a green shirt and blue'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a tennis player in a green shirt and blue'
-  CHAIR_i: 20.9% -> 5.6%  (v15.3 pp)
-  CIDEr  : 2.0320 -> 2.0376
-  Obj mentioned (after): 54
-
-------------------------------------------------------------
-  Running: model=llava, detector=yolo, conf=0.50
-------------------------------------------------------------
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large elephant standing inside a traile'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a large elephant standing inside a traile'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a large elephant standing inside a traile'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A person is riding a skateboard on a street, performing a tr'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A man is standing in a kitchen, holding a pizza box with a p'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a table with various items on it, includi'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a table with various items on it, includi'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a variety of food and'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a cozy living room with a couch and a din'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a cozy living room with a couch, a dining'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a cozy living room with a couch, a dining'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a desk with two computer monitors, a keyb'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a bathroom with a white toilet and a smal'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a large white and red airplane parked on '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a beautifully decorated wedding cake, whi'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a beautifully decorated wedding cake, whi'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a beautifully decorated wedding cake, whi'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large black dog lying on a bed, possibl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a black dog lying on a bed, possibly a do'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a black dog lying on a bed, possibly a do'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A young boy is sitting on a couch, holding a Wii remote in h'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a train yard with multiple train cars and'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a train yard with multiple train cars and'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a train yard with multiple train cars and'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a plate of pancakes stacked on top of eac'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a pair of gold scissors with a woven patt'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a pair of gold scissors with a woven patt'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a bookshelf filled with various books, so'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A woman is sitting at a dining table with a plate of food in'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A woman is sitting at a dining table with various items on i'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image depicts a parking meter situated on the side of a '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a parking meter on the side of a street, '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a desk with a black phone and a banana pl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a desk with a banana sitting on top of it'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a desk with a black phone and a banana pl'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image depicts a group of people walking down a street, w'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image depicts a group of people walking down a street, w'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image depicts a group of people walking down a street, w'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a vase filled with fl'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a dining table with a vase filled with fl'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a dining table with a vase filled with fl'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'A woman is standing in a kitchen, holding a plate with a pie'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a large clock tower with a red roof, stan'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a large clock tower with a red roof, stan'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a large clock tower with a red roof, stan'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'A man is sitting on a bench in front of a church. He is read'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a man sitting on a bench in front of a ch'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a man sitting on a bench in front of a ch'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a stop sign with a note taped to it. The '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features two cats lying down next to each other. O'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a dining table with a delicious pizza on '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a dining table with a delicious pizza on '
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a red and white bus driving down a street'
-  [DEBUG] InstructBLIP candidate (attempt 0): 'The tennis player is wearing a green shirt and blue shorts. '
-  [DEBUG] InstructBLIP candidate (attempt 1): 'The image features a tennis player in a green shirt and blue'
-  [DEBUG] InstructBLIP candidate (attempt 2): 'The image features a tennis player in a green shirt and blue'
-  CHAIR_i: 20.9% -> 7.5%  (v13.3 pp)
-  CIDEr  : 2.0320 -> 2.0253
-  Obj mentioned (after): 53
-
-============================================================================================
-  ABLATION RESULTS
-============================================================================================
-+----------+----------+--------------+--------------+--------------+------------+------------+----------+
-|Conf      |Detector  |CHAIR_i Bef   |CHAIR_i Aft   |CHAIR_i Δ     |CIDEr Bef   |CIDEr Aft   |Obj Men   |
-+----------+----------+--------------+--------------+--------------+------------+------------+----------+
-|0.10      |yolo      |20.9%         |5.2%          |v15.7pp       |2.0320      |2.0441      |58        |
-|0.15      |yolo      |20.9%         |3.4%          |v17.4pp       |2.0320      |2.0289      |58        |
-|0.20      |yolo      |20.9%         |5.4%          |v15.5pp       |2.0320      |2.0268      |56        |
-|0.30      |yolo      |20.9%         |5.5%          |v15.4pp       |2.0320      |2.0257      |55        |
-|0.40      |yolo      |20.9%         |5.6%          |v15.3pp       |2.0320      |2.0376      |54        |
-|0.50      |yolo      |20.9%         |7.5%          |v13.3pp       |2.0320      |2.0253      |53        |
-+----------+----------+--------------+--------------+--------------+------------+------------+----------+
-
-  Obj Men = objects mentioned in corrected captions (higher = less info lost)
-  CHAIR_i Δ = reduction in hallucination rate (higher = better)
-  CIDEr = caption quality vs human refs, no length penalty (higher = better)
-
-[+] Ablation figure saved: outputs\ablation_threshold.png
-[+] Raw results saved: outputs\ablation_threshold.json

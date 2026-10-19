@@ -3,21 +3,27 @@
     "label": "LLaVA-1.5-7B",
     "n_images": 500,
     "chair_before": {
-      "CHAIR_i": 0.20695970695970695,
-      "CHAIR_s": 0.26869806094182824,
-      "mentioned": 546,
-      "hallucinated": 113
+      "CHAIR_i": 0.24629498941425548,
+      "CHAIR_s": 0.4534412955465587,
+      "mentioned": 1417,
+      "hallucinated": 349,
+      "captions": 494,
+      "halluc_captions": 224
     },
     "chair_after": {
-      "CHAIR_i": 0.09032258064516129,
-      "CHAIR_s": 0.1144578313253012,
-      "mentioned": 465,
-      "hallucinated": 42
+      "CHAIR_i": 0.14678111587982834,
+      "CHAIR_s": 0.25101214574898784,
+      "mentioned": 1165,
+      "hallucinated": 171,
+      "captions": 494,
+      "halluc_captions": 124
     },
-    "cider_before": 1.8911569486251674,
-    "cider_after": 1.8460714873689734,
-    "bleu4_before": 0.04080018859267345,
-    "bleu4_after": 0.04268733917384107,
+    "meteor_before": 0.2024692452222949,
+    "meteor_after": 0.2030399170418816,
+    "bleu4_before": 0.0600300134041582,
+    "bleu4_after": 0.062371487986042994,
+    "cider_d_before": 3.742669073514259e-08,
+    "cider_d_after": 0.00014662464733085673,
     "latency": {
       "avg_total_s": 5.794,
       "avg_caption_s": 2.794,
@@ -25,30 +31,36 @@
       "avg_correction_s": 2.974
     },
     "pipeline_f1": {
-      "precision": 0.7943262411347518,
-      "recall": 0.875,
-      "f1": 0.8327137546468402
+      "precision": 0.7588075880758808,
+      "recall": 0.8383233532934131,
+      "f1": 0.7965860597439544
     }
   },
   "model_b": {
     "label": "InstructBLIP-7B",
     "n_images": 500,
     "chair_before": {
-      "CHAIR_i": 0.23661485319516407,
-      "CHAIR_s": 0.3070652173913043,
-      "mentioned": 579,
-      "hallucinated": 137
+      "CHAIR_i": 0.24710144927536232,
+      "CHAIR_s": 0.4311740890688259,
+      "mentioned": 1380,
+      "hallucinated": 341,
+      "captions": 494,
+      "halluc_captions": 213
     },
     "chair_after": {
-      "CHAIR_i": 0.06651884700665188,
-      "CHAIR_s": 0.0851063829787234,
-      "mentioned": 451,
-      "hallucinated": 30
+      "CHAIR_i": 0.11404335532516494,
+      "CHAIR_s": 0.19838056680161945,
+      "mentioned": 1061,
+      "hallucinated": 121,
+      "captions": 494,
+      "halluc_captions": 98
     },
-    "cider_before": 1.9433637019562011,
-    "cider_after": 1.912725988450302,
-    "bleu4_before": 0.04186636077272193,
-    "bleu4_after": 0.046504960908800755,
+    "meteor_before": 0.20765645454761683,
+    "meteor_after": 0.2139421473901123,
+    "bleu4_before": 0.06209087315872641,
+    "bleu4_after": 0.06802364044194724,
+    "cider_d_before": 2.3780294913097747e-07,
+    "cider_d_after": 7.337769559398583e-05,
     "latency": {
       "avg_total_s": 7.075,
       "avg_caption_s": 3.967,
@@ -56,9 +68,9 @@
       "avg_correction_s": 3.076
     },
     "pipeline_f1": {
-      "precision": 0.8146067415730337,
-      "recall": 0.8630952380952381,
-      "f1": 0.8381502890173411
+      "precision": 0.7722222222222223,
+      "recall": 0.8323353293413174,
+      "f1": 0.8011527377521614
     }
   }
 }
